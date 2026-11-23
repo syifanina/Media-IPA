@@ -1,0 +1,2793 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>IPAS Kelas 4 SD — Bab 2: Perubahan Wujud Benda</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+    rel="stylesheet" />
+  <style>
+    body {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      background-color: #ffffff;
+      color: #0f172a;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    input[type="range"] {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 100%;
+      height: 10px;
+      border-radius: 9999px;
+      background: linear-gradient(90deg, #2563EB 0%, #D97706 50%, #DC2626 100%);
+      outline: none;
+      cursor: pointer;
+    }
+
+    input[type="range"]::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      background: #ffffff;
+      border: 3px solid #0f172a;
+      box-shadow: 0 2px 6px rgba(15, 23, 42, 0.25);
+      cursor: pointer;
+      transition: transform 0.15s ease;
+    }
+
+    input[type="range"]::-webkit-slider-thumb:hover {
+      transform: scale(1.12);
+    }
+
+    input[type="range"]::-moz-range-thumb {
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      background: #ffffff;
+      border: 3px solid #0f172a;
+      box-shadow: 0 2px 6px rgba(15, 23, 42, 0.25);
+      cursor: pointer;
+    }
+
+    .svg-process-group {
+      cursor: pointer;
+      pointer-events: all;
+      transition: opacity 0.15s ease;
+    }
+
+    .svg-process-group:hover {
+      opacity: 0.85;
+    }
+
+    @keyframes pulseRing {
+
+      0%,
+      100% {
+        stroke-opacity: 1;
+      }
+
+      50% {
+        stroke-opacity: 0.35;
+      }
+    }
+
+    .active-arrow-highlight {
+      animation: pulseRing 1.4s infinite ease-in-out;
+    }
+
+    body {
+      background: #eef2f7;
+      color: #17233b;
+    }
+
+    header {
+      background: #111d35 !important;
+      border: 0 !important;
+      color: #f8fafc;
+      box-shadow: 0 12px 32px rgba(15, 23, 42, .18);
+    }
+
+    header h1 {
+      color: #fff !important;
+    }
+
+    header a {
+      color: #c5d0e2 !important;
+    }
+
+    header a:hover {
+      color: #fff !important;
+    }
+
+    header nav {
+      background: #1c2a45 !important;
+      border-color: #34435e !important;
+    }
+
+    header nav .tab-btn {
+      color: #c5d0e2;
+      border-color: transparent;
+    }
+
+    header nav .tab-btn.bg-white {
+      color: #17233b !important;
+    }
+
+    main {
+      max-width: 1120px !important;
+      padding-top: 30px !important;
+      padding-bottom: 46px !important;
+    }
+
+    #panel-materi {
+      gap: 0 !important;
+    }
+
+    .slide-stage {
+      background: linear-gradient(145deg, #ffffff, #f9fbff);
+      border: 1px solid #dbe3ef;
+      border-radius: 28px;
+      padding: clamp(18px, 3vw, 34px);
+      box-shadow: 0 24px 70px rgba(31, 48, 77, .12);
+      min-height: 560px;
+    }
+
+    .lesson-slide {
+      animation: slide-in .28s ease both;
+    }
+
+    .lesson-slide[hidden] {
+      display: none !important;
+    }
+
+    .slide-kicker {
+      color: #63718a;
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: .16em;
+      text-transform: uppercase;
+      margin: 0 0 18px;
+    }
+
+    .slide-kicker strong {
+      color: #315ee8;
+    }
+
+    .slide-controls {
+      display: grid;
+      grid-template-columns: 1fr auto 1fr;
+      align-items: center;
+      gap: 16px;
+      padding: 20px 4px 0;
+    }
+
+    .slide-controls button {
+      border: 0;
+      border-radius: 14px;
+      padding: 13px 20px;
+      background: #172744;
+      color: white;
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: 0 5px 12px rgba(23, 39, 68, .14);
+    }
+
+    .slide-controls button:hover:not(:disabled) {
+      background: #315ee8;
+      transform: translateY(-1px);
+    }
+
+    .slide-controls button:disabled {
+      opacity: .35;
+      cursor: default;
+      box-shadow: none;
+    }
+
+    .slide-dots {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 9px;
+    }
+
+    .slide-dot {
+      width: 10px;
+      height: 10px;
+      border: 0;
+      border-radius: 99px;
+      padding: 0 !important;
+      background: #cbd5e1 !important;
+      box-shadow: none !important;
+      cursor: pointer;
+      transition: all .2s ease;
+    }
+
+    .slide-dot[aria-current="step"] {
+      width: 32px;
+      background: #315ee8 !important;
+    }
+
+    .slide-meter {
+      height: 4px;
+      background: #e5eaf2;
+      border-radius: 99px;
+      overflow: hidden;
+      margin: 0 4px 20px;
+    }
+
+    .slide-meter span {
+      display: block;
+      height: 100%;
+      width: 25%;
+      background: linear-gradient(90deg, #315ee8, #7c9cff);
+      border-radius: inherit;
+      transition: width .25s ease;
+    }
+
+    .quiz-pager {
+      display: grid;
+      grid-template-columns: 1fr auto 1fr;
+      align-items: center;
+      gap: 16px;
+      margin: 0 0 18px;
+    }
+
+    .quiz-pager button {
+      border: 0;
+      border-radius: 13px;
+      padding: 12px 18px;
+      background: #172744;
+      color: #fff;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .quiz-pager button:hover:not(:disabled) {
+      background: #315ee8;
+    }
+
+    .quiz-pager button:disabled {
+      opacity: .35;
+      cursor: default;
+    }
+
+    .quiz-page-status {
+      color: #52627a;
+      font-size: 13px;
+      font-weight: 800;
+      text-align: center;
+      white-space: nowrap;
+    }
+
+    .quiz-dots {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 7px;
+      margin: 0 0 18px;
+    }
+
+    .quiz-dot {
+      width: 30px;
+      height: 30px;
+      padding: 0 !important;
+      border-radius: 9px !important;
+      border: 1px solid #d9e1ed !important;
+      background: #fff !important;
+      color: #53627a !important;
+      font-size: 11px;
+      font-weight: 800;
+      cursor: pointer;
+      box-shadow: none !important;
+    }
+
+    .quiz-dot[aria-current="step"] {
+      background: #315ee8 !important;
+      border-color: #315ee8 !important;
+      color: #fff !important;
+    }
+
+    .quiz-dot.is-answered {
+      background: #e7f5ed !important;
+      border-color: #8bc6a1 !important;
+      color: #24734a !important;
+    }
+
+    .sound-toggle {
+      align-self: center;
+      border: 1px solid #44536c;
+      border-radius: 12px;
+      padding: 10px 13px;
+      background: #1c2a45;
+      color: #f8fafc;
+      font-size: 12px;
+      font-weight: 800;
+      white-space: nowrap;
+      cursor: pointer;
+    }
+
+    .sound-toggle:hover {
+      background: #2c3c5a;
+    }
+
+    .sound-toggle[aria-pressed="false"] {
+      color: #c5d0e2;
+    }
+
+    .intro-screen {
+      position: fixed;
+      inset: 0;
+      z-index: 100;
+      overflow: hidden;
+      display: grid;
+      place-items: center;
+      padding: 32px;
+      color: #f8fafc;
+      background: radial-gradient(ellipse at 77% 42%, #253d73 0, transparent 38%), radial-gradient(ellipse at 15% 88%, #193e55 0, transparent 37%), #10192d;
+      transition: opacity .45s ease, visibility .45s ease;
+    }
+
+    .intro-screen.is-leaving {
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+    }
+
+    .intro-screen::before,
+    .intro-screen::after {
+      content: "";
+      position: absolute;
+      border: 1px solid rgba(191, 211, 255, .12);
+      border-radius: 50%;
+      pointer-events: none;
+    }
+
+    .intro-screen::before {
+      width: min(76vw, 850px);
+      aspect-ratio: 1;
+      right: -17vw;
+      top: -36vw;
+    }
+
+    .intro-screen::after {
+      width: min(64vw, 720px);
+      aspect-ratio: 1;
+      left: -28vw;
+      bottom: -37vw;
+    }
+
+    .intro-content {
+      width: min(1120px, 100%);
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 30px;
+      align-items: center;
+      position: relative;
+      z-index: 1;
+    }
+
+    .intro-copy {
+      padding: 20px 0;
+    }
+
+    .intro-eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      color: #a9c0f8;
+      font-size: 12px;
+      font-weight: 800;
+      letter-spacing: .2em;
+      text-transform: uppercase;
+    }
+
+    .intro-eyebrow::before {
+      content: "";
+      width: 25px;
+      height: 2px;
+      background: #74d6d0;
+    }
+
+    .intro-title {
+      margin: 22px 0 18px;
+      color: #fff;
+      font-size: clamp(44px, 7vw, 84px);
+      line-height: .98;
+      letter-spacing: -.065em;
+      font-weight: 900;
+    }
+
+    .intro-title span {
+      display: block;
+      color: #80d9d4;
+    }
+
+    .intro-description {
+      max-width: 430px;
+      color: #c3cde0;
+      font-size: clamp(15px, 1.8vw, 18px);
+      line-height: 1.75;
+    }
+
+    .intro-start {
+      display: inline-flex;
+      align-items: center;
+      gap: 24px;
+      margin-top: 32px;
+      padding: 15px 22px;
+      border: 0;
+      border-radius: 15px;
+      color: #13213c;
+      background: #f4c969;
+      font-size: 15px;
+      font-weight: 900;
+      cursor: pointer;
+      box-shadow: 0 10px 26px rgba(244, 201, 105, .17);
+      transition: transform .2s ease, background .2s ease, box-shadow .2s ease;
+    }
+
+    .intro-start:hover {
+      background: #ffdb82;
+      transform: translateY(-3px);
+      box-shadow: 0 15px 32px rgba(244, 201, 105, .24);
+    }
+
+    .intro-start span {
+      font-size: 20px;
+    }
+
+    .intro-art {
+      width: 100%;
+      filter: drop-shadow(0 28px 48px rgba(0, 0, 0, .24));
+      animation: float-art 5s ease-in-out infinite;
+    }
+
+    .intro-byline {
+      position: absolute;
+      z-index: 2;
+      right: 30px;
+      bottom: 24px;
+      color: #aab7cf;
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: .2em;
+    }
+
+    @keyframes float-art {
+
+      0%,
+      100% {
+        transform: translateY(0);
+      }
+
+      50% {
+        transform: translateY(-9px);
+      }
+    }
+
+    .slide-stage>.lesson-slide>div {
+      box-shadow: 0 6px 24px rgba(30, 48, 78, .055);
+    }
+
+    .slide-stage h2 {
+      letter-spacing: -.02em;
+    }
+
+    button {
+      transition: transform .15s ease, box-shadow .15s ease, background-color .15s ease;
+    }
+
+    button:focus-visible,
+    input:focus-visible,
+    a:focus-visible {
+      outline: 3px solid #f3ad44;
+      outline-offset: 3px;
+    }
+
+    footer {
+      background: #e8edf5 !important;
+      border-color: #d5deea !important;
+    }
+
+    @keyframes slide-in {
+      from {
+        opacity: 0;
+        transform: translateX(12px);
+      }
+
+      to {
+        opacity: 1;
+        transform: translateX(0);
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+
+      *,
+      *::before,
+      *::after {
+        animation-duration: .01ms !important;
+        transition-duration: .01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+
+    @media (max-width:640px) {
+      .intro-screen {
+        padding: 28px 23px 72px;
+      }
+
+      .intro-content {
+        grid-template-columns: 1fr;
+        gap: 4px;
+        text-align: center;
+      }
+
+      .intro-copy {
+        order: 2;
+        padding: 0;
+      }
+
+      .intro-eyebrow {
+        font-size: 10px;
+      }
+
+      .intro-title {
+        margin: 14px 0 12px;
+        font-size: clamp(42px, 13vw, 62px);
+      }
+
+      .intro-description {
+        margin-inline: auto;
+        font-size: 14px;
+      }
+
+      .intro-start {
+        margin-top: 22px;
+      }
+
+      .intro-art {
+        order: 1;
+        max-height: 34vh;
+      }
+
+      .intro-byline {
+        right: 20px;
+        bottom: 18px;
+      }
+
+      .slide-stage {
+        border-radius: 20px;
+        padding: 17px;
+        min-height: 0;
+      }
+
+      .slide-controls {
+        grid-template-columns: 1fr 1fr;
+        gap: 10px;
+      }
+
+      .slide-dots {
+        grid-column: 1 / -1;
+        grid-row: 1;
+      }
+
+      .slide-controls button {
+        padding: 13px 10px;
+        font-size: 13px;
+      }
+
+      .quiz-pager {
+        grid-template-columns: 1fr 1fr;
+        gap: 9px;
+      }
+
+      .quiz-page-status {
+        grid-column: 1 / -1;
+        grid-row: 1;
+      }
+
+      .quiz-pager button {
+        padding: 12px 8px;
+        font-size: 12px;
+      }
+    }
+  </style>
+</head>
+
+<body class="bg-white text-slate-900 min-h-screen flex flex-col">
+
+  <section class="intro-screen" id="intro-screen" aria-label="Sampul pembelajaran">
+    <div class="intro-content">
+      <div class="intro-copy">
+        <p class="intro-eyebrow">IPAS KELAS 4 · BAB 2</p>
+        <h1 class="intro-title">Perubahan<br><span>Wujud Benda</span></h1>
+        <p class="intro-description">Setiap benda punya cerita. Yuk, jelajahi bagaimana kalor mengubah benda padat,
+          cair, dan gas!</p>
+        <button type="button" class="intro-start" id="start-learning">Mulai belajar <span
+            aria-hidden="true">↗</span></button>
+      </div>
+      <svg class="intro-art" viewBox="0 0 560 430" role="img"
+        aria-label="Ilustrasi tiga wujud benda dan proses perubahan">
+        <defs>
+          <linearGradient id="cover-liquid" x1="0" x2="1" y1="0" y2="1">
+            <stop stop-color="#8fe2e4" />
+            <stop offset="1" stop-color="#4f9ddd" />
+          </linearGradient>
+          <linearGradient id="cover-solid" x1="0" x2="1" y1="0" y2="1">
+            <stop stop-color="#ffdc8b" />
+            <stop offset="1" stop-color="#eb9a5d" />
+          </linearGradient>
+          <linearGradient id="cover-gas" x1="0" x2="1" y1="0" y2="1">
+            <stop stop-color="#b7b6ff" />
+            <stop offset="1" stop-color="#7788e8" />
+          </linearGradient>
+        </defs>
+        <circle cx="280" cy="214" r="176" fill="#192945" stroke="#40547a" stroke-width="1.5" />
+        <circle cx="280" cy="214" r="144" fill="none" stroke="#3a4c70" stroke-dasharray="3 11" stroke-width="2" />
+        <path d="M151 144Q279 28 407 144M414 269Q279 385 146 269" fill="none" stroke="#7b91ba" stroke-width="2"
+          stroke-dasharray="6 8" />
+        <path d="m398 136 13 8-14 5M157 277l-14-8 14-6" fill="none" stroke="#7b91ba" stroke-width="3"
+          stroke-linecap="round" stroke-linejoin="round" />
+        <g transform="translate(210 40)">
+          <rect width="140" height="86" rx="23" fill="url(#cover-gas)" />
+          <circle cx="40" cy="48" r="5" fill="#f4f4ff" />
+          <circle cx="68" cy="32" r="5" fill="#f4f4ff" />
+          <circle cx="94" cy="55" r="5" fill="#f4f4ff" />
+          <circle cx="113" cy="29" r="4" fill="#f4f4ff" /><text x="70" y="76" text-anchor="middle" fill="#fff"
+            font-size="13" font-weight="800" letter-spacing="2">GAS</text>
+        </g>
+        <g transform="translate(52 250)">
+          <rect width="150" height="93" rx="23" fill="url(#cover-solid)" />
+          <path d="m48 45 27-17 28 17v29l-28 14-27-14z" fill="#fff1cc" fill-opacity=".78" stroke="#fff4d5"
+            stroke-width="2" /><text x="75" y="117" text-anchor="middle" fill="#ffe9bf" font-size="13" font-weight="800"
+            letter-spacing="2">PADAT</text>
+        </g>
+        <g transform="translate(358 250)">
+          <rect width="150" height="93" rx="23" fill="url(#cover-liquid)" />
+          <path d="M48 37h54l-5 38q-1 7-8 7H61q-7 0-8-7z" fill="#e6fbff" fill-opacity=".85" stroke="#fff"
+            stroke-width="2" />
+          <path d="M53 58q22-9 44 0l-3 18q-1 5-7 5H62q-6 0-7-5z" fill="#4f9ddd" /><text x="75" y="117"
+            text-anchor="middle" fill="#d8fbff" font-size="13" font-weight="800" letter-spacing="2">CAIR</text>
+        </g>
+        <circle cx="280" cy="214" r="53" fill="#111d35" stroke="#f4c969" stroke-width="2" />
+        <path d="M280 180v14m0 40v14m34-34h-14m-40 0h-14m58-24-10 10m-28 28-10 10m48 0-10-10m-28-28-10-10"
+          stroke="#f4c969" stroke-width="3" stroke-linecap="round" />
+        <circle cx="280" cy="214" r="15" fill="#f4c969" /><text x="280" y="290" text-anchor="middle" fill="#dbe5f8"
+          font-size="12" font-weight="700" letter-spacing="1">KALOR MENGUBAH SEGALANYA</text>
+        <circle cx="116" cy="117" r="5" fill="#80d9d4" />
+        <circle cx="442" cy="113" r="4" fill="#f4c969" />
+        <circle cx="466" cy="359" r="5" fill="#b7b6ff" />
+        <circle cx="99" cy="365" r="4" fill="#80d9d4" />
+      </svg>
+    </div>
+    <p class="intro-byline">BY SYIFA SABRINA</p>
+  </section>
+
+  <!-- Header Bersih & Navigasi Tab -->
+  <header class="sticky top-0 z-30 bg-white/95 backdrop-blur border-b border-slate-200">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 py-4 flex flex-col md:flex-row md:items-center md:justify-between gap-4">
+      <div>
+        <div class="flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-blue-600">
+          <span>IPAS Kelas 4 SD</span>
+          <span class="text-slate-300">•</span>
+          <span>Kurikulum Merdeka</span>
+        </div>
+        <h1 class="text-lg sm:text-2xl font-extrabold text-slate-900 tracking-tight mt-0.5">
+          Bab 2: Perubahan Wujud Benda
+        </h1>
+      </div>
+
+      <!-- Navigasi Tab Utama -->
+      <nav aria-label="Navigasi Modul"
+        class="grid grid-cols-3 sm:flex gap-2 bg-slate-100 p-1.5 rounded-xl border border-slate-200">
+        <button type="button" id="tab-btn-materi" data-tab="materi"
+          class="tab-btn cursor-pointer px-3 sm:px-4 py-2.5 rounded-lg text-xs sm:text-sm font-semibold transition-all bg-white text-slate-900 shadow-sm border border-slate-200/80">
+          1. Materi &amp; Skema
+        </button>
+        <button type="button" id="tab-btn-simulasi" data-tab="simulasi"
+          class="tab-btn cursor-pointer px-3 sm:px-4 py-2.5 rounded-lg text-xs sm:text-sm font-semibold transition-all text-slate-600 hover:text-slate-900">
+          2. Simulasi Kalor
+        </button>
+        <button type="button" id="tab-btn-latihan" data-tab="latihan"
+          class="tab-btn cursor-pointer px-3 sm:px-4 py-2.5 rounded-lg text-xs sm:text-sm font-semibold transition-all text-slate-600 hover:text-slate-900">
+          3. Latihan Soal
+        </button>
+      </nav>
+      <button type="button" id="sound-toggle" class="sound-toggle" aria-pressed="true"
+        aria-label="Matikan efek suara">🔊 Suara aktif</button>
+    </div>
+  </header>
+
+  <!-- Konten Utama -->
+  <main class="flex-1 max-w-6xl w-full mx-auto px-4 sm:px-6 py-6 sm:py-8">
+
+    <!-- ========================================================= -->
+    <!-- TAB 1: MATERI & SEGITIGA ZAT INTERAKTIF                   -->
+    <!-- ========================================================= -->
+    <section id="panel-materi" class="space-y-8">
+
+      <!-- Bagian A: Tiga Wujud Benda & Konsep Kalor -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+        <!-- 3 Wujud Benda dengan Ilustrasi SVG -->
+        <div class="lg:col-span-7 bg-white border border-slate-200 rounded-2xl p-5 sm:p-6 shadow-sm">
+          <h2 class="text-base sm:text-lg font-bold text-slate-900 mb-1">A. Tiga Wujud Utama Benda</h2>
+          <p class="text-sm text-slate-600 mb-4">Setiap benda di sekitar kita memiliki salah satu dari tiga wujud utama
+            berikut:</p>
+
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-3.5">
+            <!-- Padat (Merah #DC2626) -->
+            <div class="border border-slate-200 rounded-xl p-4 bg-red-50/30 flex flex-col justify-between">
+              <div>
+                <div
+                  class="w-full h-24 rounded-lg bg-white border border-red-100 mb-3 flex items-center justify-center p-2">
+                  <svg viewBox="0 0 120 76" class="w-full h-full pointer-events-none">
+                    <polygon points="34,26 60,14 86,26 86,54 60,66 34,54" fill="#FEE2E2" stroke="#DC2626"
+                      stroke-width="2.5" stroke-linejoin="round" />
+                    <polyline points="34,26 60,38 86,26" fill="none" stroke="#DC2626" stroke-width="2" />
+                    <line x1="60" y1="38" x2="60" y2="66" stroke="#DC2626" stroke-width="2" />
+                    <circle cx="48" cy="44" r="2.2" fill="#DC2626" />
+                    <circle cx="54" cy="47" r="2.2" fill="#DC2626" />
+                    <circle cx="48" cy="51" r="2.2" fill="#DC2626" />
+                    <circle cx="54" cy="54" r="2.2" fill="#DC2626" />
+                  </svg>
+                </div>
+                <div class="flex items-center gap-2">
+                  <span class="w-2.5 h-2.5 rounded-full bg-red-600"></span>
+                  <h3 class="font-bold text-slate-900 text-sm sm:text-base">Benda Padat</h3>
+                </div>
+                <p class="text-xs sm:text-sm text-slate-600 mt-1.5 leading-relaxed">
+                  Bentuk dan volumenya tetap, susunan partikel sangat rapat.
+                </p>
+              </div>
+              <p class="text-xs font-semibold text-red-700 mt-3 pt-2 border-t border-red-100">
+                Contoh: Es batu, batu belerang, kamfer.
+              </p>
+            </div>
+
+            <!-- Cair (Biru #2563EB) -->
+            <div class="border border-slate-200 rounded-xl p-4 bg-blue-50/30 flex flex-col justify-between">
+              <div>
+                <div
+                  class="w-full h-24 rounded-lg bg-white border border-blue-100 mb-3 flex items-center justify-center p-2">
+                  <svg viewBox="0 0 120 76" class="w-full h-full pointer-events-none">
+                    <path d="M 38 14 L 44 62 C 44 65 46 66 49 66 L 71 66 C 74 66 76 65 76 62 L 82 14" fill="none"
+                      stroke="#334155" stroke-width="2.5" stroke-linecap="round" />
+                    <path d="M 41 34 Q 51 30 60 34 T 79 34 L 76 62 C 76 64 74 65 71 65 L 49 65 C 46 65 44 64 44 62 Z"
+                      fill="#DBEAFE" stroke="#2563EB" stroke-width="2" />
+                    <circle cx="52" cy="46" r="2.2" fill="#2563EB" />
+                    <circle cx="63" cy="43" r="2.2" fill="#2563EB" />
+                    <circle cx="57" cy="55" r="2.2" fill="#2563EB" />
+                    <circle cx="68" cy="53" r="2.2" fill="#2563EB" />
+                  </svg>
+                </div>
+                <div class="flex items-center gap-2">
+                  <span class="w-2.5 h-2.5 rounded-full bg-blue-600"></span>
+                  <h3 class="font-bold text-slate-900 text-sm sm:text-base">Benda Cair</h3>
+                </div>
+                <p class="text-xs sm:text-sm text-slate-600 mt-1.5 leading-relaxed">
+                  Volume tetap, bentuk berubah mengikuti wadahnya, partikel agak renggang.
+                </p>
+              </div>
+              <p class="text-xs font-semibold text-blue-700 mt-3 pt-2 border-t border-blue-100">
+                Contoh: Air minum, susu cair, mentega cair.
+              </p>
+            </div>
+
+            <!-- Gas (Hijau #16A34A) -->
+            <div class="border border-slate-200 rounded-xl p-4 bg-green-50/30 flex flex-col justify-between">
+              <div>
+                <div
+                  class="w-full h-24 rounded-lg bg-white border border-green-100 mb-3 flex items-center justify-center p-2">
+                  <svg viewBox="0 0 120 76" class="w-full h-full pointer-events-none">
+                    <rect x="34" y="14" width="52" height="50" rx="8" fill="#F0FDF4" stroke="#16A34A" stroke-width="2.2"
+                      stroke-dasharray="4 3" />
+                    <circle cx="46" cy="26" r="3" fill="#16A34A" />
+                    <circle cx="72" cy="24" r="3" fill="#16A34A" />
+                    <circle cx="59" cy="39" r="3" fill="#16A34A" />
+                    <circle cx="45" cy="52" r="3" fill="#16A34A" />
+                    <circle cx="74" cy="50" r="3" fill="#16A34A" />
+                    <path d="M 50 26 L 56 23 M 66 42 L 71 45" stroke="#16A34A" stroke-width="1.5"
+                      stroke-linecap="round" />
+                  </svg>
+                </div>
+                <div class="flex items-center gap-2">
+                  <span class="w-2.5 h-2.5 rounded-full bg-green-600"></span>
+                  <h3 class="font-bold text-slate-900 text-sm sm:text-base">Benda Gas</h3>
+                </div>
+                <p class="text-xs sm:text-sm text-slate-600 mt-1.5 leading-relaxed">
+                  Bentuk dan volume berubah mengisi seluruh ruang, partikel bergerak bebas.
+                </p>
+              </div>
+              <p class="text-xs font-semibold text-green-700 mt-3 pt-2 border-t border-green-100">
+                Contoh: Uap air, udara, gas belerang.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Konsep Kalor -->
+        <div
+          class="lg:col-span-5 bg-white border border-slate-200 rounded-2xl p-5 sm:p-6 shadow-sm flex flex-col justify-between">
+          <div>
+            <h2 class="text-base sm:text-lg font-bold text-slate-900 mb-1">B. Peran Kalor (Energi Panas)</h2>
+            <p class="text-sm text-slate-600 mb-4">Perubahan wujud terjadi karena benda menerima atau melepaskan kalor.
+            </p>
+
+            <div class="space-y-3">
+              <div class="border-l-4 border-red-600 bg-red-50/60 rounded-r-xl p-3.5">
+                <div class="flex items-center justify-between">
+                  <span class="font-bold text-red-700 text-sm">Menerima / Menyerap Kalor</span>
+                  <span class="text-xs font-semibold px-2 py-0.5 rounded bg-red-100 text-red-700">Suhu Naik</span>
+                </div>
+                <p class="text-xs sm:text-sm text-slate-700 mt-1">
+                  Benda mendapat panas dari lingkungan. Terjadi pada proses: <strong>Mencair, Menguap,
+                    Menyublim</strong>.
+                </p>
+              </div>
+
+              <div class="border-l-4 border-blue-600 bg-blue-50/60 rounded-r-xl p-3.5">
+                <div class="flex items-center justify-between">
+                  <span class="font-bold text-blue-700 text-sm">Melepaskan Kalor</span>
+                  <span class="text-xs font-semibold px-2 py-0.5 rounded bg-blue-100 text-blue-700">Suhu Turun</span>
+                </div>
+                <p class="text-xs sm:text-sm text-slate-700 mt-1">
+                  Benda membuang panas ke lingkungan yang lebih dingin. Terjadi pada proses: <strong>Membeku, Mengembun,
+                    Mengkristal</strong>.
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <div class="mt-4 pt-3 border-t border-amber-200 bg-amber-50/70 rounded-xl p-3 text-xs text-slate-700">
+            <strong class="text-amber-800">Sorotan Konsep:</strong> Uap air (gas) tidak terlihat oleh mata. Titik-titik
+            air yang terlihat di udara dingin atau tutup ketel adalah hasil <strong>pengembunan</strong>.
+          </div>
+        </div>
+      </div>
+
+      <!-- Bagian C: Segitiga Perubahan Wujud Zat Interaktif -->
+      <div class="bg-white border border-slate-200 rounded-2xl p-5 sm:p-6 shadow-sm space-y-5">
+        <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-3">
+          <div>
+            <h2 class="text-base sm:text-lg font-bold text-slate-900">C. Segitiga Perubahan Wujud Zat Interaktif</h2>
+            <p class="text-sm text-slate-600">
+              Amati gerak partikel di tiap wujud zat, klik panah atau tombol proses untuk melihat aliran partikel &amp;
+              ilustrasi contohnya.
+            </p>
+          </div>
+
+          <!-- Switch Mode: Jelajah vs Tantangan Tebak Panah -->
+          <div class="inline-flex bg-slate-100 p-1 rounded-xl border border-slate-200 self-start">
+            <button type="button" id="btn-mode-explore"
+              class="cursor-pointer px-3.5 py-2 rounded-lg text-xs font-bold bg-white text-slate-900 shadow-sm border border-slate-200/80 transition-all">
+              Mode Jelajah
+            </button>
+            <button type="button" id="btn-mode-challenge"
+              class="cursor-pointer px-3.5 py-2 rounded-lg text-xs font-bold text-amber-800 hover:bg-amber-50 transition-all flex items-center gap-1.5">
+              <span class="w-2 h-2 rounded-full bg-amber-500"></span>
+              Tantangan Tebak Panah
+            </button>
+          </div>
+        </div>
+
+        <!-- Bar Tantangan Cepat (Muncul saat Mode Tantangan aktif) -->
+        <div id="triangle-challenge-bar" class="hidden border-2 border-amber-500 bg-amber-50/70 rounded-xl p-4 sm:p-5">
+          <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 mb-2">
+            <div class="flex items-center gap-2">
+              <span
+                class="text-xs font-extrabold uppercase tracking-wider px-2.5 py-0.5 rounded bg-amber-600 text-white">
+                Tantangan Segitiga Zat
+              </span>
+              <span class="text-xs font-bold text-slate-700">
+                Soal <span id="tri-q-num">1</span>/6 • Skor: <span id="tri-score" class="text-green-700">0</span>
+              </span>
+            </div>
+            <button type="button" id="btn-next-tri-challenge"
+              class="cursor-pointer text-xs font-semibold text-amber-900 underline hover:text-amber-700 self-start sm:self-auto">
+              Lewati / Soal Berikutnya →
+            </button>
+          </div>
+          <p id="tri-prompt-text" class="text-sm sm:text-base font-bold text-slate-900">
+            Klik panah yang menunjukkan proses yang diminta!
+          </p>
+          <div id="tri-feedback" class="hidden mt-3 text-xs sm:text-sm font-semibold px-3.5 py-2.5 rounded-lg"></div>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
+          <!-- SVG Segitiga Perubahan Wujud dengan Hitbox Lebar & Partikel Animasi -->
+          <div
+            class="lg:col-span-7 bg-slate-50/80 border border-slate-200 rounded-xl p-3 sm:p-4 flex flex-col justify-between">
+            <div class="flex flex-wrap items-center justify-between gap-2 px-1 pb-2 text-xs font-semibold">
+              <div class="flex items-center gap-4">
+                <span class="inline-flex items-center gap-1.5 text-red-600">
+                  <span class="w-3 h-3 rounded-full bg-red-600 inline-block"></span> Menyerap Kalor
+                </span>
+                <span class="inline-flex items-center gap-1.5 text-blue-600">
+                  <span class="w-3 h-3 rounded-full bg-blue-600 inline-block"></span> Melepaskan Kalor
+                </span>
+              </div>
+              <span class="text-slate-500">Klik panah / label pada segitiga</span>
+            </div>
+
+            <svg id="triangle-svg" viewBox="0 0 640 440" class="w-full h-auto select-none" role="img"
+              aria-label="Diagram Segitiga Perubahan Wujud Benda Interaktif">
+              <defs>
+                <marker id="arrow-red" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6"
+                  orient="auto-start-reverse">
+                  <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#DC2626" />
+                </marker>
+                <marker id="arrow-blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6"
+                  orient="auto-start-reverse">
+                  <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#2563EB" />
+                </marker>
+              </defs>
+
+              <!-- Layer Partikel Bergerak Sepanjang Panah Aktif -->
+              <g id="active-flow-particles" style="pointer-events: none;"></g>
+
+              <!-- ================= 6 PANAH PROSES DENGAN HITBOX TRANSPARAN LEBAR ================= -->
+              <!-- 1. MENCAIR: Padat -> Cair (Merah, Atas) -->
+              <g class="svg-process-group" data-process="mencair" id="node-mencair">
+                <line x1="196" y1="354" x2="436" y2="354" stroke="transparent" stroke-width="28"
+                  pointer-events="stroke" />
+                <line id="line-mencair" x1="196" y1="354" x2="436" y2="354" stroke="#DC2626" stroke-width="4"
+                  marker-end="url(#arrow-red)" style="pointer-events: none;" />
+                <rect id="pill-mencair" x="260" y="322" width="116" height="26" rx="7" fill="#FEF2F2" stroke="#DC2626"
+                  stroke-width="1.8" />
+                <text id="txt-mencair" x="318" y="339" text-anchor="middle" fill="#DC2626" font-size="13"
+                  font-weight="800" style="pointer-events: none;">1. Mencair</text>
+              </g>
+
+              <!-- 2. MEMBEKU: Cair -> Padat (Biru, Bawah) -->
+              <g class="svg-process-group" data-process="membeku" id="node-membeku">
+                <line x1="442" y1="382" x2="202" y2="382" stroke="transparent" stroke-width="28"
+                  pointer-events="stroke" />
+                <line id="line-membeku" x1="442" y1="382" x2="202" y2="382" stroke="#2563EB" stroke-width="4"
+                  marker-end="url(#arrow-blue)" style="pointer-events: none;" />
+                <rect id="pill-membeku" x="260" y="390" width="116" height="26" rx="7" fill="#EFF6FF" stroke="#2563EB"
+                  stroke-width="1.8" />
+                <text id="txt-membeku" x="318" y="407" text-anchor="middle" fill="#2563EB" font-size="13"
+                  font-weight="800" style="pointer-events: none;">2. Membeku</text>
+              </g>
+
+              <!-- 3. MENGUAP: Cair -> Gas (Merah, Sisi Kanan Luar) -->
+              <g class="svg-process-group" data-process="menguap" id="node-menguap">
+                <line x1="528" y1="322" x2="404" y2="82" stroke="transparent" stroke-width="28"
+                  pointer-events="stroke" />
+                <line id="line-menguap" x1="528" y1="322" x2="404" y2="82" stroke="#DC2626" stroke-width="4"
+                  marker-end="url(#arrow-red)" style="pointer-events: none;" />
+                <rect id="pill-menguap" x="478" y="174" width="120" height="26" rx="7" fill="#FEF2F2" stroke="#DC2626"
+                  stroke-width="1.8" />
+                <text id="txt-menguap" x="538" y="191" text-anchor="middle" fill="#DC2626" font-size="13"
+                  font-weight="800" style="pointer-events: none;">3. Menguap</text>
+              </g>
+
+              <!-- 4. MENGEMBUN: Gas -> Cair (Biru, Sisi Kanan Dalam) -->
+              <g class="svg-process-group" data-process="mengembun" id="node-mengembun">
+                <line x1="376" y1="98" x2="498" y2="326" stroke="transparent" stroke-width="28"
+                  pointer-events="stroke" />
+                <line id="line-mengembun" x1="376" y1="98" x2="498" y2="326" stroke="#2563EB" stroke-width="4"
+                  marker-end="url(#arrow-blue)" style="pointer-events: none;" />
+                <rect id="pill-mengembun" x="314" y="216" width="126" height="26" rx="7" fill="#EFF6FF" stroke="#2563EB"
+                  stroke-width="1.8" />
+                <text id="txt-mengembun" x="377" y="233" text-anchor="middle" fill="#2563EB" font-size="13"
+                  font-weight="800" style="pointer-events: none;">4. Mengembun</text>
+              </g>
+
+              <!-- 5. MENYUBLIM: Padat -> Gas (Merah, Sisi Kiri Luar) -->
+              <g class="svg-process-group" data-process="menyublim" id="node-menyublim">
+                <line x1="112" y1="322" x2="236" y2="82" stroke="transparent" stroke-width="28"
+                  pointer-events="stroke" />
+                <line id="line-menyublim" x1="112" y1="322" x2="236" y2="82" stroke="#DC2626" stroke-width="4"
+                  marker-end="url(#arrow-red)" style="pointer-events: none;" />
+                <rect id="pill-menyublim" x="42" y="174" width="122" height="26" rx="7" fill="#FEF2F2" stroke="#DC2626"
+                  stroke-width="1.8" />
+                <text id="txt-menyublim" x="103" y="191" text-anchor="middle" fill="#DC2626" font-size="13"
+                  font-weight="800" style="pointer-events: none;">5. Menyublim</text>
+              </g>
+
+              <!-- 6. MENGKRISTAL: Gas -> Padat (Biru, Sisi Kiri Dalam) -->
+              <g class="svg-process-group" data-process="mengkristal" id="node-mengkristal">
+                <line x1="264" y1="98" x2="142" y2="326" stroke="transparent" stroke-width="28"
+                  pointer-events="stroke" />
+                <line id="line-mengkristal" x1="264" y1="98" x2="142" y2="326" stroke="#2563EB" stroke-width="4"
+                  marker-end="url(#arrow-blue)" style="pointer-events: none;" />
+                <rect id="pill-mengkristal" x="190" y="216" width="128" height="26" rx="7" fill="#EFF6FF"
+                  stroke="#2563EB" stroke-width="1.8" />
+                <text id="txt-mengkristal" x="254" y="233" text-anchor="middle" fill="#2563EB" font-size="13"
+                  font-weight="800" style="pointer-events: none;">6. Mengkristal</text>
+              </g>
+
+              <!-- ================= 3 SIMPUL WUJUD ZAT (DENGAN PARTIKEL HIDUP) ================= -->
+              <!-- GAS (Atas Tengah - Hijau #16A34A) -->
+              <g transform="translate(245, 16)" style="pointer-events: none;">
+                <rect x="0" y="0" width="150" height="74" rx="14" fill="#16A34A" />
+                <rect x="10" y="34" width="130" height="32" rx="8" fill="#14532D" fill-opacity="0.35" />
+                <text x="75" y="24" text-anchor="middle" fill="#FFFFFF" font-size="16" font-weight="800">GAS</text>
+                <g id="particles-gas"></g>
+              </g>
+
+              <!-- PADAT (Kiri Bawah - Merah #DC2626) -->
+              <g transform="translate(36, 332)" style="pointer-events: none;">
+                <rect x="0" y="0" width="152" height="74" rx="14" fill="#DC2626" />
+                <rect x="10" y="34" width="132" height="32" rx="8" fill="#7F1D1D" fill-opacity="0.35" />
+                <text x="76" y="24" text-anchor="middle" fill="#FFFFFF" font-size="16" font-weight="800">PADAT</text>
+                <g id="particles-padat"></g>
+              </g>
+
+              <!-- CAIR (Kanan Bawah - Biru #2563EB) -->
+              <g transform="translate(452, 332)" style="pointer-events: none;">
+                <rect x="0" y="0" width="152" height="74" rx="14" fill="#2563EB" />
+                <rect x="10" y="34" width="132" height="32" rx="8" fill="#1E3A8A" fill-opacity="0.35" />
+                <text x="76" y="24" text-anchor="middle" fill="#FFFFFF" font-size="16" font-weight="800">CAIR</text>
+                <g id="particles-cair"></g>
+              </g>
+            </svg>
+          </div>
+
+          <!-- Panel Detail Proses Terpilih + Gambar Ilustrasi Contoh -->
+          <div class="lg:col-span-5 flex flex-col justify-between space-y-4">
+            <!-- Tombol Cepat Pilih 6 Proses -->
+            <div class="grid grid-cols-3 gap-2">
+              <button type="button" data-proc="mencair"
+                class="proc-pill cursor-pointer px-2.5 py-2 rounded-lg text-xs font-bold border transition-all bg-red-600 text-white border-red-600">
+                1. Mencair
+              </button>
+              <button type="button" data-proc="membeku"
+                class="proc-pill cursor-pointer px-2.5 py-2 rounded-lg text-xs font-bold border transition-all bg-white text-slate-700 border-slate-200 hover:bg-slate-50">
+                2. Membeku
+              </button>
+              <button type="button" data-proc="menguap"
+                class="proc-pill cursor-pointer px-2.5 py-2 rounded-lg text-xs font-bold border transition-all bg-white text-slate-700 border-slate-200 hover:bg-slate-50">
+                3. Menguap
+              </button>
+              <button type="button" data-proc="mengembun"
+                class="proc-pill cursor-pointer px-2.5 py-2 rounded-lg text-xs font-bold border transition-all bg-white text-slate-700 border-slate-200 hover:bg-slate-50">
+                4. Mengembun
+              </button>
+              <button type="button" data-proc="menyublim"
+                class="proc-pill cursor-pointer px-2.5 py-2 rounded-lg text-xs font-bold border transition-all bg-white text-slate-700 border-slate-200 hover:bg-slate-50">
+                5. Menyublim
+              </button>
+              <button type="button" data-proc="mengkristal"
+                class="proc-pill cursor-pointer px-2.5 py-2 rounded-lg text-xs font-bold border transition-all bg-white text-slate-700 border-slate-200 hover:bg-slate-50">
+                6. Mengkristal
+              </button>
+            </div>
+
+            <!-- Kartu Informasi & Ilustrasi Visual Proses -->
+            <div id="process-detail-card"
+              class="flex-1 border border-slate-200 rounded-xl p-4 sm:p-5 bg-white flex flex-col justify-between space-y-3.5">
+              <div>
+                <div class="flex flex-wrap items-center justify-between gap-2 mb-2.5">
+                  <h3 id="proc-title" class="text-lg font-extrabold text-slate-900">1. Mencair</h3>
+                  <span id="proc-direction"
+                    class="text-xs font-bold px-2.5 py-1 rounded-full bg-amber-100 text-amber-800">
+                    Padat → Cair
+                  </span>
+                </div>
+
+                <div id="proc-kalor-badge"
+                  class="inline-block text-xs font-semibold px-3 py-1 rounded-md bg-red-50 text-red-700 border border-red-200 mb-3">
+                  Menyerap / Menerima Kalor
+                </div>
+
+                <!-- Kotak Ilustrasi SVG Contoh Nyata -->
+                <div id="proc-illustration-box"
+                  class="w-full h-36 rounded-xl border border-slate-200 bg-slate-50/70 mb-3 flex items-center justify-center p-2 overflow-hidden">
+                </div>
+
+                <p id="proc-desc" class="text-xs sm:text-sm text-slate-700 leading-relaxed">
+                  Perubahan wujud benda dari padat menjadi cair karena benda menerima energi panas (kalor) dari
+                  lingkungan sekitarnya.
+                </p>
+              </div>
+
+              <div class="bg-slate-50 rounded-lg p-3 border border-slate-200/80">
+                <p class="text-[11px] font-bold uppercase tracking-wider text-slate-500 mb-1">Contoh Peristiwa Nyata:
+                </p>
+                <ul id="proc-examples" class="text-xs text-slate-700 space-y-1 list-disc list-inside">
+                  <li>Es batu di ruang terbuka meleleh menjadi air.</li>
+                  <li>Mentega dipanaskan di atas wajan berubah cair.</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Bagian D: Faktor Kecepatan Penguapan -->
+      <div class="bg-white border border-slate-200 rounded-2xl p-5 sm:p-6 shadow-sm space-y-6">
+        <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+          <div>
+            <h2 class="text-base sm:text-lg font-bold text-slate-900">D. Faktor yang Memengaruhi Kecepatan Penguapan
+            </h2>
+            <p class="text-sm text-slate-600">
+              Ketiga wadah di bawah ini berisi <strong>volume air yang sama (200 ml)</strong>. Klik masing-masing wadah
+              atau tekan <strong>Uji Penguapan</strong>!
+            </p>
+          </div>
+
+          <div class="flex items-center gap-2 shrink-0">
+            <button type="button" id="btn-test-wadah"
+              class="cursor-pointer px-4 py-2.5 rounded-xl bg-amber-600 hover:bg-amber-700 text-white text-xs sm:text-sm font-bold transition-all shadow-sm">
+              Uji Penguapan
+            </button>
+            <button type="button" id="btn-reset-wadah"
+              class="cursor-pointer px-3.5 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs sm:text-sm font-semibold transition-all">
+              Isi Ulang Air
+            </button>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-12 gap-6 items-center">
+          <div class="md:col-span-7 grid grid-cols-3 gap-3 sm:gap-4">
+            <!-- Wadah A -->
+            <button type="button" data-wadah="A" id="btn-wadah-A"
+              class="wadah-btn cursor-pointer border-2 border-blue-600 bg-blue-50/40 rounded-xl p-3 sm:p-4 flex flex-col items-center justify-end h-52 transition-all text-center relative">
+              <span id="status-wadah-A"
+                class="text-[11px] font-bold text-green-700 bg-green-100 px-2 py-0.5 rounded mb-1 pointer-events-none">
+                200 ml
+              </span>
+              <div id="steam-wadah-A"
+                class="text-xs font-bold text-green-600 opacity-0 transition-opacity pointer-events-none">~ ~ ~</div>
+              <div class="w-full flex-1 flex items-end justify-center pb-3 pointer-events-none">
+                <div
+                  class="w-28 sm:w-32 h-11 border-x-2 border-b-2 border-slate-700 rounded-b-md flex items-end overflow-hidden bg-white">
+                  <div id="water-level-A"
+                    class="w-full bg-blue-500/85 border-t-2 border-blue-600 transition-all duration-300"
+                    style="height: 60%;"></div>
+                </div>
+              </div>
+              <span class="font-bold text-sm text-slate-900 pointer-events-none">Wadah A</span>
+              <span class="text-xs text-slate-500 pointer-events-none">Lebar &amp; Dangkal</span>
+            </button>
+
+            <!-- Wadah B -->
+            <button type="button" data-wadah="B" id="btn-wadah-B"
+              class="wadah-btn cursor-pointer border border-slate-200 bg-white hover:bg-slate-50 rounded-xl p-3 sm:p-4 flex flex-col items-center justify-end h-52 transition-all text-center relative">
+              <span id="status-wadah-B"
+                class="text-[11px] font-bold text-slate-600 bg-slate-100 px-2 py-0.5 rounded mb-1 pointer-events-none">
+                200 ml
+              </span>
+              <div id="steam-wadah-B"
+                class="text-xs font-bold text-green-600 opacity-0 transition-opacity pointer-events-none">~ ~</div>
+              <div class="w-full flex-1 flex items-end justify-center pb-3 pointer-events-none">
+                <div
+                  class="w-20 h-20 border-x-2 border-b-2 border-slate-700 rounded-b-md flex items-end overflow-hidden bg-white">
+                  <div id="water-level-B"
+                    class="w-full bg-blue-500/85 border-t-2 border-blue-600 transition-all duration-300"
+                    style="height: 60%;"></div>
+                </div>
+              </div>
+              <span class="font-bold text-sm text-slate-900 pointer-events-none">Wadah B</span>
+              <span class="text-xs text-slate-500 pointer-events-none">Sedang</span>
+            </button>
+
+            <!-- Wadah C -->
+            <button type="button" data-wadah="C" id="btn-wadah-C"
+              class="wadah-btn cursor-pointer border border-slate-200 bg-white hover:bg-slate-50 rounded-xl p-3 sm:p-4 flex flex-col items-center justify-end h-52 transition-all text-center relative">
+              <span id="status-wadah-C"
+                class="text-[11px] font-bold text-slate-600 bg-slate-100 px-2 py-0.5 rounded mb-1 pointer-events-none">
+                200 ml
+              </span>
+              <div id="steam-wadah-C"
+                class="text-xs font-bold text-green-600 opacity-0 transition-opacity pointer-events-none">~</div>
+              <div class="w-full flex-1 flex items-end justify-center pb-3 pointer-events-none">
+                <div
+                  class="w-11 h-28 border-x-2 border-b-2 border-slate-700 rounded-b-md flex items-end overflow-hidden bg-white">
+                  <div id="water-level-C"
+                    class="w-full bg-blue-500/85 border-t-2 border-blue-600 transition-all duration-300"
+                    style="height: 75%;"></div>
+                </div>
+              </div>
+              <span class="font-bold text-sm text-slate-900 pointer-events-none">Wadah C</span>
+              <span class="text-xs text-slate-500 pointer-events-none">Sempit &amp; Tinggi</span>
+            </button>
+          </div>
+
+          <!-- Penjelasan Wadah -->
+          <div id="wadah-explanation" class="md:col-span-5 border border-slate-200 rounded-xl p-5 bg-slate-50/70">
+            <div class="inline-block text-xs font-bold px-2.5 py-1 rounded bg-green-100 text-green-700 mb-2">
+              Penguapan Paling Cepat
+            </div>
+            <h3 class="font-bold text-slate-900 text-base mb-1.5">Wadah A (Permukaan Paling Luas)</h3>
+            <p class="text-sm text-slate-700 leading-relaxed">
+              Air pada <strong>Wadah A</strong> akan menguap paling cepat karena memiliki <strong>luas permukaan atas
+                paling besar</strong> yang bersentuhan langsung dengan udara dan panas. Semakin luas permukaan zat cair,
+              semakin cepat proses penguapan terjadi.
+            </p>
+          </div>
+        </div>
+      </div>
+
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- TAB 2: SIMULASI KALOR & PENGUAPAN                         -->
+    <!-- ========================================================= -->
+    <section id="panel-simulasi" class="hidden space-y-8">
+
+      <!-- Simulasi A: Pengatur Kalor / Suhu pada Zat -->
+      <div class="bg-white border border-slate-200 rounded-2xl p-5 sm:p-6 shadow-sm">
+        <div class="mb-5">
+          <h2 class="text-base sm:text-lg font-bold text-slate-900">1. Simulasi Pengaruh Kalor terhadap Wujud Benda</h2>
+          <p class="text-sm text-slate-600">Pilih benda uji di bawah ini, lalu geser pengaturan kalor (panas/dingin)
+            untuk melihat perubahan wujudnya.</p>
+        </div>
+
+        <!-- Pemilih Benda Uji -->
+        <div class="flex flex-wrap gap-2.5 mb-6">
+          <button type="button" data-simmat="air" id="sim-mat-air"
+            class="sim-mat-btn cursor-pointer px-4 py-2.5 rounded-xl text-sm font-semibold border bg-blue-600 text-white border-blue-600 transition-all">
+            Benda 1: Air / Es Batu
+          </button>
+          <button type="button" data-simmat="kapur" id="sim-mat-kapur"
+            class="sim-mat-btn cursor-pointer px-4 py-2.5 rounded-xl text-sm font-semibold border bg-white text-slate-700 border-slate-200 hover:bg-slate-50 transition-all">
+            Benda 2: Kapur Barus (Kamfer)
+          </button>
+          <button type="button" data-simmat="belerang" id="sim-mat-belerang"
+            class="sim-mat-btn cursor-pointer px-4 py-2.5 rounded-xl text-sm font-semibold border bg-white text-slate-700 border-slate-200 hover:bg-slate-50 transition-all">
+            Benda 3: Gas Belerang
+          </button>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
+          <!-- Panel Visual Wadah Simulasi -->
+          <div
+            class="lg:col-span-5 border border-slate-200 rounded-xl p-6 bg-slate-50 flex flex-col items-center justify-center min-h-[270px]">
+            <div id="sim-visual-box"
+              class="w-48 h-48 rounded-2xl border-2 border-slate-300 bg-white flex flex-col items-center justify-center p-4 text-center transition-all shadow-sm">
+            </div>
+            <div class="mt-4 text-center">
+              <span id="sim-state-badge"
+                class="inline-block text-xs font-bold px-3 py-1 rounded-full bg-blue-100 text-blue-700">
+                Wujud: Cair
+              </span>
+            </div>
+          </div>
+
+          <!-- Panel Kontrol Slider & Penjelasan Ilmiah -->
+          <div class="lg:col-span-7 space-y-5">
+            <div class="border border-slate-200 rounded-xl p-5 bg-white">
+              <div class="flex items-center justify-between mb-2">
+                <label for="kalor-slider" class="text-sm font-bold text-slate-800">Tingkat Energi Kalor / Suhu</label>
+                <span id="sim-temp-label"
+                  class="text-sm font-extrabold text-slate-900 bg-slate-100 px-3 py-1 rounded-lg">
+                  Suhu Ruang (25°C)
+                </span>
+              </div>
+
+              <input id="kalor-slider" type="range" min="0" max="100" value="45" />
+
+              <div class="flex justify-between text-xs font-semibold text-slate-500 mt-2">
+                <span class="text-blue-600">Melepas Kalor (Dingin)</span>
+                <span>Normal</span>
+                <span class="text-red-600">Menerima Kalor (Panas)</span>
+              </div>
+            </div>
+
+            <!-- Hasil Pengamatan Ilmiah -->
+            <div id="sim-result-box" class="border border-slate-200 rounded-xl p-5 bg-slate-50/80 space-y-2">
+              <div class="flex items-center justify-between">
+                <span class="text-xs font-bold uppercase tracking-wider text-slate-500">Hasil Pengamatan</span>
+                <span id="sim-process-tag" class="text-xs font-bold px-2.5 py-0.5 rounded bg-slate-200 text-slate-800">
+                  Stabil
+                </span>
+              </div>
+              <h3 id="sim-result-title" class="text-base font-bold text-slate-900">Air Berwujud Cair</h3>
+              <p id="sim-result-desc" class="text-sm text-slate-700 leading-relaxed">
+                Pada suhu ruang normal, air berada dalam wujud cair. Geser ke kiri untuk melepaskan kalor (membeku) atau
+                ke kanan untuk memberi kalor (menguap).
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Simulasi B: Tabel Pengamatan Volume Penguapan Air -->
+      <div class="bg-white border border-slate-200 rounded-2xl p-5 sm:p-6 shadow-sm">
+        <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 mb-5">
+          <div>
+            <h2 class="text-base sm:text-lg font-bold text-slate-900">2. Simulasi Tabel Pengamatan Penguapan Air</h2>
+            <p class="text-sm text-slate-600">
+              Sebanyak <strong>500 ml</strong> air dipanaskan di atas kompor. Setiap <strong>5 menit</strong>, volume
+              air berkurang <strong>50 ml</strong> karena menguap.
+            </p>
+          </div>
+          <div class="flex items-center gap-2">
+            <button type="button" id="btn-step-evap"
+              class="cursor-pointer px-4 py-2.5 rounded-xl bg-red-600 hover:bg-red-700 text-white text-xs sm:text-sm font-semibold transition-all shadow-sm">
+              Tambah 5 Menit
+            </button>
+            <button type="button" id="btn-reset-evap"
+              class="cursor-pointer px-3.5 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs sm:text-sm font-semibold transition-all">
+              Reset
+            </button>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-12 gap-6 items-start">
+          <!-- Visual Gelas Ukur -->
+          <div class="md:col-span-4 border border-slate-200 rounded-xl p-5 bg-slate-50 flex flex-col items-center">
+            <div
+              class="w-28 h-48 border-x-2 border-b-2 border-slate-700 rounded-b-xl bg-white relative flex items-end overflow-hidden">
+              <div id="evap-water-bar"
+                class="w-full bg-blue-500/85 border-t-2 border-blue-600 transition-all duration-300"
+                style="height: 100%;"></div>
+              <div
+                class="absolute inset-0 flex flex-col justify-between py-2 px-2 text-[10px] font-mono text-slate-500 pointer-events-none">
+                <span>500 ml</span>
+                <span>400 ml</span>
+                <span>300 ml</span>
+                <span>200 ml</span>
+                <span>100 ml</span>
+              </div>
+            </div>
+            <div class="mt-3 text-center">
+              <p class="text-xs text-slate-500">Waktu: <strong id="evap-time-display" class="text-slate-900">0
+                  Menit</strong></p>
+              <p class="text-sm font-bold text-blue-600 mt-0.5">Sisa Volume: <span id="evap-vol-display">500 ml</span>
+              </p>
+            </div>
+          </div>
+
+          <!-- Tabel Data Otomatis -->
+          <div class="md:col-span-8 overflow-x-auto border border-slate-200 rounded-xl">
+            <table class="w-full text-left border-collapse text-sm">
+              <thead>
+                <tr class="bg-slate-100 border-b border-slate-200 text-slate-700">
+                  <th class="py-3 px-4 font-bold">Waktu Memanaskan (Menit)</th>
+                  <th class="py-3 px-4 font-bold">Volume Air Sisa (ml)</th>
+                  <th class="py-3 px-4 font-bold">Air yang Menguap (ml)</th>
+                </tr>
+              </thead>
+              <tbody id="evap-table-body" class="divide-y divide-slate-200">
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- TAB 3: LATIHAN SOAL INTERAKTIF (MODEL PH SD AL AZHAR)     -->
+    <!-- ========================================================= -->
+    <section id="panel-latihan" class="hidden space-y-6">
+
+      <!-- Header Skor & Progres -->
+      <div
+        class="bg-white border border-slate-200 rounded-2xl p-5 sm:p-6 shadow-sm flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+        <div>
+          <h2 class="text-base sm:text-lg font-bold text-slate-900">Latihan Soal Penilaian Harian (16 Soal)</h2>
+          <p class="text-sm text-slate-600">Pilih jawaban lalu tekan <strong>Cek Jawaban</strong> untuk melihat koreksi
+            dan pembahasan langsung.</p>
+        </div>
+        <div class="flex flex-wrap items-center gap-3">
+          <div class="bg-slate-100 border border-slate-200 px-4 py-2 rounded-xl text-sm">
+            Terjawab: <strong id="quiz-answered-count" class="text-slate-900">0</strong>/16
+          </div>
+          <div class="bg-green-50 border border-green-200 px-4 py-2 rounded-xl text-sm text-green-800">
+            Benar: <strong id="quiz-score-count">0</strong>
+          </div>
+          <button type="button" id="btn-reset-quiz"
+            class="cursor-pointer px-3.5 py-2 rounded-xl border border-slate-300 hover:bg-slate-50 text-xs sm:text-sm font-semibold text-slate-700 transition-all">
+            Ulangi
+          </button>
+        </div>
+      </div>
+
+      <!-- Daftar 16 Soal -->
+      <div class="quiz-dots" id="quiz-slide-dots" aria-label="Pilih nomor soal"></div>
+      <div id="quiz-container" class="space-y-5">
+      </div>
+      <div class="quiz-pager" aria-label="Navigasi soal">
+        <button type="button" id="quiz-previous">← Sebelumnya</button>
+        <span class="quiz-page-status" id="quiz-page-status" aria-live="polite"></span>
+        <button type="button" id="quiz-next">Berikutnya →</button>
+      </div>
+
+      <!-- Ringkasan Hasil Akhir -->
+      <div id="quiz-summary-card"
+        class="hidden bg-white border-2 border-green-600 rounded-2xl p-6 text-center space-y-3 shadow-sm">
+        <span
+          class="inline-block text-xs font-bold uppercase tracking-wider px-3 py-1 rounded-full bg-green-100 text-green-700">
+          Latihan Selesai
+        </span>
+        <h3 class="text-xl sm:text-2xl font-extrabold text-slate-900">
+          Nilai Akhir Kamu: <span id="final-grade-text" class="text-green-600">100</span> / 100
+        </h3>
+        <p id="final-feedback-text" class="text-sm text-slate-600 max-w-xl mx-auto">
+          Kamu sudah memahami konsep perubahan wujud benda serta perpindahan kalor dengan sangat baik.
+        </p>
+        <div class="pt-2">
+          <button type="button" id="btn-reset-quiz-bottom"
+            class="cursor-pointer px-5 py-2.5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-sm font-semibold transition-all">
+            Kerjakan Ulang Latihan
+          </button>
+        </div>
+      </div>
+
+    </section>
+
+  </main>
+
+  <footer class="border-t border-slate-200 bg-slate-50/70 py-4 px-4 sm:px-6 text-center text-xs text-slate-500">
+    Modul Pembelajaran Interaktif IPAS Kelas 4 SD • Bab 2: Perubahan Wujud Benda
+  </footer>
+
+  <!-- ========================================================= -->
+  <!-- JAVASCRIPT LOGIKA INTERAKTIF                              -->
+  <!-- ========================================================= -->
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      let soundEnabled = true;
+      let soundContext;
+      const soundToggle = document.getElementById('sound-toggle');
+      function playSound(kind = 'tap') {
+        if (!soundEnabled) return;
+        const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+        if (!AudioContextClass) return;
+        try {
+          soundContext ||= new AudioContextClass();
+          if (soundContext.state === 'suspended') soundContext.resume();
+          const now = soundContext.currentTime;
+          const notes = kind === 'correct' ? [523, 659, 784] : kind === 'wrong' ? [280, 210] : kind === 'slide' ? [440, 587] : [520];
+          notes.forEach((frequency, index) => {
+            const startAt = now + index * (kind === 'correct' ? 0.105 : 0.065);
+            const duration = kind === 'wrong' ? 0.12 : 0.095;
+            const oscillator = soundContext.createOscillator();
+            const gain = soundContext.createGain();
+            oscillator.type = kind === 'wrong' ? 'triangle' : 'sine';
+            oscillator.frequency.setValueAtTime(frequency, startAt);
+            gain.gain.setValueAtTime(0.0001, startAt);
+            gain.gain.exponentialRampToValueAtTime(kind === 'correct' ? 0.055 : 0.035, startAt + 0.018);
+            gain.gain.exponentialRampToValueAtTime(0.0001, startAt + duration);
+            oscillator.connect(gain);
+            gain.connect(soundContext.destination);
+            oscillator.start(startAt);
+            oscillator.stop(startAt + duration + 0.01);
+          });
+        } catch { /* Suara opsional; interaksi tetap berjalan jika audio tidak tersedia. */ }
+      }
+      soundToggle.addEventListener('click', () => {
+        soundEnabled = !soundEnabled;
+        soundToggle.setAttribute('aria-pressed', String(soundEnabled));
+        soundToggle.setAttribute('aria-label', soundEnabled ? 'Matikan efek suara' : 'Nyalakan efek suara');
+        soundToggle.textContent = soundEnabled ? '🔊 Suara aktif' : '🔇 Suara mati';
+        if (soundEnabled) playSound('tap');
+      });
+      const introScreen = document.getElementById('intro-screen');
+      document.getElementById('start-learning').addEventListener('click', () => {
+        playSound('tap');
+        introScreen.classList.add('is-leaving');
+        introScreen.setAttribute('aria-hidden', 'true');
+        window.setTimeout(() => {
+          introScreen.hidden = true;
+          document.getElementById('tab-btn-materi').focus({ preventScroll: true });
+        }, 460);
+      });
+
+      // -----------------------------------------------------------
+      // 1. NAVIGASI TAB
+      // -----------------------------------------------------------
+      const materialPanel = document.getElementById('panel-materi');
+      const originalBlocks = [...materialPanel.children];
+      const firstPair = [...originalBlocks[0].children];
+      const lessonBlocks = [firstPair[0], firstPair[1], originalBlocks[1], originalBlocks[2]];
+      const slideStage = document.createElement('div');
+      slideStage.className = 'slide-stage';
+      slideStage.setAttribute('aria-live', 'polite');
+      const meter = document.createElement('div');
+      meter.className = 'slide-meter';
+      meter.setAttribute('aria-hidden', 'true');
+      const meterFill = document.createElement('span');
+      meter.append(meterFill);
+      slideStage.append(meter);
+      const slides = lessonBlocks.map((block, index) => {
+        block.classList.remove('lg:col-span-7', 'lg:col-span-5');
+        block.classList.remove('space-y-8');
+        const slide = document.createElement('article');
+        slide.className = 'lesson-slide';
+        slide.hidden = index !== 0;
+        slide.setAttribute('aria-label', `Slide ${index + 1} dari ${lessonBlocks.length}`);
+        const kicker = document.createElement('p');
+        kicker.className = 'slide-kicker';
+        kicker.innerHTML = `<strong>LANGKAH 0${index + 1}</strong> &nbsp; / &nbsp; 0${lessonBlocks.length}`;
+        slide.append(kicker, block);
+        slideStage.append(slide);
+        return slide;
+      });
+      const controls = document.createElement('div');
+      controls.className = 'slide-controls';
+      const previousSlide = document.createElement('button');
+      previousSlide.type = 'button';
+      previousSlide.textContent = '← Sebelumnya';
+      const dots = document.createElement('div');
+      dots.className = 'slide-dots';
+      dots.setAttribute('aria-label', 'Pilih slide materi');
+      const nextSlide = document.createElement('button');
+      nextSlide.type = 'button';
+      nextSlide.textContent = 'Lanjutkan →';
+      controls.append(previousSlide, dots, nextSlide);
+      materialPanel.replaceChildren(slideStage, controls);
+      let activeSlide = 0;
+      function showSlide(index) {
+        const nextIndex = Math.max(0, Math.min(slides.length - 1, index));
+        if (nextIndex !== activeSlide) playSound('slide');
+        activeSlide = nextIndex;
+        slides.forEach((slide, i) => { slide.hidden = i !== activeSlide; });
+        dots.querySelectorAll('button').forEach((dot, i) => {
+          if (i === activeSlide) dot.setAttribute('aria-current', 'step');
+          else dot.removeAttribute('aria-current');
+        });
+        previousSlide.disabled = activeSlide === 0;
+        nextSlide.disabled = activeSlide === slides.length - 1;
+        nextSlide.textContent = activeSlide === slides.length - 1 ? 'Selesai ✓' : 'Lanjutkan →';
+        meterFill.style.width = `${((activeSlide + 1) / slides.length) * 100}%`;
+      }
+      slides.forEach((_, i) => {
+        const dot = document.createElement('button');
+        dot.type = 'button';
+        dot.className = 'slide-dot';
+        dot.setAttribute('aria-label', `Buka slide ${i + 1}`);
+        dot.addEventListener('click', () => showSlide(i));
+        dots.append(dot);
+      });
+      previousSlide.addEventListener('click', () => showSlide(activeSlide - 1));
+      nextSlide.addEventListener('click', () => showSlide(activeSlide + 1));
+      document.addEventListener('keydown', (event) => {
+        if (materialPanel.classList.contains('hidden') || /INPUT|TEXTAREA|SELECT/.test(event.target.tagName)) return;
+        if (event.key === 'ArrowRight') showSlide(activeSlide + 1);
+        if (event.key === 'ArrowLeft') showSlide(activeSlide - 1);
+      });
+      let touchStartX = 0;
+      slideStage.addEventListener('touchstart', (event) => { touchStartX = event.changedTouches[0].screenX; }, { passive: true });
+      slideStage.addEventListener('touchend', (event) => {
+        const delta = event.changedTouches[0].screenX - touchStartX;
+        if (Math.abs(delta) > 65) showSlide(activeSlide + (delta < 0 ? 1 : -1));
+      }, { passive: true });
+      showSlide(0);
+
+      function switchTab(tabName) {
+        const panels = ['materi', 'simulasi', 'latihan'];
+        panels.forEach((p) => {
+          const panelEl = document.getElementById(`panel-${p}`);
+          const btnEl = document.getElementById(`tab-btn-${p}`);
+          if (p === tabName) {
+            panelEl.classList.remove('hidden');
+            btnEl.classList.add('bg-white', 'text-slate-900', 'shadow-sm', 'border', 'border-slate-200/80');
+            btnEl.classList.remove('text-slate-600');
+          } else {
+            panelEl.classList.add('hidden');
+            btnEl.classList.remove('bg-white', 'text-slate-900', 'shadow-sm', 'border', 'border-slate-200/80');
+            btnEl.classList.add('text-slate-600');
+          }
+        });
+      }
+
+      document.querySelectorAll('.tab-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const targetTab = btn.getAttribute('data-tab');
+          if (targetTab) {
+            playSound('tap');
+            switchTab(targetTab);
+          }
+        });
+      });
+
+      // -----------------------------------------------------------
+      // 2. DATA, ILUSTRASI SVG & INTERAKSI SEGITIGA PERUBAHAN WUJUD
+      // -----------------------------------------------------------
+      const processIllustrations = {
+        mencair: `
+          <svg viewBox="0 0 280 120" class="w-full h-full pointer-events-none">
+            <circle cx="42" cy="30" r="14" fill="#FEF3C7" stroke="#D97706" stroke-width="2" />
+            <path d="M42 10 V13 M42 47 V50 M22 30 H25 M59 30 H62 M28 16 L30 18 M54 42 L56 44 M56 16 L54 18 M30 42 L28 44" stroke="#D97706" stroke-width="2" stroke-linecap="round" />
+            <ellipse cx="155" cy="96" rx="82" ry="12" fill="#E2E8F0" stroke="#64748B" stroke-width="2" />
+            <ellipse cx="155" cy="93" rx="64" ry="8" fill="#BFDBFE" stroke="#2563EB" stroke-width="1.8" />
+            <rect x="122" y="54" width="38" height="36" rx="7" fill="#EFF6FF" stroke="#2563EB" stroke-width="2.2" />
+            <rect x="152" y="66" width="30" height="25" rx="6" fill="#DBEAFE" stroke="#2563EB" stroke-width="2" />
+            <path d="M 68 38 Q 92 44 112 58" fill="none" stroke="#DC2626" stroke-width="2.2" stroke-dasharray="4 3" />
+            <text x="215" y="45" font-size="11" font-weight="700" fill="#DC2626">+ Kalor</text>
+            <text x="215" y="60" font-size="10" fill="#475569">Es meleleh</text>
+          </svg>
+        `,
+        membeku: `
+          <svg viewBox="0 0 280 120" class="w-full h-full pointer-events-none">
+            <path d="M 65 40 L 76 102 L 204 102 L 215 40 Z" fill="#EFF6FF" stroke="#2563EB" stroke-width="2.2" stroke-linejoin="round" />
+            <rect x="80" y="76" width="18" height="18" rx="3" fill="#BFDBFE" stroke="#2563EB" stroke-width="1.5" />
+            <rect x="182" y="76" width="18" height="18" rx="3" fill="#BFDBFE" stroke="#2563EB" stroke-width="1.5" />
+            <rect x="112" y="28" width="56" height="68" rx="6" fill="#F8FAFC" stroke="#334155" stroke-width="2.2" />
+            <rect x="118" y="48" width="44" height="42" rx="4" fill="#FDE68A" stroke="#D97706" stroke-width="1.5" />
+            <text x="140" y="72" text-anchor="middle" font-size="10" font-weight="700" fill="#92400E">Es Krim</text>
+            <path d="M 110 64 L 86 64" stroke="#2563EB" stroke-width="2.2" />
+            <path d="M 170 64 L 194 64" stroke="#2563EB" stroke-width="2.2" />
+            <text x="224" y="54" font-size="11" font-weight="700" fill="#2563EB">− Kalor</text>
+            <text x="224" y="68" font-size="10" fill="#475569">Memadat</text>
+          </svg>
+        `,
+        menguap: `
+          <svg viewBox="0 0 280 120" class="w-full h-full pointer-events-none">
+            <path d="M 115 106 Q 122 92 128 106 Q 135 88 142 106 Q 149 92 155 106" fill="none" stroke="#DC2626" stroke-width="2.5" stroke-linecap="round" />
+            <rect x="102" y="56" width="66" height="40" rx="6" fill="#E2E8F0" stroke="#334155" stroke-width="2.2" />
+            <rect x="106" y="72" width="58" height="20" rx="3" fill="#93C5FD" />
+            <path d="M 118 48 Q 112 36 118 24 T 118 10" fill="none" stroke="#16A34A" stroke-width="2.2" stroke-linecap="round" />
+            <path d="M 135 48 Q 129 36 135 24 T 135 10" fill="none" stroke="#16A34A" stroke-width="2.2" stroke-linecap="round" />
+            <path d="M 152 48 Q 146 36 152 24 T 152 10" fill="none" stroke="#16A34A" stroke-width="2.2" stroke-linecap="round" />
+            <text x="184" y="34" font-size="11" font-weight="700" fill="#16A34A">Uap Air (Gas)</text>
+            <text x="184" y="82" font-size="11" font-weight="700" fill="#DC2626">+ Kalor Api</text>
+          </svg>
+        `,
+        mengembun: `
+          <svg viewBox="0 0 280 120" class="w-full h-full pointer-events-none">
+            <path d="M 96 24 L 104 102 L 166 102 L 174 24 Z" fill="#FEF3C7" stroke="#334155" stroke-width="2.2" stroke-linejoin="round" />
+            <rect x="110" y="32" width="18" height="18" rx="3" fill="#EFF6FF" stroke="#2563EB" stroke-width="1.5" />
+            <rect x="136" y="36" width="18" height="18" rx="3" fill="#EFF6FF" stroke="#2563EB" stroke-width="1.5" />
+            <circle cx="92" cy="52" r="3.5" fill="#2563EB" />
+            <circle cx="94" cy="70" r="4" fill="#2563EB" />
+            <circle cx="97" cy="88" r="3.2" fill="#2563EB" />
+            <circle cx="177" cy="56" r="3.5" fill="#2563EB" />
+            <circle cx="175" cy="76" r="4" fill="#2563EB" />
+            <line x1="182" y1="66" x2="198" y2="66" stroke="#2563EB" stroke-width="1.8" />
+            <text x="202" y="62" font-size="11" font-weight="700" fill="#2563EB">Titik Embun</text>
+            <text x="202" y="76" font-size="10" fill="#475569">Gas → Cair</text>
+          </svg>
+        `,
+        menyublim: `
+          <svg viewBox="0 0 280 120" class="w-full h-full pointer-events-none">
+            <ellipse cx="125" cy="96" rx="54" ry="10" fill="#F1F5F9" stroke="#64748B" stroke-width="2" />
+            <circle cx="110" cy="86" r="11" fill="#FFFFFF" stroke="#DC2626" stroke-width="2.2" />
+            <circle cx="136" cy="88" r="8" fill="#FFFFFF" stroke="#DC2626" stroke-width="2" stroke-dasharray="3 2" />
+            <path d="M 105 68 Q 98 54 106 40 T 104 16" fill="none" stroke="#16A34A" stroke-width="2.2" stroke-linecap="round" />
+            <path d="M 128 66 Q 121 52 129 38 T 127 14" fill="none" stroke="#16A34A" stroke-width="2.2" stroke-linecap="round" />
+            <path d="M 148 70 Q 142 56 149 42 T 147 20" fill="none" stroke="#16A34A" stroke-width="2.2" stroke-linecap="round" />
+            <text x="176" y="42" font-size="11" font-weight="700" fill="#16A34A">Gas Harum</text>
+            <text x="176" y="57" font-size="10" fill="#475569">Padat → Gas</text>
+            <text x="176" y="88" font-size="10" font-weight="700" fill="#DC2626">Kamfer mengecil</text>
+          </svg>
+        `,
+        mengkristal: `
+          <svg viewBox="0 0 280 120" class="w-full h-full pointer-events-none">
+            <rect x="34" y="46" width="76" height="26" rx="4" fill="#475569" />
+            <circle cx="124" cy="54" r="9" fill="#DCFCE7" stroke="#16A34A" stroke-width="1.8" />
+            <circle cx="138" cy="46" r="11" fill="#DCFCE7" stroke="#16A34A" stroke-width="1.8" />
+            <path d="M 154 56 L 178 56" stroke="#2563EB" stroke-width="2.4" />
+            <polygon points="194,84 206,46 226,38 244,54 248,84" fill="#FDE047" stroke="#D97706" stroke-width="2.2" stroke-linejoin="round" />
+            <polyline points="206,46 220,64 244,54" fill="none" stroke="#D97706" stroke-width="1.6" />
+            <text x="186" y="24" font-size="11" font-weight="700" fill="#D97706">Batu Belerang</text>
+            <text x="186" y="102" font-size="10" font-weight="700" fill="#2563EB">Gas → Padat (−Kalor)</text>
+          </svg>
+        `
+      };
+
+      const processData = {
+        mencair: {
+          title: '1. Mencair',
+          direction: 'Padat → Cair',
+          kalorType: 'red',
+          kalorText: 'Menyerap / Menerima Kalor',
+          fromNode: { x: 188, y: 354 },
+          toNode: { x: 444, y: 354 },
+          desc: 'Perubahan wujud benda dari padat menjadi cair karena benda menerima energi panas (kalor) dari lingkungan sekitarnya.',
+          examples: [
+            'Es batu yang dibiarkan di ruang terbuka lama-kelamaan meleleh menjadi air.',
+            'Mentega atau cokelat batang yang dipanaskan di atas wajan berubah menjadi cair.',
+            'Lilin yang menyala meleleh di sekitar sumbunya.'
+          ]
+        },
+        membeku: {
+          title: '2. Membeku',
+          direction: 'Cair → Padat',
+          kalorType: 'blue',
+          kalorText: 'Melepaskan Kalor',
+          fromNode: { x: 444, y: 382 },
+          toNode: { x: 188, y: 382 },
+          desc: 'Perubahan wujud benda dari cair menjadi padat karena benda melepaskan kalor ke lingkungan yang bersuhu lebih dingin.',
+          examples: [
+            'Air yang dimasukkan ke dalam freezer berubah menjadi es batu.',
+            'Adonan es krim cair di dalam kaleng melepaskan panas ke es batu bergaram hingga memadat.',
+            'Adonan es lilin cair yang didinginkan menjadi padat.'
+          ]
+        },
+        menguap: {
+          title: '3. Menguap',
+          direction: 'Cair → Gas',
+          kalorType: 'red',
+          kalorText: 'Menyerap / Menerima Kalor',
+          fromNode: { x: 528, y: 326 },
+          toNode: { x: 398, y: 78 },
+          desc: 'Perubahan wujud benda dari cair menjadi gas melalui penyerapan kalor atau pemanasan.',
+          examples: [
+            'Air yang dipanaskan terus-menerus di atas kompor berkurang dan berubah menjadi uap air.',
+            'Pakaian basah yang dijemur menjadi kering karena air menguap terkena panas matahari.'
+          ]
+        },
+        mengembun: {
+          title: '4. Mengembun',
+          direction: 'Gas → Cair',
+          kalorType: 'blue',
+          kalorText: 'Melepaskan Kalor',
+          fromNode: { x: 374, y: 92 },
+          toNode: { x: 500, y: 330 },
+          desc: 'Perubahan wujud benda dari gas menjadi cair karena gas (uap air) bersentuhan dengan benda atau udara yang lebih dingin sehingga melepaskan kalor.',
+          examples: [
+            'Munculnya titik-titik air di bagian luar gelas yang berisi es teh manis.',
+            'Titik-titik air di bagian dalam tutup gelas atau ketel berisi air panas.',
+            'Titik embun pada dedaunan di pagi hari yang dingin.'
+          ]
+        },
+        menyublim: {
+          title: '5. Menyublim',
+          direction: 'Padat → Gas',
+          kalorType: 'red',
+          kalorText: 'Menyerap / Menerima Kalor',
+          fromNode: { x: 112, y: 326 },
+          toNode: { x: 242, y: 78 },
+          desc: 'Perubahan wujud benda dari padat langsung menjadi gas tanpa melalui wujud cair terlebih dahulu akibat menyerap kalor.',
+          examples: [
+            'Kapur barus (kamfer) di lemari pakaian mengecil, berkurang massanya, dan membuat ruangan harum.',
+            'Es kering (dry ice) yang mengeluarkan asap gas putih saat berada di suhu ruang.'
+          ]
+        },
+        mengkristal: {
+          title: '6. Mengkristal',
+          direction: 'Gas → Padat',
+          kalorType: 'blue',
+          kalorText: 'Melepaskan Kalor',
+          fromNode: { x: 266, y: 92 },
+          toNode: { x: 140, y: 330 },
+          desc: 'Perubahan wujud benda dari gas langsung menjadi padat karena melepaskan kalor ke lingkungan yang bersuhu sangat rendah.',
+          examples: [
+            'Gas belerang yang keluar dari kawah gunung mendingin dan mengeras menjadi batu belerang.',
+            'Uap air di udara yang sangat dingin membentuk kristal es / salju pada permukaan benda.'
+          ]
+        }
+      };
+
+      let activeProcessKey = 'mencair';
+      let triangleMode = 'explore';
+      let triChallengeIndex = 0;
+      let triScore = 0;
+      let triAnsweredCurrent = false;
+
+      const triangleChallenges = [
+        {
+          prompt: 'Klik panah yang menunjukkan proses MENGEMBUN (Gas → Cair)!',
+          target: 'mengembun',
+          hint: 'Gas (uap air) melepaskan kalor menjadi titik-titik air (cair).'
+        },
+        {
+          prompt: 'Susu cair di dalam kaleng dikocok di wadah es batu garam hingga memadat menjadi es krim. Klik panah prosesnya!',
+          target: 'membeku',
+          hint: 'Perubahan dari cair menjadi padat karena melepaskan kalor.'
+        },
+        {
+          prompt: 'Kapur barus (kamfer) di lemari pakaian mengecil dari 100 g menjadi 40 g dan ruangan harum. Klik panah prosesnya!',
+          target: 'menyublim',
+          hint: 'Benda padat langsung berubah menjadi gas harum.'
+        },
+        {
+          prompt: 'Gas belerang dari kawah gunung didinginkan melalui pipa hingga menjadi batu belerang padat. Klik panah prosesnya!',
+          target: 'mengkristal',
+          hint: 'Benda gas melepaskan kalor dan langsung menjadi padat.'
+        },
+        {
+          prompt: 'Air yang dipanaskan terus-menerus di atas kompor berkurang volumenya menjadi uap air. Klik panah prosesnya!',
+          target: 'menguap',
+          hint: 'Benda cair menerima kalor dan berubah menjadi gas.'
+        },
+        {
+          prompt: 'Es batu yang dibiarkan di ruang terbuka berubah menjadi air. Klik panah prosesnya!',
+          target: 'mencair',
+          hint: 'Benda padat menyerap kalor dan berubah menjadi cair.'
+        }
+      ];
+
+      function selectProcess(key) {
+        const data = processData[key];
+        if (!data) return;
+        activeProcessKey = key;
+
+        document.getElementById('proc-title').textContent = data.title;
+        document.getElementById('proc-direction').textContent = data.direction;
+        document.getElementById('proc-desc').textContent = data.desc;
+        document.getElementById('proc-illustration-box').innerHTML = processIllustrations[key] || '';
+
+        const kalorBadge = document.getElementById('proc-kalor-badge');
+        kalorBadge.textContent = data.kalorText;
+        if (data.kalorType === 'red') {
+          kalorBadge.className = 'inline-block text-xs font-semibold px-3 py-1 rounded-md bg-red-50 text-red-700 border border-red-200 mb-3';
+        } else {
+          kalorBadge.className = 'inline-block text-xs font-semibold px-3 py-1 rounded-md bg-blue-50 text-blue-700 border border-blue-200 mb-3';
+        }
+
+        const exList = document.getElementById('proc-examples');
+        exList.innerHTML = data.examples.map((item) => `<li>${item}</li>`).join('');
+
+        Object.keys(processData).forEach((procKey) => {
+          const lineEl = document.getElementById(`line-${procKey}`);
+          const pillEl = document.getElementById(`pill-${procKey}`);
+          const txtEl = document.getElementById(`txt-${procKey}`);
+          const isRed = processData[procKey].kalorType === 'red';
+          const baseColor = isRed ? '#DC2626' : '#2563EB';
+          const lightBg = isRed ? '#FEF2F2' : '#EFF6FF';
+
+          if (procKey === key) {
+            lineEl.setAttribute('stroke-width', '6');
+            lineEl.classList.add('active-arrow-highlight');
+            pillEl.setAttribute('fill', baseColor);
+            txtEl.setAttribute('fill', '#FFFFFF');
+          } else {
+            lineEl.setAttribute('stroke-width', '3.5');
+            lineEl.classList.remove('active-arrow-highlight');
+            pillEl.setAttribute('fill', lightBg);
+            txtEl.setAttribute('fill', baseColor);
+          }
+        });
+
+        document.querySelectorAll('.proc-pill').forEach((btn) => {
+          const procKey = btn.getAttribute('data-proc');
+          const isRed = processData[procKey].kalorType === 'red';
+          if (procKey === key) {
+            btn.className = `proc-pill cursor-pointer px-2.5 py-2 rounded-lg text-xs font-bold border transition-all text-white ${isRed ? 'bg-red-600 border-red-600' : 'bg-blue-600 border-blue-600'
+              }`;
+          } else {
+            btn.className = 'proc-pill cursor-pointer px-2.5 py-2 rounded-lg text-xs font-bold border transition-all bg-white text-slate-700 border-slate-200 hover:bg-slate-50';
+          }
+        });
+      }
+
+      function renderTriangleChallenge() {
+        triAnsweredCurrent = false;
+        const item = triangleChallenges[triChallengeIndex];
+        document.getElementById('tri-q-num').textContent = triChallengeIndex + 1;
+        document.getElementById('tri-score').textContent = triScore;
+        document.getElementById('tri-prompt-text').textContent = item.prompt;
+        const fb = document.getElementById('tri-feedback');
+        fb.classList.add('hidden');
+      }
+
+      function nextTriangleChallenge() {
+        triChallengeIndex = (triChallengeIndex + 1) % triangleChallenges.length;
+        renderTriangleChallenge();
+      }
+
+      function setTriangleMode(mode) {
+        triangleMode = mode;
+        const btnExplore = document.getElementById('btn-mode-explore');
+        const btnChallenge = document.getElementById('btn-mode-challenge');
+        const challengeBar = document.getElementById('triangle-challenge-bar');
+
+        if (mode === 'explore') {
+          btnExplore.className = 'cursor-pointer px-3.5 py-2 rounded-lg text-xs font-bold bg-white text-slate-900 shadow-sm border border-slate-200/80 transition-all';
+          btnChallenge.className = 'cursor-pointer px-3.5 py-2 rounded-lg text-xs font-bold text-amber-800 hover:bg-amber-50 transition-all flex items-center gap-1.5';
+          challengeBar.classList.add('hidden');
+          selectProcess(activeProcessKey);
+        } else {
+          btnChallenge.className = 'cursor-pointer px-3.5 py-2 rounded-lg text-xs font-bold bg-amber-600 text-white shadow-sm transition-all flex items-center gap-1.5';
+          btnExplore.className = 'cursor-pointer px-3.5 py-2 rounded-lg text-xs font-bold text-slate-600 hover:text-slate-900 transition-all';
+          challengeBar.classList.remove('hidden');
+          triChallengeIndex = 0;
+          triScore = 0;
+          renderTriangleChallenge();
+        }
+      }
+
+      function handleTriangleArrowClick(key) {
+        selectProcess(key);
+
+        if (triangleMode === 'challenge') {
+          const item = triangleChallenges[triChallengeIndex];
+          const fb = document.getElementById('tri-feedback');
+          fb.classList.remove('hidden');
+
+          if (key === item.target) {
+            playSound('correct');
+            if (!triAnsweredCurrent) {
+              triScore += 10;
+              triAnsweredCurrent = true;
+              document.getElementById('tri-score').textContent = triScore;
+            }
+            fb.className = 'mt-3 text-xs sm:text-sm font-semibold px-3.5 py-2.5 rounded-lg bg-green-100 text-green-900 border border-green-300 flex flex-wrap items-center justify-between gap-2';
+            fb.innerHTML = `
+              <span>Tepat! Jawabannya adalah <strong>${processData[key].title.slice(3)}</strong> (${item.hint})</span>
+              <button type="button" id="btn-inline-next-tri" class="cursor-pointer px-3 py-1 rounded bg-green-700 text-white text-xs font-bold hover:bg-green-800">Soal Berikutnya →</button>
+            `;
+            const inlineBtn = document.getElementById('btn-inline-next-tri');
+            if (inlineBtn) {
+              inlineBtn.addEventListener('click', nextTriangleChallenge);
+            }
+          } else {
+            playSound('wrong');
+            fb.className = 'mt-3 text-xs sm:text-sm font-semibold px-3.5 py-2.5 rounded-lg bg-red-100 text-red-900 border border-red-300';
+            fb.textContent = `Belum tepat. Kamu memilih ${processData[key].title.slice(3)} (${processData[key].direction}). Petunjuk: ${item.hint}`;
+          }
+        } else {
+          playSound('tap');
+        }
+      }
+
+      document.querySelectorAll('.svg-process-group').forEach((group) => {
+        group.addEventListener('click', (e) => {
+          e.stopPropagation();
+          const key = group.getAttribute('data-process');
+          if (key) handleTriangleArrowClick(key);
+        });
+      });
+
+      document.querySelectorAll('.proc-pill').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const key = btn.getAttribute('data-proc');
+          if (key) handleTriangleArrowClick(key);
+        });
+      });
+
+      document.getElementById('btn-mode-explore').addEventListener('click', () => setTriangleMode('explore'));
+      document.getElementById('btn-mode-challenge').addEventListener('click', () => setTriangleMode('challenge'));
+      document.getElementById('btn-next-tri-challenge').addEventListener('click', nextTriangleChallenge);
+
+      // -----------------------------------------------------------
+      // 2B. ANIMASI PARTIKEL HIDUP PADA SEGITIGA ZAT
+      // -----------------------------------------------------------
+      function initTriangleParticles() {
+        const svgNS = 'http://www.w3.org/2000/svg';
+        const padatGroup = document.getElementById('particles-padat');
+        const cairGroup = document.getElementById('particles-cair');
+        const gasGroup = document.getElementById('particles-gas');
+        const flowGroup = document.getElementById('active-flow-particles');
+
+        const padatDots = [];
+        for (let r = 0; r < 2; r++) {
+          for (let c = 0; c < 6; c++) {
+            const cx = 30 + c * 18;
+            const cy = 44 + r * 13;
+            const circle = document.createElementNS(svgNS, 'circle');
+            circle.setAttribute('r', '4');
+            circle.setAttribute('fill', '#FECACA');
+            padatGroup.appendChild(circle);
+            padatDots.push({ el: circle, baseX: cx, baseY: cy, phase: r * 6 + c });
+          }
+        }
+
+        const cairDots = [];
+        for (let i = 0; i < 9; i++) {
+          const cx = 24 + (i % 5) * 26;
+          const cy = 43 + Math.floor(i / 5) * 14;
+          const circle = document.createElementNS(svgNS, 'circle');
+          circle.setAttribute('r', '4');
+          circle.setAttribute('fill', '#BFDBFE');
+          cairGroup.appendChild(circle);
+          cairDots.push({ el: circle, baseX: cx, baseY: cy, phase: i * 1.1 });
+        }
+
+        const gasDots = [];
+        const gasSeeds = [
+          { x: 26, y: 42 }, { x: 54, y: 58 }, { x: 82, y: 41 },
+          { x: 112, y: 56 }, { x: 126, y: 42 }, { x: 40, y: 56 }, { x: 96, y: 58 }
+        ];
+        gasSeeds.forEach((s, idx) => {
+          const circle = document.createElementNS(svgNS, 'circle');
+          circle.setAttribute('r', '4');
+          circle.setAttribute('fill', '#BBF7D0');
+          gasGroup.appendChild(circle);
+          gasDots.push({ el: circle, baseX: s.x, baseY: s.y, phase: idx * 1.7 });
+        });
+
+        const flowDots = [];
+        for (let i = 0; i < 4; i++) {
+          const circle = document.createElementNS(svgNS, 'circle');
+          circle.setAttribute('r', '5');
+          flowGroup.appendChild(circle);
+          flowDots.push({ el: circle, offset: i * 0.25 });
+        }
+
+        let t = 0;
+        function animateParticles() {
+          t += 0.04;
+
+          padatDots.forEach((d) => {
+            const dx = Math.sin(t * 4 + d.phase) * 1.1;
+            const dy = Math.cos(t * 4 + d.phase) * 1.1;
+            d.el.setAttribute('cx', (d.baseX + dx).toFixed(1));
+            d.el.setAttribute('cy', (d.baseY + dy).toFixed(1));
+          });
+
+          cairDots.forEach((d) => {
+            const dx = Math.sin(t * 1.8 + d.phase) * 5;
+            const dy = Math.cos(t * 2.2 + d.phase) * 2.5;
+            d.el.setAttribute('cx', (d.baseX + dx).toFixed(1));
+            d.el.setAttribute('cy', (d.baseY + dy).toFixed(1));
+          });
+
+          gasDots.forEach((d) => {
+            const dx = Math.sin(t * 1.4 + d.phase) * 11;
+            const dy = Math.cos(t * 1.9 + d.phase) * 6;
+            d.el.setAttribute('cx', (d.baseX + dx).toFixed(1));
+            d.el.setAttribute('cy', (d.baseY + dy).toFixed(1));
+          });
+
+          const proc = processData[activeProcessKey];
+          if (proc) {
+            const color = proc.kalorType === 'red' ? '#DC2626' : '#2563EB';
+            flowDots.forEach((fd) => {
+              const progress = (t * 0.22 + fd.offset) % 1;
+              const x = proc.fromNode.x + (proc.toNode.x - proc.fromNode.x) * progress;
+              const y = proc.fromNode.y + (proc.toNode.y - proc.fromNode.y) * progress;
+              fd.el.setAttribute('cx', x.toFixed(1));
+              fd.el.setAttribute('cy', y.toFixed(1));
+              fd.el.setAttribute('fill', color);
+              fd.el.setAttribute('opacity', Math.sin(progress * Math.PI).toFixed(2));
+            });
+          }
+
+          requestAnimationFrame(animateParticles);
+        }
+
+        requestAnimationFrame(animateParticles);
+      }
+
+      // -----------------------------------------------------------
+      // 3. INTERAKSI FAKTOR LUAS PERMUKAAN (WADAH A, B, C)
+      // -----------------------------------------------------------
+      const wadahData = {
+        A: {
+          badge: 'Penguapan Paling Cepat',
+          badgeClass: 'bg-green-100 text-green-700',
+          title: 'Wadah A (Permukaan Paling Luas)',
+          desc: 'Air pada Wadah A akan menguap paling cepat karena memiliki luas permukaan atas paling besar yang bersentuhan langsung dengan udara dan panas. Semakin luas permukaan zat cair, semakin cepat proses penguapan terjadi.'
+        },
+        B: {
+          badge: 'Kecepatan Sedang',
+          badgeClass: 'bg-amber-100 text-amber-800',
+          title: 'Wadah B (Permukaan Sedang)',
+          desc: 'Air pada Wadah B menguap lebih lambat dibandingkan Wadah A karena luas permukaan atasnya lebih kecil, namun masih lebih cepat menguap dibandingkan Wadah C.'
+        },
+        C: {
+          badge: 'Penguapan Paling Lambat',
+          badgeClass: 'bg-red-100 text-red-700',
+          title: 'Wadah C (Permukaan Paling Sempit)',
+          desc: 'Air pada Wadah C menguap paling lambat meskipun volume airnya sama (200 ml). Hal ini terjadi karena mulut wadah sempit sehingga bidang permukaan air yang bersentuhan dengan udara paling kecil.'
+        }
+      };
+
+      let wadahTestInterval = null;
+
+      function selectContainer(letter) {
+        ['A', 'B', 'C'].forEach((item) => {
+          const btn = document.getElementById(`btn-wadah-${item}`);
+          if (item === letter) {
+            btn.className = 'wadah-btn cursor-pointer border-2 border-blue-600 bg-blue-50/40 rounded-xl p-3 sm:p-4 flex flex-col items-center justify-end h-52 transition-all text-center relative';
+          } else {
+            btn.className = 'wadah-btn cursor-pointer border border-slate-200 bg-white hover:bg-slate-50 rounded-xl p-3 sm:p-4 flex flex-col items-center justify-end h-52 transition-all text-center relative';
+          }
+        });
+
+        const info = wadahData[letter];
+        document.getElementById('wadah-explanation').innerHTML = `
+          <div class="inline-block text-xs font-bold px-2.5 py-1 rounded ${info.badgeClass} mb-2">
+            ${info.badge}
+          </div>
+          <h3 class="font-bold text-slate-900 text-base mb-1.5">${info.title}</h3>
+          <p class="text-sm text-slate-700 leading-relaxed">${info.desc}</p>
+        `;
+      }
+
+      function runContainerEvapTest() {
+        if (wadahTestInterval) clearInterval(wadahTestInterval);
+        let volA = 200;
+        let volB = 200;
+        let volC = 200;
+
+        document.getElementById('steam-wadah-A').classList.remove('opacity-0');
+        document.getElementById('steam-wadah-B').classList.remove('opacity-0');
+        document.getElementById('steam-wadah-C').classList.remove('opacity-0');
+
+        wadahTestInterval = setInterval(() => {
+          volA = Math.max(0, volA - 20);
+          volB = Math.max(0, volB - 10);
+          volC = Math.max(0, volC - 5);
+
+          document.getElementById('water-level-A').style.height = `${(volA / 200) * 60}%`;
+          document.getElementById('water-level-B').style.height = `${(volB / 200) * 60}%`;
+          document.getElementById('water-level-C').style.height = `${(volC / 200) * 75}%`;
+
+          document.getElementById('status-wadah-A').textContent = volA === 0 ? 'Habis Menguap!' : `${volA} ml`;
+          document.getElementById('status-wadah-B').textContent = `${volB} ml`;
+          document.getElementById('status-wadah-C').textContent = `${volC} ml`;
+
+          if (volA === 0) {
+            clearInterval(wadahTestInterval);
+            document.getElementById('steam-wadah-A').classList.add('opacity-0');
+            selectContainer('A');
+          }
+        }, 260);
+      }
+
+      function resetContainerEvapTest() {
+        if (wadahTestInterval) clearInterval(wadahTestInterval);
+        document.getElementById('water-level-A').style.height = '60%';
+        document.getElementById('water-level-B').style.height = '60%';
+        document.getElementById('water-level-C').style.height = '75%';
+        document.getElementById('status-wadah-A').textContent = '200 ml';
+        document.getElementById('status-wadah-B').textContent = '200 ml';
+        document.getElementById('status-wadah-C').textContent = '200 ml';
+        document.getElementById('steam-wadah-A').classList.add('opacity-0');
+        document.getElementById('steam-wadah-B').classList.add('opacity-0');
+        document.getElementById('steam-wadah-C').classList.add('opacity-0');
+      }
+
+      document.querySelectorAll('.wadah-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const letter = btn.getAttribute('data-wadah');
+          if (letter) selectContainer(letter);
+        });
+      });
+      document.getElementById('btn-test-wadah').addEventListener('click', runContainerEvapTest);
+      document.getElementById('btn-reset-wadah').addEventListener('click', resetContainerEvapTest);
+
+      // -----------------------------------------------------------
+      // 4. SIMULASI A: PENGARUH KALOR TERHADAP WUJUD BENDA
+      // -----------------------------------------------------------
+      let currentSimMaterial = 'air';
+
+      function updateSimulation(val) {
+        const v = Number(val);
+        const visualBox = document.getElementById('sim-visual-box');
+        const stateBadge = document.getElementById('sim-state-badge');
+        const tempLabel = document.getElementById('sim-temp-label');
+        const processTag = document.getElementById('sim-process-tag');
+        const resultTitle = document.getElementById('sim-result-title');
+        const resultDesc = document.getElementById('sim-result-desc');
+
+        if (currentSimMaterial === 'air') {
+          if (v <= 25) {
+            tempLabel.textContent = `Suhu Dingin (${Math.round((v / 25) * 0 - 10)}°C)`;
+            visualBox.className = 'w-48 h-48 rounded-2xl border-2 border-blue-400 bg-blue-50 flex flex-col items-center justify-center p-4 text-center transition-all shadow-sm';
+            visualBox.innerHTML = `
+              <div class="grid grid-cols-2 gap-1.5 mb-2 pointer-events-none">
+                <div class="w-9 h-9 rounded bg-blue-300 border border-blue-500"></div>
+                <div class="w-9 h-9 rounded bg-blue-300 border border-blue-500"></div>
+                <div class="w-9 h-9 rounded bg-blue-300 border border-blue-500"></div>
+                <div class="w-9 h-9 rounded bg-blue-300 border border-blue-500"></div>
+              </div>
+              <span class="text-xs font-bold text-blue-800">Es Batu Padat</span>
+            `;
+            stateBadge.className = 'inline-block text-xs font-bold px-3 py-1 rounded-full bg-amber-100 text-amber-800';
+            stateBadge.textContent = 'Wujud: Padat';
+            processTag.className = 'text-xs font-bold px-2.5 py-0.5 rounded bg-blue-100 text-blue-700';
+            processTag.textContent = 'Membeku (Melepas Kalor)';
+            resultTitle.textContent = 'Air Membeku Menjadi Es Batu';
+            resultDesc.textContent = 'Karena suhu turun drastis, air melepaskan kalor ke lingkungan (seperti di dalam freezer atau wadah es batu bergaram) sehingga membeku menjadi padat.';
+          } else if (v <= 70) {
+            const temp = Math.round(1 + ((v - 26) / 44) * 60);
+            tempLabel.textContent = `Suhu Normal (${temp}°C)`;
+            visualBox.className = 'w-48 h-48 rounded-2xl border-2 border-blue-500 bg-white flex flex-col items-center justify-center p-4 text-center transition-all shadow-sm overflow-hidden relative';
+            visualBox.innerHTML = `
+              <div class="w-28 h-24 border-x-2 border-b-2 border-slate-600 rounded-b-lg flex items-end overflow-hidden pointer-events-none">
+                <div class="w-full h-16 bg-blue-500/85"></div>
+              </div>
+              <span class="text-xs font-bold text-blue-700 mt-2">Air Cair</span>
+            `;
+            stateBadge.className = 'inline-block text-xs font-bold px-3 py-1 rounded-full bg-blue-100 text-blue-700';
+            stateBadge.textContent = 'Wujud: Cair';
+            processTag.className = 'text-xs font-bold px-2.5 py-0.5 rounded bg-red-100 text-red-700';
+            processTag.textContent = 'Mencair (Jika dari Es)';
+            resultTitle.textContent = 'Es Mencair Menjadi Air Cair';
+            resultDesc.textContent = 'Jika sebelumnya berbentuk es batu, penyerapan kalor dari udara sekitar menyebabkan es mencair menjadi air.';
+          } else {
+            const temp = Math.round(71 + ((v - 71) / 29) * 35);
+            tempLabel.textContent = `Suhu Panas (${temp}°C)`;
+            visualBox.className = 'w-48 h-48 rounded-2xl border-2 border-red-400 bg-red-50/40 flex flex-col items-center justify-center p-4 text-center transition-all shadow-sm';
+            visualBox.innerHTML = `
+              <div class="space-y-1.5 mb-2 text-green-600 font-bold text-sm pointer-events-none">
+                <div>~ ~ ~</div>
+                <div>~ ~ ~</div>
+              </div>
+              <div class="w-24 h-12 border-x-2 border-b-2 border-slate-600 rounded-b-lg flex items-end overflow-hidden bg-white pointer-events-none">
+                <div class="w-full h-5 bg-blue-400"></div>
+              </div>
+              <span class="text-xs font-bold text-red-700 mt-2">Uap Air (Gas)</span>
+            `;
+            stateBadge.className = 'inline-block text-xs font-bold px-3 py-1 rounded-full bg-green-100 text-green-700';
+            stateBadge.textContent = 'Wujud: Gas';
+            processTag.className = 'text-xs font-bold px-2.5 py-0.5 rounded bg-red-100 text-red-700';
+            processTag.textContent = 'Menguap (Menerima Kalor)';
+            resultTitle.textContent = 'Air Menguap Menjadi Gas';
+            resultDesc.textContent = 'Air menerima kalor terus-menerus hingga mendidih dan berubah menjadi uap air (gas). Volume air di wadah pun berkurang.';
+          }
+        } else if (currentSimMaterial === 'kapur') {
+          if (v < 50) {
+            tempLabel.textContent = 'Baru Diletakkan (100 gram)';
+            visualBox.className = 'w-48 h-48 rounded-2xl border-2 border-amber-400 bg-amber-50/30 flex flex-col items-center justify-center p-4 text-center transition-all shadow-sm';
+            visualBox.innerHTML = `
+              <div class="w-16 h-16 rounded-xl bg-slate-100 border-2 border-slate-400 shadow-inner mb-2 pointer-events-none"></div>
+              <span class="text-xs font-bold text-slate-800">Kapur Barus Utuh (100 g)</span>
+            `;
+            stateBadge.className = 'inline-block text-xs font-bold px-3 py-1 rounded-full bg-amber-100 text-amber-800';
+            stateBadge.textContent = 'Wujud: Padat';
+            processTag.className = 'text-xs font-bold px-2.5 py-0.5 rounded bg-slate-200 text-slate-800';
+            processTag.textContent = 'Belum Menyublim';
+            resultTitle.textContent = 'Kapur Barus Berwujud Padat';
+            resultDesc.textContent = 'Kapur barus (kamfer) baru diletakkan di sudut ruangan atau lemari. Geser slider ke kanan untuk melihat pengaruh penyerapan kalor selama beberapa hari.';
+          } else {
+            tempLabel.textContent = 'Menyerap Kalor Ruang (Sisa 40 g)';
+            visualBox.className = 'w-48 h-48 rounded-2xl border-2 border-red-400 bg-green-50/40 flex flex-col items-center justify-center p-4 text-center transition-all shadow-sm';
+            visualBox.innerHTML = `
+              <div class="text-xs font-semibold text-green-700 mb-2 pointer-events-none">Gas Harum Menyebar</div>
+              <div class="w-8 h-8 rounded-md bg-slate-100 border-2 border-slate-400 mb-2 pointer-events-none"></div>
+              <span class="text-xs font-bold text-slate-800">Mengecil (Sisa 40 g)</span>
+            `;
+            stateBadge.className = 'inline-block text-xs font-bold px-3 py-1 rounded-full bg-green-100 text-green-700';
+            stateBadge.textContent = 'Wujud: Padat → Gas';
+            processTag.className = 'text-xs font-bold px-2.5 py-0.5 rounded bg-red-100 text-red-700';
+            processTag.textContent = 'Menyublim (Menerima Kalor)';
+            resultTitle.textContent = 'Kapur Barus Menyublim Menjadi Gas';
+            resultDesc.textContent = 'Kapur barus menyerap kalor dari udara sekitar sehingga menyublim (padat menjadi gas). Ukurannya mengecil, bobot berkurang 60 gram, dan ruangan berbau harum.';
+          }
+        } else if (currentSimMaterial === 'belerang') {
+          if (v >= 50) {
+            tempLabel.textContent = 'Suhu Kawah Panas';
+            visualBox.className = 'w-48 h-48 rounded-2xl border-2 border-green-500 bg-green-50/50 flex flex-col items-center justify-center p-4 text-center transition-all shadow-sm';
+            visualBox.innerHTML = `
+              <div class="text-amber-600 font-bold text-sm mb-2 pointer-events-none">≈ Gas Belerang ≈</div>
+              <span class="text-xs font-bold text-slate-700">Asap Belerang Panas</span>
+            `;
+            stateBadge.className = 'inline-block text-xs font-bold px-3 py-1 rounded-full bg-green-100 text-green-700';
+            stateBadge.textContent = 'Wujud: Gas';
+            processTag.className = 'text-xs font-bold px-2.5 py-0.5 rounded bg-slate-200 text-slate-800';
+            processTag.textContent = 'Suhu Tinggi';
+            resultTitle.textContent = 'Gas Belerang Keluar dari Kawah';
+            resultDesc.textContent = 'Di dalam kawah bersuhu tinggi, belerang berbentuk gas. Geser slider ke kiri untuk mendinginkan gas belerang.';
+          } else {
+            tempLabel.textContent = 'Suhu Turun (Melepas Kalor)';
+            visualBox.className = 'w-48 h-48 rounded-2xl border-2 border-blue-500 bg-amber-50 flex flex-col items-center justify-center p-4 text-center transition-all shadow-sm';
+            visualBox.innerHTML = `
+              <div class="w-20 h-14 rounded-lg bg-amber-400 border-2 border-amber-600 mb-2 pointer-events-none"></div>
+              <span class="text-xs font-bold text-amber-900">Batu Belerang Padat</span>
+            `;
+            stateBadge.className = 'inline-block text-xs font-bold px-3 py-1 rounded-full bg-amber-100 text-amber-800';
+            stateBadge.textContent = 'Wujud: Padat';
+            processTag.className = 'text-xs font-bold px-2.5 py-0.5 rounded bg-blue-100 text-blue-700';
+            processTag.textContent = 'Mengkristal (Melepas Kalor)';
+            resultTitle.textContent = 'Gas Belerang Mengkristal Menjadi Batu Belerang';
+            resultDesc.textContent = 'Saat gas belerang dialirkan ke udara yang lebih dingin, gas melepaskan kalor dan mengkristal langsung menjadi batu belerang padat berwarna kuning.';
+          }
+        }
+      }
+
+      function setSimMaterial(mat) {
+        currentSimMaterial = mat;
+        ['air', 'kapur', 'belerang'].forEach((m) => {
+          const btn = document.getElementById(`sim-mat-${m}`);
+          if (m === mat) {
+            btn.className = 'sim-mat-btn cursor-pointer px-4 py-2.5 rounded-xl text-sm font-semibold border bg-blue-600 text-white border-blue-600 transition-all';
+          } else {
+            btn.className = 'sim-mat-btn cursor-pointer px-4 py-2.5 rounded-xl text-sm font-semibold border bg-white text-slate-700 border-slate-200 hover:bg-slate-50 transition-all';
+          }
+        });
+
+        const slider = document.getElementById('kalor-slider');
+        if (mat === 'air') slider.value = 45;
+        if (mat === 'kapur') slider.value = 25;
+        if (mat === 'belerang') slider.value = 75;
+        updateSimulation(slider.value);
+      }
+
+      document.querySelectorAll('.sim-mat-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const mat = btn.getAttribute('data-simmat');
+          if (mat) setSimMaterial(mat);
+        });
+      });
+
+      const kalorSlider = document.getElementById('kalor-slider');
+      kalorSlider.addEventListener('input', (e) => updateSimulation(e.target.value));
+      kalorSlider.addEventListener('change', (e) => updateSimulation(e.target.value));
+
+      // -----------------------------------------------------------
+      // 5. SIMULASI B: PENGUAPAN BERTAHAP TIAP 5 MENIT
+      // -----------------------------------------------------------
+      let evapMinutes = 0;
+      const initialVolume = 500;
+      const lossPer5Min = 50;
+
+      function renderEvaporation() {
+        const currentVol = Math.max(0, initialVolume - (evapMinutes / 5) * lossPer5Min);
+        const percentage = (currentVol / initialVolume) * 100;
+
+        document.getElementById('evap-water-bar').style.height = `${percentage}%`;
+        document.getElementById('evap-time-display').textContent = `${evapMinutes} Menit`;
+        document.getElementById('evap-vol-display').textContent = `${currentVol} ml`;
+
+        const tbody = document.getElementById('evap-table-body');
+        let rowsHtml = '';
+        for (let m = 0; m <= evapMinutes; m += 5) {
+          const sisa = initialVolume - (m / 5) * lossPer5Min;
+          const uap = initialVolume - sisa;
+          const isTarget25 = m === 25;
+          rowsHtml += `
+            <tr class="${isTarget25 ? 'bg-amber-50 font-semibold' : ''}">
+              <td class="py-2.5 px-4">${m} menit ${isTarget25 ? '<span class="ml-1.5 text-xs px-2 py-0.5 rounded bg-amber-200 text-amber-900">Target Soal</span>' : ''}</td>
+              <td class="py-2.5 px-4 text-blue-700 font-bold">${sisa} ml</td>
+              <td class="py-2.5 px-4 text-red-600">${uap} ml</td>
+            </tr>
+          `;
+        }
+        tbody.innerHTML = rowsHtml;
+
+        const btnStep = document.getElementById('btn-step-evap');
+        if (currentVol <= 0) {
+          btnStep.disabled = true;
+          btnStep.classList.add('opacity-50', 'cursor-not-allowed');
+        } else {
+          btnStep.disabled = false;
+          btnStep.classList.remove('opacity-50', 'cursor-not-allowed');
+        }
+      }
+
+      document.getElementById('btn-step-evap').addEventListener('click', () => {
+        if (evapMinutes < 50) {
+          evapMinutes += 5;
+          renderEvaporation();
+        }
+      });
+
+      document.getElementById('btn-reset-evap').addEventListener('click', () => {
+        evapMinutes = 0;
+        renderEvaporation();
+      });
+
+      // -----------------------------------------------------------
+      // 6. LATIHAN SOAL INTERAKTIF (16 SOAL DARI PH BAB 2)
+      // -----------------------------------------------------------
+      const quizIllustrations = {
+        crystallization: `<svg viewBox="0 0 560 180" class="w-full h-auto" role="img" aria-label="Gas belerang mendingin menjadi kristal padat"><rect width="560" height="180" rx="18" fill="#f1f5f9"/><text x="280" y="28" text-anchor="middle" fill="#52627a" font-size="14" font-weight="700">GAS MENDINGIN LALU MENJADI PADAT</text><circle cx="115" cy="90" r="12" fill="#a6d7d1"/><circle cx="145" cy="72" r="9" fill="#a6d7d1"/><circle cx="148" cy="108" r="10" fill="#a6d7d1"/><circle cx="176" cy="90" r="8" fill="#a6d7d1"/><text x="145" y="145" text-anchor="middle" fill="#334155" font-size="14" font-weight="700">GAS BELERANG</text><path d="M220 90h115" stroke="#315ee8" stroke-width="5" stroke-linecap="round"/><path d="m325 78 14 12-14 12" fill="none" stroke="#315ee8" stroke-width="5"/><text x="278" y="72" text-anchor="middle" fill="#315ee8" font-size="13" font-weight="700">melepas kalor</text><path d="m420 65 48 0 20 25-18 34h-51l-18-29z" fill="#f1c74e" stroke="#a87914" stroke-width="3"/><path d="m425 91 49 0m-38-14 13 39m27-29-15 28" stroke="#d29c21" stroke-width="2"/><text x="445" y="148" text-anchor="middle" fill="#334155" font-size="14" font-weight="700">PADAT</text></svg>`,
+        melting: `<svg viewBox="0 0 560 180" class="w-full h-auto" role="img" aria-label="Es batu mencair menjadi air"><rect width="560" height="180" rx="18" fill="#eff6ff"/><circle cx="100" cy="55" r="24" fill="#ffd36e"/><path d="M100 18v-9m0 92v-9m37-37h9m-92 0h9m63-26 7-7m-65 65 7-7m51 0 7 7m-65-65 7 7" stroke="#e5a83c" stroke-width="3" stroke-linecap="round"/><text x="100" y="125" text-anchor="middle" fill="#a16207" font-size="13" font-weight="700">KALOR</text><path d="M172 90h100" stroke="#315ee8" stroke-width="5"/><path d="m262 78 14 12-14 12" fill="none" stroke="#315ee8" stroke-width="5"/><text x="220" y="72" text-anchor="middle" fill="#315ee8" font-size="13" font-weight="700">A</text><path d="m350 65 36-20 36 20v45l-36 20-36-20z" fill="#b9e5f5" stroke="#3493b4" stroke-width="3"/><path d="M370 116c-14 10-22 18-24 28m51-8c-5 6-8 12-9 18m32-26c-2 5-3 9-3 14" stroke="#42a6c6" stroke-width="4" stroke-linecap="round"/><text x="386" y="165" text-anchor="middle" fill="#334155" font-size="13" font-weight="700">ES → AIR</text></svg>`,
+        eventTable: `<svg viewBox="0 0 560 208" class="w-full h-auto" role="img" aria-label="Tabel empat contoh perubahan wujud"><rect width="560" height="208" rx="16" fill="#fff" stroke="#dbe3ef" stroke-width="2"/><rect x="0" y="0" width="560" height="38" rx="16" fill="#e8eef8"/><path d="M0 38h560M0 80h560M0 122h560M0 164h560M70 0v208M330 0v208" stroke="#dbe3ef" stroke-width="2"/><text x="35" y="25" text-anchor="middle" fill="#334155" font-size="13" font-weight="800">NO.</text><text x="200" y="25" text-anchor="middle" fill="#334155" font-size="13" font-weight="800">PERISTIWA</text><text x="445" y="25" text-anchor="middle" fill="#334155" font-size="13" font-weight="800">PERUBAHAN</text><g fill="#334155" font-size="13"><text x="35" y="65" text-anchor="middle">1</text><text x="85" y="65">Air menjadi es di freezer</text><text x="350" y="65">Membeku</text><text x="35" y="107" text-anchor="middle">2</text><text x="85" y="107">Kapur barus mengecil</text><text x="350" y="107">Menyublim</text><text x="35" y="149" text-anchor="middle">3</text><text x="85" y="149">Air dipanaskan jadi uap</text><text x="350" y="149">Menguap</text><text x="35" y="191" text-anchor="middle">4</text><text x="85" y="191">Mentega dipanaskan</text><text x="350" y="191">Mencair</text></g></svg>`,
+        evaporating: `<svg viewBox="0 0 560 180" class="w-full h-auto" role="img" aria-label="Panas matahari membuat air pada pakaian menguap"><rect width="560" height="180" rx="18" fill="#fff7e7"/><circle cx="92" cy="57" r="27" fill="#ffc857"/><g stroke="#e5a83c" stroke-width="3" stroke-linecap="round"><path d="M92 15v-8m0 100v-8m42-42h8m-100 0h8m72-30 6-6m-72 72 6-6m60 0 6 6m-72-72 6 6"/></g><path d="M150 48 238 75m-88-4 88 25" stroke="#e8aa3d" stroke-width="3" stroke-dasharray="6 6"/><path d="M260 44h175" stroke="#56728f" stroke-width="4" stroke-linecap="round"/><path d="M270 48v74m158-74v74" stroke="#56728f" stroke-width="4"/><path d="M300 52h80v65h-80z" fill="#f59b9b" stroke="#d86d78" stroke-width="3"/><path d="M320 60v-18m23 18V38m23 22V42" stroke="#3b9ac2" stroke-width="3" stroke-linecap="round"/><path d="M317 33c-7-9 7-11 0-20m26 20c-7-9 7-11 0-20m25 20c-7-9 7-11 0-20" fill="none" stroke="#4da7c9" stroke-width="2.5"/><text x="340" y="153" text-anchor="middle" fill="#334155" font-size="14" font-weight="700">AIR PADA PAKAIAN → UAP</text></svg>`,
+        containers: `<svg viewBox="0 0 560 190" class="w-full h-auto" role="img" aria-label="Perbandingan luas permukaan tiga wadah air"><rect width="560" height="190" rx="18" fill="#eff6ff"/><g fill="none" stroke="#52627a" stroke-width="4"><path d="M52 68v82q0 8 9 8h116q9 0 9-8V68"/><path d="M222 48v102q0 8 9 8h70q9 0 9-8V48"/><path d="M370 28v122q0 8 9 8h39q9 0 9-8V28"/></g><path d="M54 105h130v43H54zM224 95h75v53h-75zM372 80h43v68h-43z" fill="#75bdec"/><path d="M57 105h124m-120-8v-9m25 9v-9m25 9v-9m25 9v-9" stroke="#315ee8" stroke-width="3"/><g fill="#17233b" font-size="15" font-weight="800" text-anchor="middle"><text x="117" y="180">A · LEBAR</text><text x="261" y="180">B · SEDANG</text><text x="393" y="180">C · SEMPIT</text></g><g fill="#43a0c7"><path d="M80 57q-8-12 0-23t0-15" fill="none" stroke="#43a0c7" stroke-width="3"/><path d="M115 57q-8-12 0-23t0-15" fill="none" stroke="#43a0c7" stroke-width="3"/><path d="M150 57q-8-12 0-23t0-15" fill="none" stroke="#43a0c7" stroke-width="3"/></g></svg>`,
+        sulfur: `<svg viewBox="0 0 560 190" class="w-full h-auto" role="img" aria-label="Gas belerang dari gunung mendingin menjadi batu belerang"><rect width="560" height="190" rx="18" fill="#f7f5ef"/><path d="M26 147 91 79l35 39 48-68 55 97z" fill="#746d66"/><path d="M160 51q15 17 25 0" fill="none" stroke="#e8a93c" stroke-width="8" stroke-linecap="round"/><circle cx="258" cy="72" r="9" fill="#f1c74e"/><circle cx="284" cy="54" r="7" fill="#f1c74e"/><circle cx="294" cy="91" r="8" fill="#f1c74e"/><text x="275" y="142" text-anchor="middle" fill="#52627a" font-size="13" font-weight="700">GAS BELERANG</text><path d="M326 89h87" stroke="#315ee8" stroke-width="5"/><path d="m402 77 14 12-14 12" fill="none" stroke="#315ee8" stroke-width="5"/><text x="370" y="69" text-anchor="middle" fill="#315ee8" font-size="12" font-weight="700">dingin</text><path d="m452 93 25-31 28 18-6 43h-45z" fill="#f1c74e" stroke="#a87914" stroke-width="3"/><text x="477" y="151" text-anchor="middle" fill="#52627a" font-size="12" font-weight="700">BATU BELERANG</text></svg>`,
+        processMap: `<svg viewBox="0 0 560 230" class="w-full h-auto" role="img" aria-label="Skema perubahan wujud: padat, cair, dan gas"><rect width="560" height="230" rx="18" fill="#f8fafc"/><rect x="20" y="85" width="135" height="70" rx="16" fill="#fee2e2" stroke="#e77a7a" stroke-width="2"/><rect x="212" y="85" width="135" height="70" rx="16" fill="#dbeafe" stroke="#6693e3" stroke-width="2"/><rect x="405" y="85" width="135" height="70" rx="16" fill="#dcfce7" stroke="#66aa7b" stroke-width="2"/><g text-anchor="middle" font-size="17" font-weight="800" fill="#24324a"><text x="87" y="126">PADAT</text><text x="279" y="126">CAIR</text><text x="472" y="126">GAS</text></g><path d="M145 95h62m-62 49h62m132-49h61m-61 49h61M78 80V40h388v40" fill="none" stroke="#8493a8" stroke-width="2" stroke-dasharray="5 5"/><path d="m198 88 12 7-12 7m-121 40-12 7 12 7m256-68 12 7-12 7m-121 40-12 7 12 7" fill="none" stroke="#8493a8" stroke-width="2"/><g font-size="12" font-weight="800" text-anchor="middle"><text x="176" y="82" fill="#e45959">A</text><text x="176" y="174" fill="#315ee8">C</text><text x="366" y="82" fill="#e45959">B</text><text x="366" y="174" fill="#315ee8">D</text><text x="280" y="35" fill="#52627a">E</text></g></svg>`,
+        dailyEvents: `<svg viewBox="0 0 560 210" class="w-full h-auto" role="img" aria-label="Dua peristiwa: menjemur pakaian dan membekukan es lilin"><rect width="560" height="210" rx="18" fill="#f1f5f9"/><rect x="12" y="12" width="262" height="186" rx="14" fill="#fff7e7"/><rect x="286" y="12" width="262" height="186" rx="14" fill="#eff6ff"/><text x="143" y="38" text-anchor="middle" fill="#52627a" font-size="14" font-weight="800">GAMBAR 1 · MENJEMUR</text><circle cx="65" cy="72" r="19" fill="#ffc857"/><path d="M98 67h145M105 71v73m130-73v73" stroke="#52627a" stroke-width="3"/><path d="M125 74h64v61h-64z" fill="#f09a9a" stroke="#d86d78" stroke-width="2"/><path d="M138 85v-16m19 16V65m18 20V68" stroke="#43a0c7" stroke-width="3"/><text x="143" y="171" text-anchor="middle" fill="#334155" font-size="13" font-weight="700">AIR MENGUAP</text><text x="417" y="38" text-anchor="middle" fill="#52627a" font-size="14" font-weight="800">GAMBAR 2 · ES LILIN</text><path d="M361 79h112v65q0 10-10 10h-92q-10 0-10-10z" fill="#b9e5f5" stroke="#5686a2" stroke-width="3"/><path d="M379 94h75v20h-75z" fill="#f58b8b"/><path d="M397 53v39m38-39v39" stroke="#a45b60" stroke-width="4"/><path d="M399 48v-15m38 15v-15" stroke="#a45b60" stroke-width="3"/><text x="417" y="177" text-anchor="middle" fill="#334155" font-size="13" font-weight="700">CAIR → MEMBEKU</text></svg>`,
+        sublimation: `<svg viewBox="0 0 560 180" class="w-full h-auto" role="img" aria-label="Kapur barus padat menyublim menjadi gas"><rect width="560" height="180" rx="18" fill="#f8fafc"/><path d="M62 137h145" stroke="#94a3b8" stroke-width="4" stroke-linecap="round"/><circle cx="116" cy="112" r="22" fill="#fff" stroke="#a8b4c4" stroke-width="3"/><circle cx="160" cy="119" r="14" fill="#fff" stroke="#a8b4c4" stroke-width="3"/><text x="137" y="160" text-anchor="middle" fill="#334155" font-size="14" font-weight="700">KAPUR BARUS</text><path d="M228 93h122" stroke="#315ee8" stroke-width="5"/><path d="m339 81 14 12-14 12" fill="none" stroke="#315ee8" stroke-width="5"/><text x="290" y="74" text-anchor="middle" fill="#315ee8" font-size="13" font-weight="700">menyerap kalor</text><g fill="#79b7a1"><circle cx="405" cy="68" r="9"/><circle cx="445" cy="91" r="7"/><circle cx="480" cy="61" r="8"/><circle cx="421" cy="119" r="6"/><circle cx="496" cy="116" r="9"/></g><text x="453" y="157" text-anchor="middle" fill="#334155" font-size="14" font-weight="700">GAS HARUM</text></svg>`,
+        condensation: `<svg viewBox="0 0 560 180" class="w-full h-auto" role="img" aria-label="Uap air mengembun menjadi titik air di gelas dingin"><rect width="560" height="180" rx="18" fill="#eff6ff"/><path d="M205 44h150l-14 104q-2 13-15 13h-92q-13 0-15-13z" fill="#d9eff8" stroke="#597d91" stroke-width="4"/><path d="M216 105h128l-6 39q-2 8-11 8h-93q-8 0-10-8z" fill="#73b9e7"/><path d="M224 36q-10-12 0-22m47 22q-10-12 0-22m48 22q-10-12 0-22" fill="none" stroke="#64adc8" stroke-width="3"/><g fill="#328ac0"><circle cx="187" cy="76" r="6"/><circle cx="174" cy="105" r="8"/><circle cx="188" cy="132" r="5"/><circle cx="374" cy="72" r="7"/><circle cx="386" cy="106" r="5"/><circle cx="373" cy="133" r="8"/></g><text x="280" y="176" text-anchor="middle" fill="#334155" font-size="13" font-weight="700">UAP AIR → TITIK-TITIK AIR</text></svg>`,
+        matching: `<svg viewBox="0 0 560 190" class="w-full h-auto" role="img" aria-label="Bagan nomor proses perubahan wujud"><rect width="560" height="190" rx="18" fill="#f8fafc"/><rect x="20" y="64" width="130" height="66" rx="14" fill="#fee2e2"/><rect x="215" y="64" width="130" height="66" rx="14" fill="#dbeafe"/><rect x="410" y="64" width="130" height="66" rx="14" fill="#dcfce7"/><g text-anchor="middle" fill="#24324a" font-size="15" font-weight="800"><text x="85" y="103">PADAT</text><text x="280" y="103">CAIR</text><text x="475" y="103">GAS</text></g><path d="M150 80h65M215 115h-65M345 80h65M410 115h-65M85 58V29h390v29" fill="none" stroke="#8493a8" stroke-width="3"/><g fill="#315ee8" font-size="12" font-weight="800"><text x="174" y="74">1</text><text x="178" y="135">2</text><text x="370" y="74">6</text><text x="369" y="135">4</text><text x="278" y="24">3</text></g></svg>`
+      };
+      const quizQuestions = [
+        {
+          id: 1, type: 'single',
+          stimulus: 'Aisha dan kelompoknya membuat es krim tanpa freezer. Susu cair dimasukkan ke kaleng, lalu kaleng diletakkan di wadah berisi es batu yang ditaburi garam. Setelah dikocok 20 menit, susu berubah menjadi padat.',
+          question: 'Perubahan wujud adonan es krim beserta alasannya yang tepat adalah ....',
+          options: ['A. Mencair, karena susu menyerap panas dari es batu', 'B. Membeku, karena susu melepaskan kalor ke wadah es batu', 'C. Menguap, karena susu dipanaskan oleh garam', 'D. Mengkristal, karena es batu berubah menjadi uap dingin'],
+          correct: [1], explanation: 'Adonan susu berubah dari cair menjadi padat. Susu melepaskan kalor ke campuran es dan garam yang lebih dingin, sehingga membeku.'
+        },
+        {
+          id: 2, type: 'single',
+          stimulus: 'Yusuf memanaskan 500 ml air. Volume air berkurang 50 ml setiap 5 menit. Pada menit ke-0 ada 500 ml, menit ke-5 ada 450 ml, menit ke-10 ada 400 ml, dan menit ke-15 ada 350 ml.',
+          question: 'Jika air terus dipanaskan dengan tingkat kalor yang sama, berapa volume air tersisa pada menit ke-25?',
+          options: ['A. 300 ml', 'B. 250 ml', 'C. 200 ml', 'D. 100 ml'],
+          correct: [1], explanation: 'Dalam 25 menit ada lima interval 5 menit. Volume berkurang 5 × 50 ml = 250 ml, sehingga tersisa 500 − 250 = 250 ml.'
+        },
+        {
+          id: 3, type: 'single',
+          stimulus: 'Pada gambar soal tampak gas belerang berubah langsung menjadi batu belerang padat saat mendingin.',
+          illustration: quizIllustrations.crystallization,
+          question: 'Pernyataan yang benar tentang perubahan wujud tersebut adalah ....',
+          options: ['A. Terjadi mengkristal', 'B. Perubahan wujud dari gas menjadi cair', 'C. Terjadi menguap', 'D. Perubahan wujud dari air menjadi gas'],
+          correct: [0], explanation: 'Gas yang berubah langsung menjadi padat mengalami pengkristalan (mengkristal) dan melepaskan kalor.'
+        },
+        {
+          id: 4, type: 'single',
+          stimulus: 'Es batu diletakkan di ruang terbuka. Setelah beberapa saat, es berubah menjadi air.',
+          illustration: quizIllustrations.melting,
+          question: 'Proses perubahan wujud yang ditunjukkan oleh huruf A pada gambar adalah ....',
+          options: ['A. Membeku', 'B. Menguap', 'C. Mencair', 'D. Menyublim'],
+          correct: [2], explanation: 'Es berubah dari padat menjadi cair. Perubahan ini disebut mencair.'
+        },
+        {
+          id: 5, type: 'single',
+          stimulus: 'Perhatikan daftar peristiwa berikut: (1) air menjadi es di freezer; (2) kapur barus mengecil di lemari; (3) air yang dipanaskan berubah menjadi uap; (4) mentega meleleh di wajan.',
+          illustration: quizIllustrations.eventTable,
+          question: 'Peristiwa yang menunjukkan perubahan wujud menguap dan menyublim berturut-turut adalah nomor ....',
+          options: ['A. 1 dan 2', 'B. 2 dan 4', 'C. 3 dan 2', 'D. 3 dan 4'],
+          correct: [2], explanation: 'Nomor 3 adalah air cair menjadi gas (menguap), sedangkan nomor 2 adalah kapur barus padat menjadi gas (menyublim).'
+        },
+        {
+          id: 6, type: 'single',
+          stimulus: 'Di pagi hari yang dingin, Lanika melihat titik-titik air di permukaan luar gelas berisi es teh. Gelas tersebut tidak bocor.',
+          question: 'Titik-titik air pada dinding luar gelas terbentuk karena peristiwa ....',
+          options: ['A. Membeku, yaitu cair menjadi padat', 'B. Membeku, yaitu cair menjadi gas', 'C. Mencair, yaitu padat menjadi cair', 'D. Mengembun, yaitu gas menjadi cair'],
+          correct: [3], explanation: 'Uap air di udara menyentuh dinding gelas yang dingin, melepaskan kalor, lalu berubah menjadi titik air (cair). Proses ini disebut mengembun.'
+        },
+        {
+          id: 7, type: 'single',
+          stimulus: 'Pakaian basah dijemur di bawah sinar matahari hingga kering. Air pada pakaian berubah menjadi uap air.',
+          illustration: quizIllustrations.evaporating,
+          question: 'Proses penguapan terjadi melalui .... kalor.',
+          options: ['A. Melepaskan', 'B. Menerima', 'C. Menghambat', 'D. Menghemat'],
+          correct: [1], explanation: 'Penguapan memerlukan energi panas. Air menerima atau menyerap kalor dari lingkungan lalu berubah menjadi gas.'
+        },
+        {
+          id: 8, type: 'single',
+          stimulus: 'Tiga wadah berisi volume air yang sama, tetapi luas permukaan airnya berbeda. Wadah A lebar dan dangkal, B berukuran sedang, dan C sempit serta tinggi.',
+          illustration: quizIllustrations.containers,
+          question: 'Dari wadah manakah air akan menguap paling cepat?',
+          options: ['A. Wadah A', 'B. Wadah B', 'C. Wadah C'],
+          correct: [0], explanation: 'Wadah A memiliki permukaan air terluas yang bersentuhan dengan udara. Semakin luas permukaan zat cair, semakin cepat penguapannya.'
+        },
+        {
+          id: 9, type: 'single',
+          stimulus: 'Gas belerang dari kawah gunung mendingin dan berubah menjadi batu belerang.',
+          illustration: quizIllustrations.sulfur,
+          question: 'Proses perubahan gas belerang menjadi batu belerang disebut ....',
+          options: ['A. Menyublim', 'B. Mengkristal', 'C. Mengembun', 'D. Menguap'],
+          correct: [1], explanation: 'Perubahan wujud langsung dari gas menjadi padat disebut mengkristal.'
+        },
+        {
+          id: 10, type: 'single',
+          stimulus: 'Gas belerang berubah menjadi batu belerang padat saat suhunya turun.',
+          illustration: quizIllustrations.sulfur,
+          question: 'Pada proses tersebut, benda mengalami .... kalor.',
+          options: ['A. Penerimaan', 'B. Pelepasan', 'C. Penghematan', 'D. Perubahan'],
+          correct: [1], explanation: 'Ketika gas menjadi padat, benda melepaskan kalor ke lingkungan.'
+        },
+        {
+          id: 11, type: 'multi',
+          stimulus: 'Budi meletakkan 100 gram kapur barus di sudut kamar. Setelah 10 hari, massanya menjadi 40 gram, ukurannya mengecil, dan kamar berbau harum.',
+          question: 'Pilih DUA pernyataan yang benar berdasarkan peristiwa tersebut!',
+          options: ['A. Kapur barus menyublim (padat menjadi gas).', 'B. Kapur barus berkurang 60 gram karena berubah menjadi gas.', 'C. Peristiwa itu disebut mengkristal karena menghasilkan bau harum.', 'D. Massa kapur barus berkurang 4 gram setiap hari secara rata-rata.'],
+          correct: [0, 1], explanation: 'Kapur barus menyublim dari padat langsung menjadi gas. Massa yang berkurang adalah 100 − 40 = 60 gram.'
+        },
+        {
+          id: 12, type: 'multi',
+          stimulus: 'Pada infografis perubahan wujud, huruf C, D, dan E menandai panah proses pada diagram.',
+          illustration: quizIllustrations.processMap,
+          question: 'Pilih DUA pernyataan yang benar!',
+          options: ['A. Proses C adalah mencair (padat menjadi cair).', 'B. Proses D adalah mengembun (gas menjadi cair).', 'C. Proses E adalah menguap (cair menjadi gas).', 'D. Proses D terjadi karena benda melepaskan kalor.'],
+          correct: [1, 3], explanation: 'Pada diagram, D menunjukkan gas menjadi cair (mengembun). Proses mengembun terjadi saat benda melepaskan kalor.'
+        },
+        {
+          id: 13, type: 'multi',
+          stimulus: 'Gambar 1 menunjukkan pakaian basah dijemur. Gambar 2 menunjukkan adonan es lilin cair dimasukkan ke tempat dingin hingga menjadi padat.',
+          illustration: quizIllustrations.dailyEvents,
+          question: 'Pilih DUA peristiwa perubahan wujud beserta alasan yang tepat!',
+          options: ['A. Gambar 1 mengembun karena udara sekitar pakaian menjadi dingin.', 'B. Gambar 2 mencair karena adonan diletakkan di tempat dingin.', 'C. Gambar 1 menguap karena air pada pakaian berubah menjadi gas akibat panas matahari.', 'D. Gambar 2 membeku karena adonan cair melepaskan kalor lalu menjadi padat.'],
+          correct: [2, 3], explanation: 'Panas matahari membuat air pada pakaian menguap. Adonan es lilin melepaskan kalor di tempat dingin lalu membeku.'
+        },
+        {
+          id: 14, type: 'multi',
+          stimulus: 'Gambar menunjukkan kapur barus padat yang lama-kelamaan mengecil dan berubah menjadi gas di udara.',
+          illustration: quizIllustrations.sublimation,
+          question: 'Pilih DUA pernyataan yang benar tentang perubahan tersebut!',
+          options: ['A. Perubahan wujud dari padat menjadi cair.', 'B. Perubahan dari zat padat menjadi gas.', 'C. Perubahan dari zat gas menjadi cair.', 'D. Terjadi perubahan wujud menyublim.'],
+          correct: [1, 3], explanation: 'Kapur barus berubah langsung dari padat menjadi gas. Peristiwa ini disebut menyublim.'
+        },
+        {
+          id: 15, type: 'multi',
+          stimulus: 'Gambar menunjukkan uap air di udara dingin berubah menjadi titik-titik air pada permukaan benda.',
+          illustration: quizIllustrations.condensation,
+          question: 'Pilih DUA pernyataan yang benar tentang perubahan tersebut!',
+          options: ['A. Terjadi perubahan wujud mengkristal.', 'B. Perubahan dari zat gas menjadi cair.', 'C. Terjadi perubahan wujud mengembun.', 'D. Perubahan dari zat padat menjadi cair.'],
+          correct: [1, 2], explanation: 'Gas berubah menjadi cair. Perubahan wujud gas menjadi cair disebut mengembun.'
+        },
+        {
+          id: 16, type: 'fill',
+          stimulus: 'Perhatikan bagan perubahan wujud benda berikut ini.',
+          illustration: quizIllustrations.matching,
+          question: 'Isilah nama proses perubahan wujud yang ditunjukkan oleh setiap nomor pada bagan!',
+          blankLabels: ['Nomor 1', 'Nomor 2', 'Nomor 3', 'Nomor 4', 'Nomor 6'],
+          answers: [['mencair'], ['membeku'], ['menguap'], ['mengembun'], ['mengkristal', 'mengkristalisasi', 'menghablur']],
+          explanation: 'Nomor 1 adalah mencair, nomor 2 membeku, nomor 3 menguap, nomor 4 mengembun, dan nomor 6 mengkristal.'
+        }
+      ];
+
+      let userSelections = {};
+      let submittedQuestions = {};
+      let quizPage = 0;
+      const quizDots = document.getElementById('quiz-slide-dots');
+      quizQuestions.forEach((question, index) => {
+        const dot = document.createElement('button');
+        dot.type = 'button';
+        dot.className = 'quiz-dot';
+        dot.textContent = index + 1;
+        dot.setAttribute('aria-label', `Buka soal ${index + 1}`);
+        dot.addEventListener('click', () => {
+          if (quizPage !== index) playSound('slide');
+          quizPage = index;
+          renderQuiz();
+        });
+        quizDots.append(dot);
+      });
+      document.getElementById('quiz-previous').addEventListener('click', () => {
+        if (quizPage > 0) playSound('slide');
+        quizPage = Math.max(0, quizPage - 1);
+        renderQuiz();
+      });
+      document.getElementById('quiz-next').addEventListener('click', () => {
+        if (quizPage < quizQuestions.length - 1) playSound('slide');
+        quizPage = Math.min(quizQuestions.length - 1, quizPage + 1);
+        renderQuiz();
+      });
+
+      function updateQuizStats() {
+        let answered = 0;
+        let correctCount = 0;
+
+        quizQuestions.forEach((q) => {
+          if (submittedQuestions[q.id]) {
+            answered++;
+            const sel = userSelections[q.id] || [];
+            if (isQuizAnswerCorrect(q, sel)) {
+              correctCount++;
+            }
+          }
+        });
+
+        document.getElementById('quiz-answered-count').textContent = answered;
+        document.getElementById('quiz-score-count').textContent = correctCount;
+
+        const summaryCard = document.getElementById('quiz-summary-card');
+        if (answered === quizQuestions.length) {
+          summaryCard.classList.remove('hidden');
+          const grade = Math.round((correctCount / quizQuestions.length) * 100);
+          document.getElementById('final-grade-text').textContent = grade;
+          document.getElementById('final-feedback-text').textContent =
+            grade >= 80
+              ? 'Hasil sangat baik! Kamu sudah menguasai perubahan wujud benda dan perpindahan kalor.'
+              : 'Bagus sudah mencoba! Tinjau pembahasan soal yang belum tepat, lalu coba lagi.';
+        } else {
+          summaryCard.classList.add('hidden');
+        }
+      }
+
+      function normalizeQuizText(value) {
+        return String(value || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-z0-9 ]/g, ' ').replace(/\s+/g, ' ').trim();
+      }
+
+      function escapeQuizHtml(value) {
+        return String(value || '').replace(/[&<>\"]/g, (char) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '\"': '&quot;' }[char]));
+      }
+
+      function isQuizAnswerCorrect(q, selected) {
+        if (q.type === 'fill') {
+          return q.answers.every((accepted, index) => accepted.some((answer) => normalizeQuizText(answer) === normalizeQuizText(selected[index])));
+        }
+        return [...selected].sort().join(',') === [...q.correct].sort().join(',');
+      }
+
+      function renderQuiz() {
+        const container = document.getElementById('quiz-container');
+        document.getElementById('quiz-page-status').textContent = `Soal ${quizPage + 1} dari ${quizQuestions.length}`;
+        document.getElementById('quiz-previous').disabled = quizPage === 0;
+        document.getElementById('quiz-next').disabled = quizPage === quizQuestions.length - 1;
+        quizDots.querySelectorAll('.quiz-dot').forEach((dot, index) => {
+          dot.classList.toggle('is-answered', !!submittedQuestions[quizQuestions[index].id]);
+          if (index === quizPage) dot.setAttribute('aria-current', 'step');
+          else dot.removeAttribute('aria-current');
+        });
+        container.innerHTML = [quizQuestions[quizPage]]
+          .map((q, index) => {
+            const isMulti = q.type === 'multi';
+            const isFill = q.type === 'fill';
+            const selected = userSelections[q.id] || [];
+            const isSubmitted = !!submittedQuestions[q.id];
+            const canCheck = isFill
+              ? selected.length === q.answers.length && selected.every((answer) => String(answer || '').trim())
+              : isMulti ? selected.length === 2 : selected.length === 1;
+
+            let isCorrect = false;
+            if (isSubmitted) {
+              isCorrect = isQuizAnswerCorrect(q, selected);
+            }
+
+            const optionsHtml = isFill
+              ? q.answers.map((_, answerIdx) => `
+                  <label class="block rounded-xl border border-slate-200 bg-white p-3.5 text-xs sm:text-sm font-semibold text-slate-700">
+                    <span class="mb-2 block">${q.blankLabels[answerIdx]}</span>
+                    <input type="text" data-fill-index="${answerIdx}" value="${escapeQuizHtml(selected[answerIdx])}" placeholder="Tulis nama perubahan wujud..." ${isSubmitted ? 'disabled' : ''} class="quiz-fill-input w-full rounded-lg border border-slate-300 px-3 py-2.5 font-normal text-slate-800 placeholder:text-slate-400 focus:border-blue-500 focus:outline-none focus:ring-2 focus:ring-blue-100 disabled:bg-slate-100">
+                  </label>
+                `).join('')
+              : q.options.map((opt, optIdx) => {
+                const isChosen = selected.includes(optIdx);
+                const isRightOpt = q.correct.includes(optIdx);
+
+                let btnStyle = 'border-slate-200 bg-white hover:bg-slate-50 text-slate-800 cursor-pointer';
+                if (isSubmitted) {
+                  if (isRightOpt) {
+                    btnStyle = 'border-green-600 bg-green-50 text-green-900 font-semibold';
+                  } else if (isChosen && !isRightOpt) {
+                    btnStyle = 'border-red-600 bg-red-50 text-red-900 font-semibold';
+                  } else {
+                    btnStyle = 'border-slate-200 bg-slate-50/50 text-slate-500';
+                  }
+                } else if (isChosen) {
+                  btnStyle = 'border-blue-600 bg-blue-50 text-blue-900 font-semibold cursor-pointer';
+                }
+
+                return `
+                  <button
+                    type="button"
+                    data-qid="${q.id}"
+                    data-optidx="${optIdx}"
+                    ${isSubmitted ? 'disabled' : ''}
+                    class="quiz-opt-btn w-full text-left p-3.5 rounded-xl border text-xs sm:text-sm transition-all flex items-start justify-between gap-3 ${btnStyle}"
+                  >
+                    <span class="pointer-events-none">${opt}</span>
+                    ${isSubmitted && isRightOpt
+                    ? '<span class="text-xs font-bold text-green-700 shrink-0 pointer-events-none">✓ Benar</span>'
+                    : isSubmitted && isChosen && !isRightOpt
+                      ? '<span class="text-xs font-bold text-red-700 shrink-0 pointer-events-none">✕ Salah</span>'
+                      : isChosen
+                        ? '<span class="text-xs font-bold text-blue-700 shrink-0 pointer-events-none">Dipilih</span>'
+                        : ''
+                  }
+                  </button>
+                `;
+              })
+                .join('');
+
+            return `
+              <article class="bg-white border border-slate-200 rounded-2xl p-5 sm:p-6 shadow-sm space-y-4">
+                <div class="flex flex-wrap items-center justify-between gap-2">
+                  <span class="text-xs font-extrabold uppercase tracking-wider text-blue-600">
+                    Soal Nomor ${q.id}
+                  </span>
+                  ${isFill
+                ? '<span class="text-xs font-bold px-2.5 py-0.5 rounded bg-blue-100 text-blue-800">Isian</span>'
+                : isMulti
+                  ? '<span class="text-xs font-bold px-2.5 py-0.5 rounded bg-amber-100 text-amber-800">Pilih 2 Jawaban Benar</span>'
+                  : '<span class="text-xs font-medium text-slate-400">Pilihan Ganda</span>'
+              }
+                </div>
+
+                <div class="bg-slate-50 border border-slate-200/80 rounded-xl p-3.5 text-xs sm:text-sm text-slate-700 leading-relaxed space-y-3">
+                  <p>${q.stimulus}</p>
+                  ${q.illustration
+                ? `<div class="w-full max-w-md mx-auto bg-white border border-slate-200 rounded-lg p-2">${q.illustration}</div>`
+                : ''
+              }
+                </div>
+
+                <h3 class="font-bold text-slate-900 text-sm sm:text-base leading-snug">
+                  ${q.question}
+                </h3>
+
+                <div class="space-y-2.5">
+                  ${optionsHtml}
+                </div>
+
+                ${!isSubmitted
+                ? `
+                  <div class="pt-1 flex items-center justify-between gap-3">
+                    <span class="text-xs text-slate-500" ${isFill ? 'data-fill-status' : ''}>
+                      ${isFill ? `Terisi ${selected.filter((answer) => String(answer || '').trim()).length} dari ${q.answers.length} jawaban` : isMulti ? `Terpilih ${selected.length} dari 2 jawaban` : selected.length === 1 ? '1 jawaban dipilih' : 'Pilih jawaban di atas'}
+                    </span>
+                    <button
+                      type="button"
+                      data-check-qid="${q.id}"
+                      ${!canCheck ? 'disabled' : ''}
+                      class="quiz-check-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-bold transition-all ${canCheck
+                  ? 'cursor-pointer bg-blue-600 hover:bg-blue-700 text-white shadow-sm'
+                  : 'bg-slate-100 text-slate-400 cursor-not-allowed'
+                }"
+                    >
+                      Cek Jawaban
+                    </button>
+                  </div>
+                `
+                : `
+                  <div class="rounded-xl p-4 border text-xs sm:text-sm leading-relaxed ${isCorrect
+                  ? 'bg-green-50/80 border-green-200 text-green-900'
+                  : 'bg-red-50/80 border-red-200 text-red-900'
+                }">
+                    <p class="font-bold mb-1">${isCorrect ? 'Jawaban Tepat!' : 'Belum Tepat — Perhatikan Pembahasan:'}</p>
+                    <p class="text-slate-800">${q.explanation}</p>
+                  </div>
+                `
+              }
+              </article>
+            `;
+          })
+          .join('');
+
+        container.querySelectorAll('.quiz-opt-btn').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            const qId = Number(btn.getAttribute('data-qid'));
+            const optIdx = Number(btn.getAttribute('data-optidx'));
+            if (submittedQuestions[qId]) return;
+
+            const q = quizQuestions.find((item) => item.id === qId);
+            if (!q) return;
+
+            if (!userSelections[qId]) userSelections[qId] = [];
+
+            if (q.type === 'single') {
+              userSelections[qId] = [optIdx];
+            } else {
+              const exists = userSelections[qId].indexOf(optIdx);
+              if (exists > -1) {
+                userSelections[qId].splice(exists, 1);
+              } else if (userSelections[qId].length < 2) {
+                userSelections[qId].push(optIdx);
+              }
+            }
+            renderQuiz();
+          });
+        });
+
+        container.querySelectorAll('.quiz-fill-input').forEach((input) => {
+          input.addEventListener('input', () => {
+            const qId = Number(container.querySelector('[data-check-qid]')?.getAttribute('data-check-qid'));
+            const q = quizQuestions.find((item) => item.id === qId);
+            if (!q || submittedQuestions[q.id]) return;
+            const selected = userSelections[q.id] || Array(q.answers.length).fill('');
+            selected[Number(input.getAttribute('data-fill-index'))] = input.value;
+            userSelections[q.id] = selected;
+            const filledCount = selected.filter((answer) => String(answer || '').trim()).length;
+            const status = container.querySelector('[data-fill-status]');
+            if (status) status.textContent = `Terisi ${filledCount} dari ${q.answers.length} jawaban`;
+            const checkButton = container.querySelector('.quiz-check-btn');
+            const ready = filledCount === q.answers.length;
+            if (checkButton) {
+              checkButton.disabled = !ready;
+              checkButton.className = `quiz-check-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-bold transition-all ${ready ? 'cursor-pointer bg-blue-600 hover:bg-blue-700 text-white shadow-sm' : 'bg-slate-100 text-slate-400 cursor-not-allowed'}`;
+            }
+          });
+        });
+
+        container.querySelectorAll('.quiz-check-btn').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            const qId = Number(btn.getAttribute('data-check-qid'));
+            const q = quizQuestions.find((item) => item.id === qId);
+            if (!q) return;
+            const sel = userSelections[qId] || [];
+            const valid = q.type === 'fill'
+              ? sel.length === q.answers.length && sel.every((answer) => String(answer || '').trim())
+              : q.type === 'multi' ? sel.length === 2 : sel.length === 1;
+            if (valid) {
+              submittedQuestions[qId] = true;
+              const correct = isQuizAnswerCorrect(q, sel);
+              playSound(correct ? 'correct' : 'wrong');
+              renderQuiz();
+            }
+          });
+        });
+
+        updateQuizStats();
+      }
+
+      function resetQuiz() {
+        userSelections = {};
+        submittedQuestions = {};
+        quizPage = 0;
+        renderQuiz();
+        document.getElementById('panel-latihan').scrollIntoView({ behavior: 'smooth' });
+      }
+
+      document.getElementById('btn-reset-quiz').addEventListener('click', resetQuiz);
+      document.getElementById('btn-reset-quiz-bottom').addEventListener('click', resetQuiz);
+
+      // -----------------------------------------------------------
+      // INISIALISASI HALAMAN
+      // -----------------------------------------------------------
+      initTriangleParticles();
+      selectProcess('mencair');
+      selectContainer('A');
+      updateSimulation(45);
+      renderEvaporation();
+      renderQuiz();
+    });
+  </script>
+</body>
+
+</html>
