@@ -1,0 +1,1939 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NINDY Science Learning — Grade 5 Final Exam Prep</title>
+  <!-- Google Fonts: Quicksand & Nunito -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&family=Quicksand:wght@600;700&display=swap" rel="stylesheet" />
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Nunito', 'sans-serif'],
+            display: ['Quicksand', 'sans-serif'],
+          },
+          colors: {
+            pastel: {
+              cream: '#FDFBF7',
+              mint: '#E6F7EF',
+              mintDark: '#166534',
+              sky: '#E0F2FE',
+              skyDark: '#0369A1',
+              lavender: '#F3E8FF',
+              lavenderDark: '#6B21A8',
+              peach: '#FEF3C7',
+              peachDark: '#92400E',
+            }
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    body {
+      background-color: #FDFBF7;
+      color: #1E293B;
+      scroll-behavior: smooth;
+    }
+    .font-display {
+      font-family: 'Quicksand', sans-serif;
+    }
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .animate-fade-up {
+      animation: fadeUp 0.25s ease-out forwards;
+    }
+    .hide-scrollbar::-webkit-scrollbar { display: none; }
+    .hide-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+    /* Clean Print / PDF Stylesheet */
+    @media print {
+      body { background: #FFFFFF !important; color: #000000 !important; }
+      header, footer, .no-print { display: none !important; }
+      #print-sheet { display: block !important; }
+      #main-app { display: none !important; }
+      .page-break { page-break-before: always; }
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col font-sans antialiased selection:bg-sky-200 selection:text-sky-950">
+
+  <!-- TOP NAVIGATION -->
+  <header class="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-slate-200/80 shadow-xs no-print">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6">
+      <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between py-3 gap-3">
+        <!-- Brand -->
+        <button type="button" onclick="setView('home')" class="flex items-center gap-3 text-left group focus:outline-none">
+          <div class="w-11 h-11 rounded-2xl bg-gradient-to-br from-emerald-400 via-teal-500 to-sky-500 text-white flex items-center justify-center shadow-sm group-hover:scale-105 transition-transform">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M9.75 3.104v5.714a2.25 2.25 0 0 1-.659 1.591L5 14.5M9.75 3.104c-.251.023-.501.05-.75.082m.75-.082a24.301 24.301 0 0 1 4.5 0m0 0v5.714c0 .597.237 1.17.659 1.591L19.8 15.3M14.25 3.104c.251.023.501.05.75.082M19.8 15.3l-1.57.393A9.065 9.065 0 0 1 12 15a9.065 9.065 0 0 0-6.23-.693L5 14.5m14.8.8 1.402 1.402c1.232 1.232.65 3.318-1.067 3.611A48.309 48.309 0 0 1 12 21c-2.773 0-5.491-.235-8.135-.687-1.718-.293-2.3-2.379-1.067-3.61L5 14.5" />
+            </svg>
+          </div>
+          <div>
+            <span class="font-display font-bold text-lg sm:text-xl text-slate-900 block leading-tight">NINDY Science Learning</span>
+            <span class="text-xs font-bold text-teal-700">Grade 5 Final Exam • Wed, 2 Dec 2026</span>
+          </div>
+        </button>
+
+        <!-- 5 Main Navigation Tabs + Export -->
+        <div class="flex items-center gap-1.5 overflow-x-auto hide-scrollbar pb-1 lg:pb-0">
+          <nav class="flex items-center gap-1.5" aria-label="Main Navigation">
+            <button type="button" data-nav="home" onclick="setView('home')" class="nav-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-extrabold whitespace-nowrap transition-all">Home</button>
+            <button type="button" data-nav="notes" onclick="setView('notes')" class="nav-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-extrabold whitespace-nowrap transition-all">Study Notes</button>
+            <button type="button" data-nav="quiz" onclick="setView('quiz')" class="nav-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-extrabold whitespace-nowrap transition-all">Interactive Quiz</button>
+            <button type="button" data-nav="review" onclick="setView('review')" class="nav-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-extrabold whitespace-nowrap transition-all">Full Review</button>
+            <button type="button" data-nav="progress" onclick="setView('progress')" class="nav-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-extrabold whitespace-nowrap transition-all">Study Progress</button>
+          </nav>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- MAIN INTERACTIVE WEB APPLICATION -->
+  <main id="main-app" class="flex-1 max-w-6xl w-full mx-auto px-4 sm:px-6 py-6 sm:py-8 no-print">
+    <!-- Dynamic content injected here -->
+  </main>
+
+  <!-- HIDDEN PRINTABLE WORKSHEET SHEET (Activated when Printing / Saving as PDF) -->
+  <section id="print-sheet" class="hidden max-w-4xl mx-auto p-8 text-black">
+    <!-- Populated automatically for clean PDF print -->
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="bg-white border-t border-slate-200/80 mt-12 py-6 no-print">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs sm:text-sm text-slate-600">
+      <p class="font-bold text-slate-800">NINDY Science Learning — Grade 5 Science Final Exam Prep</p>
+      <div class="flex flex-wrap items-center gap-2">
+        <button type="button" onclick="printAsPDF()" class="px-3.5 py-2 rounded-xl bg-rose-50 hover:bg-rose-100 text-rose-800 border border-rose-200 font-extrabold text-xs transition-all">
+          🖨️ Print / Save PDF Worksheet
+        </button>
+        <button type="button" onclick="downloadDocxFile()" class="px-3.5 py-2 rounded-xl bg-sky-50 hover:bg-sky-100 text-sky-800 border border-sky-200 font-extrabold text-xs transition-all">
+          📄 Download Word (.docx)
+        </button>
+      </div>
+    </div>
+  </footer>
+
+  <!-- TOAST MESSAGE -->
+  <div id="toast-box" class="fixed bottom-5 right-5 z-50 hidden max-w-sm bg-slate-900 text-white px-4 py-3 rounded-2xl shadow-lg text-xs sm:text-sm font-bold flex items-center gap-2.5 animate-fade-up no-print">
+    <span id="toast-icon">✨</span>
+    <span id="toast-msg">Notification</span>
+  </div>
+
+  <script>
+    // =========================================================================
+    // 1. CRISP INLINE SVG DIAGRAMS + INDONESIAN EXPLANATIONS
+    // =========================================================================
+    const DIAGRAMS = {
+      flower: {
+        title: "Parts of a Flower & Pollination (Bagian-Bagian Bunga)",
+        idSummary: "Petal (mahkota) menarik serangga dengan warna cerah & nektar. Sepal (kelopak) melindungi kuncup bunga. Anther & Filament (stamen/jantan) menghasilkan serbuk sari (pollen). Stigma (kepala putik lengket) menangkap serbuk sari, lalu tumbuh pollen tube melewati Style menuju Ovary dan Ovule (bakal biji) untuk pembuahan.",
+        svg: `
+          <svg viewBox="0 0 560 310" class="w-full max-w-xl mx-auto h-auto" role="img" aria-label="Parts of a Flower Diagram">
+            <rect x="273" y="226" width="14" height="74" rx="6" fill="#65A30D"/>
+            <path d="M252 232 Q280 250 308 232 L294 218 L266 218 Z" fill="#84CC16"/>
+            <path d="M262 229 Q208 242 184 218 Q220 206 265 219 Z" fill="#65A30D" stroke="#3F6212" stroke-width="1.5"/>
+            <path d="M298 229 Q352 242 376 218 Q340 206 295 219 Z" fill="#65A30D" stroke="#3F6212" stroke-width="1.5"/>
+            <path d="M265 222 C180 212 148 124 206 84 C235 64 262 100 272 140 Z" fill="#FBCFE8" stroke="#F472B6" stroke-width="2"/>
+            <path d="M295 222 C380 212 412 124 354 84 C325 64 298 100 288 140 Z" fill="#FBCFE8" stroke="#F472B6" stroke-width="2"/>
+            <path d="M245 159 C225 76 255 38 280 38 C305 38 335 76 315 159 Z" fill="#FCE7F3" stroke="#F472B6" stroke-width="2"/>
+            <path d="M265 212 Q235 164 222 124" fill="none" stroke="#CA8A04" stroke-width="3" stroke-linecap="round"/>
+            <ellipse cx="220" cy="117" rx="11" ry="7" transform="rotate(-25 220 117)" fill="#FACC15" stroke="#A16207" stroke-width="1.5"/>
+            <path d="M295 212 Q325 164 338 124" fill="none" stroke="#CA8A04" stroke-width="3" stroke-linecap="round"/>
+            <ellipse cx="340" cy="117" rx="11" ry="7" transform="rotate(25 340 117)" fill="#FACC15" stroke="#A16207" stroke-width="1.5"/>
+            <path d="M273 84 L273 164 C255 171 252 212 280 219 C308 212 305 171 287 164 L287 84 Z" fill="#DCFCE7" stroke="#16A34A" stroke-width="2"/>
+            <ellipse cx="280" cy="81" rx="16" ry="7" fill="#4ADE80" stroke="#15803D" stroke-width="2"/>
+            <circle cx="272" cy="186" r="5" fill="#FEF08A" stroke="#15803D" stroke-width="1.5"/>
+            <circle cx="288" cy="186" r="5" fill="#FEF08A" stroke="#15803D" stroke-width="1.5"/>
+            <circle cx="272" cy="201" r="5" fill="#FEF08A" stroke="#15803D" stroke-width="1.5"/>
+            <circle cx="288" cy="201" r="5" fill="#FEF08A" stroke="#15803D" stroke-width="1.5"/>
+            <line x1="185" y1="104" x2="115" y2="74" stroke="#334155" stroke-width="1.8"/><circle cx="185" cy="104" r="3" fill="#334155"/>
+            <text x="108" y="78" text-anchor="end" font-size="13" font-weight="800" fill="#1E293B">Petal</text>
+            <line x1="212" y1="117" x2="115" y2="117" stroke="#334155" stroke-width="1.8"/><circle cx="212" cy="117" r="3" fill="#334155"/>
+            <text x="108" y="121" text-anchor="end" font-size="13" font-weight="800" fill="#B45309">Anther</text>
+            <line x1="242" y1="164" x2="115" y2="164" stroke="#334155" stroke-width="1.8"/><circle cx="242" cy="164" r="3" fill="#334155"/>
+            <text x="108" y="168" text-anchor="end" font-size="13" font-weight="800" fill="#B45309">Filament</text>
+            <line x1="205" y1="224" x2="115" y2="224" stroke="#334155" stroke-width="1.8"/><circle cx="205" cy="224" r="3" fill="#334155"/>
+            <text x="108" y="228" text-anchor="end" font-size="13" font-weight="800" fill="#1E293B">Sepal</text>
+            <line x1="295" y1="80" x2="425" y2="66" stroke="#334155" stroke-width="1.8"/><circle cx="295" cy="80" r="3" fill="#334155"/>
+            <text x="432" y="70" text-anchor="start" font-size="13" font-weight="800" fill="#15803D">Stigma</text>
+            <line x1="286" y1="126" x2="425" y2="120" stroke="#334155" stroke-width="1.8"/><circle cx="286" cy="126" r="3" fill="#334155"/>
+            <text x="432" y="124" text-anchor="start" font-size="13" font-weight="800" fill="#15803D">Style</text>
+            <line x1="302" y1="184" x2="425" y2="178" stroke="#334155" stroke-width="1.8"/><circle cx="302" cy="184" r="3" fill="#334155"/>
+            <text x="432" y="182" text-anchor="start" font-size="13" font-weight="800" fill="#15803D">Ovary</text>
+            <line x1="292" y1="202" x2="425" y2="230" stroke="#334155" stroke-width="1.8"/><circle cx="292" cy="202" r="3" fill="#334155"/>
+            <text x="432" y="234" text-anchor="start" font-size="13" font-weight="800" fill="#15803D">Ovule</text>
+          </svg>
+        `
+      },
+      dispersal: {
+        title: "4 Methods of Seed Dispersal (Metode Penyebaran Biji)",
+        idSummary: "Biji disebarkan menjauhi induk agar tidak berebut cahaya, air, dan ruang: 1) Wind (angin) seperti dandelion berbulu parasut; 2) Water (air) seperti kelapa kedap air dan berongga udara; 3) Animals (hewan) lewat buah manis atau kait burdock pada bulu; 4) Explosion (letusan polong) seperti kacang polong.",
+        svg: `
+          <svg viewBox="0 0 560 210" class="w-full max-w-2xl mx-auto h-auto" role="img" aria-label="4 Methods of Seed Dispersal">
+            <rect x="12" y="12" width="126" height="184" rx="14" fill="#F0F9FF" stroke="#7DD3FC" stroke-width="1.8"/>
+            <path d="M26 54 Q62 42 98 54" fill="none" stroke="#0284C7" stroke-width="2.5" stroke-linecap="round"/>
+            <path d="M36 72 Q72 60 108 72" fill="none" stroke="#38BDF8" stroke-width="2" stroke-linecap="round"/>
+            <line x1="78" y1="114" x2="94" y2="78" stroke="#92400E" stroke-width="2.5"/>
+            <ellipse cx="76" cy="117" rx="3.5" ry="6" transform="rotate(24 76 117)" fill="#78350F"/>
+            <path d="M94 78 L76 62 M94 78 L86 56 M94 78 L100 56 M94 78 L112 64" stroke="#475569" stroke-width="1.6"/>
+            <text x="75" y="162" text-anchor="middle" font-size="14" font-weight="800" fill="#0F172A">Wind</text>
+            <text x="75" y="180" text-anchor="middle" font-size="10.5" font-weight="700" fill="#475569">Dandelion parachute</text>
+
+            <rect x="148" y="12" width="126" height="184" rx="14" fill="#ECFEFF" stroke="#67E8F9" stroke-width="1.8"/>
+            <ellipse cx="211" cy="88" rx="26" ry="21" fill="#92400E" stroke="#78350F" stroke-width="2"/>
+            <circle cx="202" cy="80" r="2.2" fill="#451A03"/><circle cx="211" cy="78" r="2.2" fill="#451A03"/><circle cx="207" cy="86" r="2.2" fill="#451A03"/>
+            <path d="M156 102 Q183 94 211 102 T266 102 L266 138 L156 138 Z" fill="#38BDF8" opacity="0.85"/>
+            <text x="211" y="162" text-anchor="middle" font-size="14" font-weight="800" fill="#0F172A">Water</text>
+            <text x="211" y="180" text-anchor="middle" font-size="10.5" font-weight="700" fill="#475569">Floating coconut</text>
+
+            <rect x="284" y="12" width="126" height="184" rx="14" fill="#FFFBEB" stroke="#FCD34D" stroke-width="1.8"/>
+            <circle cx="324" cy="91" r="18" fill="#F43F5E"/>
+            <path d="M324 73 L329 61 L317 66 Z" fill="#16A34A"/>
+            <circle cx="320" cy="86" r="2" fill="#FEF08A"/><circle cx="329" cy="93" r="2" fill="#FEF08A"/>
+            <circle cx="372" cy="92" r="14" fill="#D97706"/>
+            <path d="M372 72 L372 78 M372 106 L372 112 M352 92 L358 92 M386 92 L392 92" stroke="#78350F" stroke-width="2"/>
+            <text x="347" y="162" text-anchor="middle" font-size="14" font-weight="800" fill="#0F172A">Animals</text>
+            <text x="347" y="180" text-anchor="middle" font-size="10.5" font-weight="700" fill="#475569">Fruit &amp; burdock hooks</text>
+
+            <rect x="420" y="12" width="126" height="184" rx="14" fill="#F7FEE7" stroke="#BEF264" stroke-width="1.8"/>
+            <path d="M476 50 Q448 80 460 116 Q474 92 480 54 Z" fill="#65A30D"/>
+            <path d="M488 50 Q516 80 504 116 Q490 92 484 54 Z" fill="#84CC16"/>
+            <circle cx="444" cy="74" r="4.5" fill="#FACC15"/><circle cx="520" cy="74" r="4.5" fill="#FACC15"/>
+            <circle cx="438" cy="98" r="4.5" fill="#FACC15"/><circle cx="526" cy="98" r="4.5" fill="#FACC15"/>
+            <text x="483" y="162" text-anchor="middle" font-size="14" font-weight="800" fill="#0F172A">Explosion</text>
+            <text x="483" y="180" text-anchor="middle" font-size="10.5" font-weight="700" fill="#475569">Splitting seed pods</text>
+          </svg>
+        `
+      },
+      states: {
+        title: "States of Matter: Solid, Liquid, and Gas Particles",
+        idSummary: "Solid: partikel tersusun rapat dan teratur sehingga sulit ditekan (seperti Syringe A). Liquid: partikel berdekatan/bersentuhan tetapi acak sehingga dapat mengalir. Gas: partikel berjauhan dan bergerak bebas ke segala arah sehingga mudah ditekan (seperti Syringe B).",
+        svg: `
+          <svg viewBox="0 0 540 185" class="w-full max-w-xl mx-auto h-auto" role="img" aria-label="States of Matter Particle Diagram">
+            <text x="95" y="24" text-anchor="middle" font-size="15" font-weight="800" fill="#1E293B">Solid</text>
+            <rect x="40" y="34" width="110" height="110" rx="10" fill="#EFF6FF" stroke="#334155" stroke-width="2"/>
+            <g fill="#3B82F6" stroke="#1E40AF" stroke-width="1">
+              <circle cx="57" cy="51" r="9"/><circle cx="82" cy="51" r="9"/><circle cx="107" cy="51" r="9"/><circle cx="132" cy="51" r="9"/>
+              <circle cx="57" cy="76" r="9"/><circle cx="82" cy="76" r="9"/><circle cx="107" cy="76" r="9"/><circle cx="132" cy="76" r="9"/>
+              <circle cx="57" cy="101" r="9"/><circle cx="82" cy="101" r="9"/><circle cx="107" cy="101" r="9"/><circle cx="132" cy="101" r="9"/>
+              <circle cx="57" cy="126" r="9"/><circle cx="82" cy="126" r="9"/><circle cx="107" cy="126" r="9"/><circle cx="132" cy="126" r="9"/>
+            </g>
+            <text x="95" y="164" text-anchor="middle" font-size="11" font-weight="700" fill="#475569">Tightly packed &amp; regular</text>
+
+            <text x="270" y="24" text-anchor="middle" font-size="15" font-weight="800" fill="#1E293B">Liquid</text>
+            <rect x="215" y="34" width="110" height="110" rx="10" fill="#F0F9FF" stroke="#334155" stroke-width="2"/>
+            <g fill="#0284C7" stroke="#075985" stroke-width="1">
+              <circle cx="233" cy="84" r="9"/><circle cx="255" cy="80" r="9"/><circle cx="278" cy="85" r="9"/><circle cx="303" cy="81" r="9"/>
+              <circle cx="242" cy="104" r="9"/><circle cx="266" cy="102" r="9"/><circle cx="290" cy="105" r="9"/><circle cx="311" cy="102" r="9"/>
+              <circle cx="232" cy="127" r="9"/><circle cx="255" cy="129" r="9"/><circle cx="279" cy="126" r="9"/><circle cx="302" cy="128" r="9"/>
+            </g>
+            <text x="270" y="164" text-anchor="middle" font-size="11" font-weight="700" fill="#475569">Close &amp; random</text>
+
+            <text x="445" y="24" text-anchor="middle" font-size="15" font-weight="800" fill="#1E293B">Gas</text>
+            <rect x="390" y="34" width="110" height="110" rx="10" fill="#F0FDFA" stroke="#334155" stroke-width="2"/>
+            <g fill="#0D9488" stroke="#115E59" stroke-width="1">
+              <circle cx="414" cy="58" r="9"/><circle cx="476" cy="54" r="9"/>
+              <circle cx="445" cy="89" r="9"/>
+              <circle cx="412" cy="122" r="9"/><circle cx="478" cy="118" r="9"/>
+            </g>
+            <text x="445" y="164" text-anchor="middle" font-size="11" font-weight="700" fill="#475569">Far apart &amp; random</text>
+          </svg>
+        `
+      },
+      waterCycle: {
+        title: "The Water Cycle (Siklus Air di Bumi)",
+        idSummary: "1) Evaporation: panas Matahari menguapkan air laut/sungai menjadi uap air (water vapour). 2) Condensation: uap air mendingin di langit membentuk tetesan air awan (juga terjadi di luar gelas es dingin). 3) Precipitation: titik air awan yang berat jatuh sebagai hujan/salju. 4) Collection: air mengalir kembali ke sungai dan laut.",
+        svg: `
+          <svg viewBox="0 0 520 215" class="w-full max-w-xl mx-auto h-auto" role="img" aria-label="The Water Cycle Diagram">
+            <rect x="0" y="0" width="520" height="215" rx="14" fill="#E0F2FE"/>
+            <circle cx="80" cy="48" r="22" fill="#FACC15"/>
+            <path d="M330 58 Q330 34 356 34 Q366 20 390 24 Q412 24 418 44 Q438 46 436 64 Q434 76 414 76 L342 76 Q328 74 330 58 Z" fill="#FFFFFF" stroke="#94A3B8" stroke-width="1.5"/>
+            <polygon points="310,160 410,62 520,160" fill="#94A3B8"/>
+            <polygon points="392,80 410,62 428,80 416,85 410,77 402,85" fill="#FFFFFF"/>
+            <path d="M180 150 Q310 130 520 150 L520 215 L180 215 Z" fill="#86EFAC"/>
+            <rect x="0" y="145" width="220" height="70" fill="#0284C7"/>
+            <text x="115" y="108" text-anchor="middle" font-size="13" font-weight="800" fill="#0369A1">Evaporation ↑</text>
+            <text x="268" y="44" text-anchor="middle" font-size="13" font-weight="800" fill="#0369A1">Condensation →</text>
+            <text x="355" y="98" text-anchor="middle" font-size="13" font-weight="800" fill="#1E293B">Precipitation ↓</text>
+            <text x="335" y="188" text-anchor="middle" font-size="13" font-weight="800" fill="#14532D">← Collection</text>
+          </svg>
+        `
+      },
+      airPie: {
+        title: "Composition of Clean, Dry Air (Komposisi Gas di Udara)",
+        idSummary: "Udara bersih terdiri dari 78% Nitrogen (volume terbesar), 21% Oxygen (diperlukan untuk pernapasan dan pembakaran), dan 1% Other gases (termasuk Carbon dioxide ~0,04%, Argon, dan uap air).",
+        svg: `
+          <svg viewBox="0 0 500 220" class="w-full max-w-lg mx-auto h-auto" role="img" aria-label="Composition of Air Pie Chart">
+            <!-- Circle center (165, 110), radius 85 -->
+            <!-- Nitrogen ~78% background circle -->
+            <circle cx="165" cy="110" r="85" fill="#93C5FD" stroke="#1E3A8A" stroke-width="2"/>
+            <!-- Oxygen ~21% wedge (from -90 deg to -14.4 deg) -->
+            <path d="M165 110 L165 25 A85 85 0 0 1 247.3 88.9 Z" fill="#86EFAC" stroke="#14532D" stroke-width="2"/>
+            <!-- Other gases ~1% wedge (from -14.4 deg to -10.8 deg) -->
+            <path d="M165 110 L247.3 88.9 A85 85 0 0 1 248.5 94.1 Z" fill="#FDE047" stroke="#854D0E" stroke-width="1.5"/>
+            <text x="145" y="135" text-anchor="middle" font-size="14" font-weight="800" fill="#1E3A8A">Nitrogen</text>
+            <text x="145" y="153" text-anchor="middle" font-size="14" font-weight="800" fill="#1E3A8A">78%</text>
+            <text x="196" y="68" text-anchor="middle" font-size="12" font-weight="800" fill="#14532D">Oxygen</text>
+            <text x="196" y="83" text-anchor="middle" font-size="12" font-weight="800" fill="#14532D">21%</text>
+            <line x1="248" y1="91" x2="285" y2="91" stroke="#334155" stroke-width="1.8"/>
+            <text x="292" y="88" font-size="12.5" font-weight="800" fill="#854D0E">Other gases 1%</text>
+            <text x="292" y="105" font-size="10.5" font-weight="700" fill="#475569">(Carbon dioxide, argon,</text>
+            <text x="292" y="120" font-size="10.5" font-weight="700" fill="#475569">water vapour)</text>
+          </svg>
+        `
+      },
+      sound: {
+        title: "Sound: Volume (Loud vs. Quiet) & Pitch (High vs. Low)",
+        idSummary: "Volume ditentukan oleh besar getaran (gaya besar = getaran besar = bunyi keras/loud). Pitch (tinggi-rendah nada) ditentukan oleh kecepatan getaran: getaran cepat = high pitch (seperti senar kencang atau botol hampir penuh air saat ditiup); getaran lambat = low pitch (botol sedikit air / kolom udara panjang).",
+        svg: `
+          <svg viewBox="0 0 540 245" class="w-full max-w-xl mx-auto h-auto" role="img" aria-label="Sound Volume and Pitch Diagram">
+            <!-- Volume -->
+            <text x="135" y="20" text-anchor="middle" font-size="13" font-weight="800" fill="#0369A1">Loud (Large vibrations)</text>
+            <line x1="30" y1="55" x2="240" y2="55" stroke="#94A3B8" stroke-width="1.5"/>
+            <path d="M35 55 Q52 15 70 55 T105 55 T140 55 T175 55 T210 55 T235 55" fill="none" stroke="#0284C7" stroke-width="3"/>
+
+            <text x="405" y="20" text-anchor="middle" font-size="13" font-weight="800" fill="#0369A1">Quiet (Small vibrations)</text>
+            <line x1="300" y1="55" x2="510" y2="55" stroke="#94A3B8" stroke-width="1.5"/>
+            <path d="M305 55 Q322 42 340 55 T375 55 T410 55 T445 55 T480 55 T505 55" fill="none" stroke="#38BDF8" stroke-width="3"/>
+
+            <!-- Pitch -->
+            <text x="135" y="106" text-anchor="middle" font-size="13" font-weight="800" fill="#6B21A8">High Pitch (Fast vibrations)</text>
+            <line x1="30" y1="138" x2="240" y2="138" stroke="#94A3B8" stroke-width="1.5"/>
+            <path d="M35 138 Q42 112 50 138 T65 138 T80 138 T95 138 T110 138 T125 138 T140 138 T155 138 T170 138 T185 138 T200 138 T215 138 T230 138" fill="none" stroke="#7E22CE" stroke-width="2.5"/>
+
+            <text x="405" y="106" text-anchor="middle" font-size="13" font-weight="800" fill="#6B21A8">Low Pitch (Slow vibrations)</text>
+            <line x1="300" y1="138" x2="510" y2="138" stroke="#94A3B8" stroke-width="1.5"/>
+            <path d="M305 138 Q340 112 375 138 T445 138 T505 138" fill="none" stroke="#A855F7" stroke-width="2.5"/>
+
+            <!-- Blowing across bottles -->
+            <text x="270" y="176" text-anchor="middle" font-size="12.5" font-weight="800" fill="#1E293B">Blowing Across Water Bottles (Column of Air Vibrates)</text>
+            <!-- Bottle D: Almost full -> Highest Pitch -->
+            <rect x="130" y="186" width="28" height="44" rx="5" fill="#FFFFFF" stroke="#334155" stroke-width="1.8"/>
+            <rect x="132" y="196" width="24" height="32" rx="3" fill="#38BDF8"/>
+            <text x="144" y="242" text-anchor="middle" font-size="10.5" font-weight="800" fill="#0F172A">Bottle D: High Pitch</text>
+
+            <!-- Bottle C: Medium -->
+            <rect x="256" y="186" width="28" height="44" rx="5" fill="#FFFFFF" stroke="#334155" stroke-width="1.8"/>
+            <rect x="258" y="208" width="24" height="20" rx="3" fill="#38BDF8"/>
+            <text x="270" y="242" text-anchor="middle" font-size="10.5" font-weight="800" fill="#0F172A">Bottle C: Medium</text>
+
+            <!-- Bottle B: Low water -> Lowest Pitch -->
+            <rect x="382" y="186" width="28" height="44" rx="5" fill="#FFFFFF" stroke="#334155" stroke-width="1.8"/>
+            <rect x="384" y="218" width="24" height="10" rx="3" fill="#38BDF8"/>
+            <text x="396" y="242" text-anchor="middle" font-size="10.5" font-weight="800" fill="#0F172A">Bottle B: Low Pitch</text>
+          </svg>
+        `
+      }
+    };
+
+    // =========================================================================
+    // 2. ALL 9 COMPLETE SYLLABUS CHAPTERS (STUDY NOTES)
+    // =========================================================================
+    const STUDY_CHAPTERS = [
+      {
+        id: 1,
+        title: "1. Life Cycle of Flowering Plants, Parts of a Flower, and Pollination",
+        paperRef: "Paper 1: Topics 5 & 11 | Paper 2: Topic 1",
+        diagramKey: "flower",
+        sections: [
+          {
+            heading: "Stages of the Flowering Plant Life Cycle",
+            enPoints: [
+              "<strong>Germination:</strong> The seed absorbs water, swells, and grows its first root and shoot.",
+              "<strong>Growth:</strong> The seedling grows green leaves to make food (photosynthesis) and becomes an adult plant.",
+              "<strong>Flowering & Pollination:</strong> Flowers produce pollen; pollen is transferred from the <strong>anther</strong> to the <strong>stigma</strong>.",
+              "<strong>Fertilisation & Seed Dispersal:</strong> The pollen grain grows a pollen tube to join with an <strong>ovule</strong> inside the <strong>ovary</strong>. Ovules become <strong>seeds</strong>, and the ovary develops into a <strong>fruit</strong>."
+            ],
+            idTranslation: "Tahapan Siklus Hidup Tumbuhan Berbunga: Perkecambahan (biji menyerap air & tumbuh akar/tunas) → Pertumbuhan (daun hijau berfotosintesis) → Berbunga & Penyerbukan (serbuk sari pindah dari anther ke stigma) → Pembuahan & Penyebaran Biji (ovule menjadi biji dan ovary menjadi buah)."
+          },
+          {
+            heading: "Parts of a Flower and Pollination Process",
+            enPoints: [
+              "<strong>Sepal:</strong> Green leaf-like part that protects the flower bud before it opens.",
+              "<strong>Petal:</strong> Brightly coloured and scented to attract insect pollinators (along with sugary <strong>nectar</strong>).",
+              "<strong>Stamen (Male part):</strong> Made of the <strong>anther</strong> (produces pollen) and <strong>filament</strong> (holds up the anther).",
+              "<strong>Carpel (Female part):</strong> Made of the sticky <strong>stigma</strong> (catches pollen), <strong>style</strong>, and <strong>ovary</strong> (contains ovules)."
+            ],
+            idTranslation: "Sepal melindungi kuncup bunga sebelum mekar; Petal berwarna cerah & bernektar menarik serangga; Anther menghasilkan serbuk sari (pollen); Stigma yang lengket menangkap serbuk sari untuk diteruskan ke Ovary."
+          }
+        ]
+      },
+      {
+        id: 2,
+        title: "2. Fruits, Seeds, and Seed Dispersal",
+        paperRef: "Paper 1: Topic 9 | Paper 2: Topic 3",
+        diagramKey: "dispersal",
+        sections: [
+          {
+            heading: "Comparing Fruits and Methods of Seed Dispersal",
+            enPoints: [
+              "<strong>Mango vs. Papaya:</strong> Both have soft, fleshy, edible parts containing seeds inside (<em>similarity</em>). However, a mango has <strong>one large seed</strong>, while a papaya has <strong>many small seeds</strong> (<em>difference</em>).",
+              "<strong>Wind Dispersal:</strong> Light seeds with fluffy parachute hairs (<em>dandelion</em>) or wing shapes (<em>maple</em>) float on the wind.",
+              "<strong>Water Dispersal:</strong> Fruits with thick waterproof husks and trapped air pockets (<em>coconut</em>) float on water.",
+              "<strong>Animal & Explosive Dispersal:</strong> Sweet fruits eaten by animals or hooked seeds (<em>burdock</em>) sticking to animal fur; dry pods splitting open suddenly (<em>peas</em>)."
+            ],
+            idTranslation: "Mangga dan pepaya sama-sama berdaging buah dan berbiji, bedanya mangga berbiji satu besar sedangkan pepaya berbiji banyak kecil. Biji dandelion disebarkan angin (wind), kelapa oleh air (water), dan burdock berkait pada bulu hewan (animals)."
+          }
+        ]
+      },
+      {
+        id: 3,
+        title: "3. Seed Germination and Scientific Investigation Variables",
+        paperRef: "Paper 1: Topic 1 | Paper 2: Topic 8",
+        diagramKey: null,
+        sections: [
+          {
+            heading: "Germination Factors & First Growth",
+            enPoints: [
+              "<strong>Conditions Needed:</strong> Seeds need <strong>water</strong>, <strong>warmth</strong> (suitable temperature), and <strong>air (oxygen)</strong> to germinate.",
+              "<strong>Light is NOT needed:</strong> Seeds can germinate in the dark because they use their internal food store until their first green leaves grow.",
+              "<strong>First Part to Grow:</strong> The <strong>root (radicle)</strong> grows out of the seed first downwards to absorb water and anchor the plant."
+            ],
+            idTranslation: "Biji butuh air, suhu hangat, dan udara untuk berkecambah. Cahaya TIDAK dibutuhkan saat berkecambah karena biji memakai cadangan makanan di dalamnya. Bagian yang tumbuh pertama kali adalah akar (root)."
+          },
+          {
+            heading: "Variables in Scientific Investigations (Fair Test)",
+            enPoints: [
+              "<strong>Independent Variable:</strong> The ONE factor deliberately changed (e.g., <em>presence of light</em> or <em>mass of salt</em>).",
+              "<strong>Dependent Variable:</strong> The factor observed or measured as the result (e.g., <em>number of germinated seeds</em>).",
+              "<strong>Control Variables:</strong> All other factors kept identical to make it a fair test (e.g., <em>same volume of water, same temperature, same distance</em>)."
+            ],
+            idTranslation: "Independent variable = hal yang sengaja diubah; Dependent variable = hasil yang diukur/dihitung; Control variables = hal-hal yang dijaga sama persis agar percobaan adil (fair test)."
+          }
+        ]
+      },
+      {
+        id: 4,
+        title: "4. States of Matter, Properties of Water, and Materials",
+        paperRef: "Paper 1: Topics 2 & 7 | Paper 2: Topic 6",
+        diagramKey: "states",
+        sections: [
+          {
+            heading: "Particle Model & Changes of State of Pure Water",
+            enPoints: [
+              "<strong>Compressing Particles:</strong> A syringe filled with solid/liquid particles (<em>Syringe A</em>) is difficult to push in because particles are tightly packed with almost no space between them, whereas gas particles (<em>Syringe B</em>) are far apart.",
+              "<strong>Melting & Freezing Points:</strong> Pure water melts (solid → liquid) at <strong>0°C</strong> and freezes (liquid → solid) at <strong>0°C</strong>. Pure water boils (liquid → gas) at <strong>100°C</strong>.",
+              "<strong>Volume Expansion Upon Freezing:</strong> Unlike most liquids, <strong>water expands (its volume increases) when it freezes into ice</strong>. Because ice takes up more space, it is <strong>less dense</strong> than liquid water and floats."
+            ],
+            idTranslation: "Partikel padat tersusun rapat sehingga sulit ditekan, sedangkan gas berjauhan sehingga mudah ditekan. Air murni mencair dan membeku pada suhu 0°C, serta mendidih pada 100°C. Saat membeku menjadi es, volume air memuai (expands) sehingga es lebih ringan dan mengapung."
+          }
+        ]
+      },
+      {
+        id: 5,
+        title: "5. Dissolving and Separation of Mixtures",
+        paperRef: "Paper 1: Topic 10 | Paper 2: Topic 9",
+        diagramKey: null,
+        sections: [
+          {
+            heading: "Soluble vs. Insoluble & Separating by Evaporation",
+            enPoints: [
+              "<strong>Soluble vs. Insoluble:</strong> <strong>Sugar</strong> is <strong>soluble</strong> in water (forms a clear solution), while <strong>sand</strong> is <strong>insoluble</strong> (sinks to the bottom).",
+              "<strong>Solute, Solvent, Solution:</strong> In sugar water, <strong>sugar</strong> is the <strong>solute</strong>, <strong>water</strong> is the <strong>solvent</strong>, and together they form a <strong>solution</strong>.",
+              "<strong>Recovering Solid Sugar:</strong> Heat the sugar solution (or leave it in a warm place) so the water undergoes <strong>evaporation</strong>, leaving solid sugar crystals behind.",
+              "<strong>Effect of Salt on Evaporation Time:</strong> Adding more salt increases the time needed for water to evaporate (e.g., 34 hours for 4 g salt vs. 18 hours for 0 g salt = 16 hours longer)."
+            ],
+            idTranslation: "Gula larut dalam air (soluble) membentuk larutan (solution) dengan gula sebagai solute dan air sebagai solvent, sedangkan pasir tidak larut (insoluble). Untuk mendapatkan kristal gula kembali, uapkan airnya (evaporation). Semakin banyak garam ditambahkan, semakin lama waktu penguapan air."
+          }
+        ]
+      },
+      {
+        id: 6,
+        title: "6. The Water Cycle",
+        paperRef: "Paper 1: Topic 4 | Paper 2: Topic 7",
+        diagramKey: "waterCycle",
+        sections: [
+          {
+            heading: "Four Continuous Stages & Condensation on Cold Surfaces",
+            enPoints: [
+              "<strong>Evaporation:</strong> Heat from the Sun warms ocean/river water into invisible water vapour that rises into the air.",
+              "<strong>Condensation:</strong> Water vapour cools down and turns back into tiny liquid water droplets to form clouds. Similarly, water droplets on the outside of a cold ice glass come from <strong>water vapour in the air</strong> condensing on the cold glass surface.",
+              "<strong>Precipitation & Collection:</strong> Heavy cloud droplets fall as rain or snow (<em>precipitation</em>) and flow back into rivers and seas (<em>collection</em>)."
+            ],
+            idTranslation: "Siklus air meliputi Evaporation (penguapan air laut), Condensation (uap air mendingin menjadi awan atau tetesan air di luar gelas es dingin), Precipitation (hujan/salju), dan Collection (air mengalir kembali ke laut)."
+          }
+        ]
+      },
+      {
+        id: 7,
+        title: "7. Atmosphere, Gases in Air, and Air Pollution",
+        paperRef: "Paper 1: Topics 3 & 8 | Paper 2: Topic 2",
+        diagramKey: "airPie",
+        sections: [
+          {
+            heading: "Composition of Air & Pollution Control",
+            enPoints: [
+              "<strong>Gases in Clean Dry Air:</strong> <strong>Nitrogen (78%)</strong>, <strong>Oxygen (21%)</strong>, and <strong>Other gases (1%)</strong> including carbon dioxide and argon.",
+              "<strong>Importance of Oxygen:</strong> Needed by living things for respiration and required for burning.",
+              "<strong>Air Pollution Causes & Solutions:</strong> Car exhaust fumes, factory smoke, and burning rubbish release harmful smoke and toxic gases. <strong>Planting trees</strong> helps absorb carbon dioxide and keep the air clean."
+            ],
+            idTranslation: "Komposisi udara bersih: Nitrogen 78%, Oxygen 21% (untuk bernapas & pembakaran), dan gas lain 1%. Polusi udara disebabkan asap kendaraan, asap pabrik, dan pembakaran sampah; salah satu cara menguranginya adalah menanam pohon (planting trees)."
+          }
+        ]
+      },
+      {
+        id: 8,
+        title: "8. Sound: Vibrations, Volume, and Pitch",
+        paperRef: "Paper 1: Topic 6 | Paper 2: Topics 4 & 5",
+        diagramKey: "sound",
+        sections: [
+          {
+            heading: "Vibrations, Volume (Loud/Quiet), and Pitch (High/Low)",
+            enPoints: [
+              "<strong>How Sounds Are Made:</strong> Sound is produced when an object <strong>vibrates</strong>. Tapping a jar gently makes rice grains move <strong>less</strong> (quiet sound); tapping hard makes them move <strong>more</strong> (loud sound).",
+              "<strong>Volume vs. Pitch:</strong> Loud and quiet describe the <strong>volume</strong> of a sound; high and low describe the <strong>pitch</strong> of a sound.",
+              "<strong>Blowing Across Water Bottles:</strong> Blowing across a bottle with a low water level (<em>Bottle B</em>) vibrates a <strong>long column of air</strong> slowly, giving the <strong>lowest pitch</strong>. Blowing across an almost full bottle (<em>Bottle D</em>) vibrates a <strong>short column of air</strong> quickly, giving the <strong>highest pitch</strong>.",
+              "<strong>Guitar Strings:</strong> A tighter string (higher tension), shorter string, or thinner string vibrates faster and produces a <strong>higher pitch</strong>."
+            ],
+            idTranslation: "Bunyi muncul saat benda bergetar (vibrates). Volume (keras/pelan) dipengaruhi kuat-lemah pukulan. Pitch (tinggi-rendah nada) dipengaruhi kecepatan getaran: meniup botol berisi sedikit air (kolom udara panjang) menghasilkan nada terendah (lowest pitch), sedangkan senar gitar yang lebih kencang, pendek, atau tipis menghasilkan nada lebih tinggi (higher pitch)."
+          }
+        ]
+      },
+      {
+        id: 9,
+        title: "9. Reading Graphs and Laboratory Safety",
+        paperRef: "Paper 1: Topic 2 | Paper 2: Topic 10",
+        diagramKey: null,
+        sections: [
+          {
+            heading: "Bar Charts, Measuring Equipment, and Lab Safety Rules",
+            enPoints: [
+              "<strong>Bar Charts & Axes:</strong> On a bar chart (such as Lily's surface loudness test), the independent variable (Surface A–E) goes on the horizontal x-axis and the dependent variable (<strong>Loudness of sound</strong>) goes on the <strong>vertical y-axis</strong>.",
+              "<strong>Measuring Equipment:</strong> Use a <strong>measuring cylinder</strong> to measure liquid volume ($20\\text{ cm}^3$ of water) and a <strong>weighing scale / balance</strong> to measure mass ($4\\text{ g}$ of salt).",
+              "<strong>Laboratory Safety:</strong> Always wear <strong>safety goggles</strong> to protect your eyes from splashes. Never taste, eat, drink, or directly sniff unknown chemicals, and report spills immediately."
+            ],
+            idTranslation: "Pada grafik batang, hasil pengukuran (dependent variable) diletakkan di sumbu tegak (vertical y-axis). Gunakan measuring cylinder untuk mengukur volume air dan weighing scale untuk menimbang garam. Di laboratorium, selalu pakai safety goggles untuk melindungi mata dan jangan pernah mencicipi atau menghirup bahan kimia secara langsung."
+          }
+        ]
+      }
+    ];
+
+    // =========================================================================
+    // 3. ALL 18 INTEGRATED QUIZ QUESTIONS (4 INTERACTIVE FORMATS)
+    // =========================================================================
+    const QUIZ_ITEMS = [
+      // Q1 - Format A: Tap-to-Fill Word Bank
+      {
+        num: 1,
+        topic: "Topic 1: Parts of a Flower & Pollination",
+        format: "wordbank",
+        title: "1. Parts of a Flower, Pollination, and Plant Life Cycle",
+        prompt: "Tap a word from the Word Bank, then tap a blank box to complete the functions and sentences:",
+        bank: ["Sepal", "Anther", "Stigma", "anther", "stigma", "seeds", "fruit"],
+        slots: [
+          { id: "q1_1", prefix: "a) Protects the flower bud before it opens:", suffix: "", answer: "Sepal" },
+          { id: "q1_2", prefix: "Produces and holds pollen grains:", suffix: "", answer: "Anther" },
+          { id: "q1_3", prefix: "Sticky top part that catches pollen:", suffix: "", answer: "Stigma" },
+          { id: "q1_4", prefix: "b) Pollination happens when pollen is transferred from the", suffix: "", answer: "anther" },
+          { id: "q1_5", prefix: "to the", suffix: ".", answer: "stigma" },
+          { id: "q1_6", prefix: "After fertilisation, the ovules develop into", suffix: "", answer: "seeds" },
+          { id: "q1_7", prefix: "and the ovary develops into a", suffix: ".", answer: "fruit" }
+        ],
+        explanationId: "<strong>Sepal</strong> melindungi kuncup bunga sebelum mekar, <strong>Anther</strong> menghasilkan serbuk sari (pollen), dan <strong>Stigma</strong> menangkap serbuk sari. Penyerbukan (pollination) memindahkan serbuk sari dari <strong>anther</strong> ke <strong>stigma</strong>, lalu setelah pembuahan <em>ovules</em> berkembang menjadi <strong>seeds</strong> (biji) dan <em>ovary</em> menjadi <strong>fruit</strong> (buah)."
+      },
+
+      // Q2 - Format B: Matching Cards
+      {
+        num: 2,
+        topic: "Topic 2: Fruits & Seed Dispersal",
+        format: "matching",
+        title: "2. Fruits and Seed Dispersal Methods",
+        prompt: "Tap a plant/fruit feature on the left, then tap its matching dispersal method or fruit comparison on the right:",
+        pairs: [
+          { left: "Dandelion (fluffy parachute hairs)", right: "Wind dispersal" },
+          { left: "Coconut (waterproof husk with air)", right: "Water dispersal" },
+          { left: "Burdock (tiny hooks sticking to fur)", right: "Animal dispersal" },
+          { left: "Mango vs. Papaya similarity", right: "Both have fleshy edible parts & seeds inside" }
+        ],
+        explanationId: "Biji <strong>dandelion</strong> ringan dengan rambut halus seperti parasut sehingga terbawa angin (<strong>Wind dispersal</strong>); <strong>kelapa</strong> berkulit kedap air dan berongga udara sehingga mengapung di air (<strong>Water dispersal</strong>); <strong>burdock</strong> berkait sehingga menempel pada bulu hewan (<strong>Animal dispersal</strong>); sedangkan mangga dan pepaya sama-sama memiliki bagian berdaging buah dan berisi biji."
+      },
+
+      // Q3 - Format A: Tap-to-Fill Word Bank
+      {
+        num: 3,
+        topic: "Topic 3: Seed Germination & Variables",
+        format: "wordbank",
+        title: "3. Seed Germination and Scientific Investigation Variables",
+        prompt: "Nindy tests mung bean seeds in wet cotton wool at 25°C on a bright windowsill (Dish A) vs. a dark cupboard (Dish B). Tap words to complete:",
+        bank: ["Presence of light", "Number of germinated seeds", "Presence of water", "internal food store", "root"],
+        slots: [
+          { id: "q3_1", prefix: "a) Independent variable:", suffix: "", answer: "Presence of light" },
+          { id: "q3_2", prefix: "Dependent variable:", suffix: "", answer: "Number of germinated seeds" },
+          { id: "q3_3", prefix: "One control variable:", suffix: "", answer: "Presence of water" },
+          { id: "q3_4", prefix: "b) Seeds can germinate in the dark because they use their", suffix: "until green leaves grow.", answer: "internal food store" },
+          { id: "q3_5", prefix: "c) The part of the seedling that grows out first is the", suffix: ".", answer: "root" }
+        ],
+        explanationId: "Yang sengaja dibedakan adalah cahaya (<strong>Presence of light</strong> = independent variable), yang dihitung adalah jumlah biji tumbuh (<strong>Number of germinated seeds</strong> = dependent variable), dan yang disamakan adalah air/suhu (<strong>Presence of water</strong> = control variable). Biji dapat tumbuh di tempat gelap karena memakai cadangan makanan di dalam biji (<strong>internal food store</strong>), dan bagian yang tumbuh pertama kali adalah akar (<strong>root</strong>)."
+      },
+
+      // Q4 - Format D: Multiple Choice Concept Card
+      {
+        num: 4,
+        topic: "Topic 4: States of Matter & Particle Arrangement",
+        format: "mcq",
+        title: "4. Particles in Two Sealed Syringes (Syringe A vs. Syringe B)",
+        prompt: "Syringe A is filled with closely packed particles, while Syringe B is filled with gas particles spaced far apart. Which syringe is more difficult to push in, and why?",
+        options: [
+          "Syringe A is more difficult to push in because its particles are tightly packed with almost no space between them, whereas Syringe B contains gas particles that are far apart.",
+          "Syringe B is more difficult to push in because gas particles are locked tightly together.",
+          "Both Syringe A and Syringe B are equally easy to push in.",
+          "Syringe A is easier to push in because solid particles disappear when pressed."
+        ],
+        correctIndex: 0,
+        explanationId: "<strong>Syringe A</strong> lebih sulit ditekan karena berisi partikel yang tersusun sangat rapat sehingga hampir tidak ada ruang kosong di antaranya, sedangkan <strong>Syringe B</strong> berisi gas yang partikelnya berjauhan sehingga mudah dimampatkan (compressed)."
+      },
+
+      // Q5 - Format C: Short Fill-in-the-Blank
+      {
+        num: 5,
+        topic: "Topic 4: States of Matter & Water",
+        format: "short",
+        title: "5. Changes of State of Pure Water",
+        prompt: "Type the exact process name and temperature (°C) for pure water:",
+        fields: [
+          { id: "q5_1", label: "Solid → Liquid (Name of process):", answers: ["melting", "melting point"], placeholder: "e.g. Melting" },
+          { id: "q5_2", label: "Solid → Liquid Temperature (°C):", answers: ["0", "0°c", "0 c"], placeholder: "number" },
+          { id: "q5_3", label: "Liquid → Solid (Name of process):", answers: ["freezing", "freezing point"], placeholder: "e.g. Freezing" },
+          { id: "q5_4", label: "Liquid → Solid Temperature (°C):", answers: ["0", "0°c", "0 c"], placeholder: "number" }
+        ],
+        explanationId: "Air murni berubah dari padat menjadi cair melalui proses <strong>Melting</strong> pada suhu <strong>0°C</strong>, dan berubah dari cair menjadi padat melalui proses <strong>Freezing</strong> pada suhu <strong>0°C</strong>."
+      },
+
+      // Q6 - Format D: Multiple Choice Concept Card
+      {
+        num: 6,
+        topic: "Topic 5: Properties of Water (Volume)",
+        format: "mcq",
+        title: "6. Water Bottle in the Freezer & Floating Ice",
+        prompt: "Nindy fills a plastic bottle to the brim with water, caps it tightly, and freezes it overnight. The bottle bulges and cracks. Why does this happen, and why does ice float on water?",
+        options: [
+          "Water expands (its volume increases) when it freezes into ice, making ice less dense than liquid water so it floats.",
+          "Water shrinks when it freezes, making ice heavier than liquid water.",
+          "Water turns into gas inside the freezer.",
+          "Ice has no mass once frozen."
+        ],
+        correctIndex: 0,
+        explanationId: "Berbeda dari kebanyakan zat cair lain, <strong>air memuai (expands / volumenya bertambah besar)</strong> saat membeku menjadi es sehingga botol plastik menggembung dan retak. Karena mengambil ruang lebih besar, es menjadi <strong>lebih ringan (less dense)</strong> daripada air cair sehingga mengapung."
+      },
+
+      // Q7 - Format D: Multiple Choice Concept Card
+      {
+        num: 7,
+        topic: "Topic 6: The Water Cycle & Condensation",
+        format: "mcq",
+        title: "7. Water Droplets Outside a Cold Glass of Ice",
+        prompt: "A glass contains liquid water and ice cubes, and liquid water droplets form on the outside of the cold glass. Which process causes this, and where does the water come from?",
+        options: [
+          "Condensation — warm water vapour in the air cools down when it touches the cold outer surface of the glass and turns into liquid water droplets.",
+          "Freezing — ice cubes inside the glass leak through the glass walls.",
+          "Evaporation — liquid water jumps out of the glass.",
+          "Melting — the glass itself melts into water."
+        ],
+        correctIndex: 0,
+        explanationId: "Tetesan air cair di dinding luar gelas es terbentuk melalui proses <strong>Condensation</strong> (pengembunan). Air tersebut berasal dari <strong>uap air di udara (water vapour in the air)</strong> yang mendingin saat menyentuh permukaan luar gelas yang dingin."
+      },
+
+      // Q8 - Format A: Tap-to-Fill Word Bank
+      {
+        num: 8,
+        topic: "Topic 6: The Water Cycle",
+        format: "wordbank",
+        title: "8. Four Stages of the Continuous Water Cycle",
+        prompt: "Tap the words from the Word Bank to complete the water cycle sequence:",
+        bank: ["evaporation", "condensation", "precipitation", "collection"],
+        slots: [
+          { id: "q8_1", prefix: "1. Heat from the Sun turns ocean water into rising water vapour:", suffix: ".", answer: "evaporation" },
+          { id: "q8_2", prefix: "2. Water vapour cools in the sky into liquid droplets forming clouds:", suffix: ".", answer: "condensation" },
+          { id: "q8_3", prefix: "3. Heavy cloud droplets fall back to Earth as rain or snow:", suffix: ".", answer: "precipitation" },
+          { id: "q8_4", prefix: "4. Rainwater flows into rivers and returns to the sea:", suffix: ".", answer: "collection" }
+        ],
+        explanationId: "Urutan siklus air di Bumi: <strong>evaporation</strong> (air laut menguap karena panas matahari) → <strong>condensation</strong> (uap mendingin membentuk awan) → <strong>precipitation</strong> (hujan/salju turun) → <strong>collection</strong> (air kembali ke sungai dan laut)."
+      },
+
+      // Q9 - Format C: Short Fill-in-the-Blank
+      {
+        num: 9,
+        topic: "Topic 7: Atmosphere & Gases in Air",
+        format: "short",
+        title: "9. Composition of Clean, Dry Air",
+        prompt: "Complete the missing gas names and percentages in clean, dry air:",
+        fields: [
+          { id: "q9_1", label: "1. Gas making up 78% of air:", answers: ["nitrogen"], placeholder: "Gas name" },
+          { id: "q9_2", label: "2. Oxygen percentage (%):", answers: ["21", "21%"], placeholder: "number" },
+          { id: "q9_3", label: "3. Other gases percentage (%):", answers: ["1", "1%"], placeholder: "number" },
+          { id: "q9_4", label: "4. Gas needed for respiration and burning:", answers: ["oxygen"], placeholder: "Gas name" }
+        ],
+        explanationId: "Udara bersih tersusun atas <strong>Nitrogen</strong> sebesar 78%, <strong>Oxygen</strong> sebesar <strong>21%</strong>, dan gas-gas lainnya sebesar <strong>1%</strong>. Gas yang diperlukan makhluk hidup untuk bernapas (respiration) dan pembakaran adalah <strong>Oxygen</strong>."
+      },
+
+      // Q10 - Format D: Multiple Choice Concept Card
+      {
+        num: 10,
+        topic: "Topic 7: Air Pollution & Solutions",
+        format: "mcq",
+        title: "10. Causes of Air Pollution and How to Reduce It",
+        prompt: "From the list: Car exhaust fumes, Factory smoke, Burning rubbish, and Planting trees — which activities cause air pollution, why does burning rubbish pollute the air, and how can we reduce air pollution?",
+        options: [
+          "Car exhaust fumes, factory smoke, and burning rubbish release harmful smoke and toxic gases; planting trees helps reduce air pollution.",
+          "Planting trees causes air pollution because leaves release smoke.",
+          "Burning rubbish cleans the air by removing oxygen.",
+          "Car exhaust fumes and factory smoke reduce air pollution."
+        ],
+        correctIndex: 0,
+        explanationId: "Asap kendaraan (<em>car exhaust fumes</em>), asap pabrik (<em>factory smoke</em>), dan pembakaran sampah (<em>burning rubbish</em>) melepaskan asap berbahaya dan gas beracun ke udara. Menanam pohon (<strong>planting trees</strong>) membantu mengurangi polusi udara."
+      },
+
+      // Q11 - Format C: Short Fill-in-the-Blank
+      {
+        num: 11,
+        topic: "Topic 8: Dissolving & Separation of Mixtures",
+        format: "short",
+        title: "11. Soluble vs. Insoluble, Solute, Solvent & Evaporation",
+        prompt: "Beaker 1 has Water + Sugar (forms a clear solution). Beaker 2 has Water + Sand (sand sinks). Type the missing terms:",
+        fields: [
+          { id: "q11_1", label: "Sugar in water is (soluble / insoluble):", answers: ["soluble"], placeholder: "soluble or insoluble" },
+          { id: "q11_2", label: "Sand in water is (soluble / insoluble):", answers: ["insoluble"], placeholder: "soluble or insoluble" },
+          { id: "q11_3", label: "In Beaker 1, the SOLUTE is:", answers: ["sugar", "white sugar"], placeholder: "Solute" },
+          { id: "q11_4", label: "Process used to recover solid sugar crystals from the solution:", answers: ["evaporation"], placeholder: "Process name" }
+        ],
+        explanationId: "Gula bersifat <strong>soluble</strong> (larut) dalam air dengan gula sebagai <strong>solute</strong> dan air sebagai <em>solvent</em>, sedangkan pasir bersifat <strong>insoluble</strong> (tidak larut). Untuk memperoleh kristal gula padat kembali, panaskan larutan agar air mengalami <strong>evaporation</strong> (penguapan)."
+      },
+
+      // Q12 - Format B + Short Calculation (Multi-part Matching & Number)
+      {
+        num: 12,
+        topic: "Topic 8: Salt Evaporation & Lab Equipment",
+        format: "matching",
+        title: "12. Salt & Evaporation Investigation + Suitable Lab Equipment",
+        prompt: "In the salt experiment (0 g salt = 18 hrs; 4 g salt = 34 hrs), match each item on the left to its correct answer on the right:",
+        pairs: [
+          { left: "Hours longer for 4 g salt vs. 0 g salt to evaporate", right: "16 hours (34 - 18)" },
+          { left: "Relationship between salt mass & evaporation time", right: "More salt = longer evaporation time" },
+          { left: "Equipment to measure 20 cm³ of water", right: "Measuring cylinder" },
+          { left: "Equipment to measure 4 g of salt", right: "Weighing scale / balance" }
+        ],
+        explanationId: "Selisih waktu penguapan antara 4 g garam (34 jam) dan 0 g garam (18 jam) adalah <strong>34 − 18 = 16 hours</strong> (dikurangi, bukan dijumlahkan). Semakin banyak garam, semakin lama waktu menguap. Volume cairan diukur dengan <strong>measuring cylinder</strong> dan massa garam ditimbang dengan <strong>weighing scale / balance</strong>."
+      },
+
+      // Q13 - Format D: Multiple Choice Concept Card
+      {
+        num: 13,
+        topic: "Topic 9: Sound Travel & Fair Test",
+        format: "mcq",
+        title: "13. Zara and Sofia's Sound Travel Investigation",
+        prompt: "Zara and Sofia tested how well clock ticking travels through Wood (0 cm), Air (0 cm), Water (2 cm), and Cardboard (5 cm). Wood gave the loudest sound. Are their results accurate, and what should they do?",
+        options: [
+          "No, the results are not accurate because the distance from the clock was not kept the same (0 cm, 2 cm, 5 cm). They should keep the distance the same for a fair test.",
+          "Yes, the results are completely accurate because wood is brown.",
+          "No, because they should test each material in outer space.",
+          "Yes, because changing the distance makes the test fairer."
+        ],
+        correctIndex: 0,
+        explanationId: "Bunyi merambat paling baik melalui benda padat (<strong>Wood</strong>), tetapi hasil percobaan Zara dan Sofia <strong>tidak akurat</strong> karena jarak dari jam (<em>distance from clock</em>) tidak dibuat sama (0 cm, 2 cm, 5 cm). Agar adil (<em>fair test</em>), jaraknya harus disamakan."
+      },
+
+      // Q14 - Format A: Tap-to-Fill Word Bank
+      {
+        num: 14,
+        topic: "Topic 9: How Sounds Are Made",
+        format: "wordbank",
+        title: "14. Vibrations and Rice Grains on a Jar",
+        prompt: "Tap words from the Word Bank to complete the sentences about how sounds are made:",
+        bank: ["vibrate", "Vibrations", "less", "more"],
+        slots: [
+          { id: "q14_1", prefix: "a) When you tap the jar, it makes the rice grains", suffix: ".", answer: "vibrate" },
+          { id: "q14_2", prefix: "b)", suffix: "travel through the jar and plastic wrap to the rice.", answer: "Vibrations" },
+          { id: "q14_3", prefix: "c) The rice grains move", suffix: "when you tap the jar gently.", answer: "less" },
+          { id: "q14_4", prefix: "d) The rice grains move", suffix: "when you tap the jar hard.", answer: "more" }
+        ],
+        explanationId: "Bunyi dihasilkan saat benda bergetar (<strong>vibrate</strong>). Getaran (<strong>Vibrations</strong>) merambat melewati stoples dan plastik menuju beras. Ketukan pelan membuat beras bergerak lebih sedikit (<strong>less</strong>), sedangkan ketukan keras membuat beras bergerak lebih banyak (<strong>more</strong>)."
+      },
+
+      // Q15 - Format D: Multiple Choice Concept Card
+      {
+        num: 15,
+        topic: "Topic 9: Pitch in Water Bottles",
+        format: "mcq",
+        title: "15. Blowing Across Water Bottles (Bottle B, C, and D)",
+        prompt: "Zara blows across the tops of Bottle B (low water level), Bottle C (medium water), and Bottle D (almost full of water). Which bottle produces the lowest pitch and which produces the highest pitch?",
+        options: [
+          "Bottle B produces the lowest pitch (longest column of air vibrates slowly), and Bottle D produces the highest pitch (shortest column of air vibrates fast).",
+          "Bottle D produces the lowest pitch, and Bottle B produces the highest pitch.",
+          "All three bottles produce the exact same pitch.",
+          "Bottle C produces both the lowest and highest pitch."
+        ],
+        correctIndex: 0,
+        explanationId: "Saat ditiup bagian atasnya, kolom udara di dalam botol bergetar. <strong>Bottle B</strong> (air sedikit) memiliki <strong>kolom udara paling panjang</strong> sehingga bergetar lambat dan menghasilkan <strong>lowest pitch</strong>. Sebaliknya, <strong>Bottle D</strong> (hampir penuh air) memiliki kolom udara paling pendek sehingga bergetar cepat dan menghasilkan <strong>highest pitch</strong>."
+      },
+
+      // Q16 - Format D: Multiple Choice Concept Card
+      {
+        num: 16,
+        topic: "Topic 9: String Tension & Pitch",
+        format: "mcq",
+        title: "16. Guitar String Tension, Volume, and Pitch",
+        prompt: "String X is tightened very tightly (high tension) and String Y is left loose (low tension). Which string produces a higher pitch, how else can pitch be increased, and what do high and low describe?",
+        options: [
+          "String X produces a higher pitch (vibrates faster). Making the string shorter or thinner also increases pitch. High and low describe the pitch of a sound.",
+          "String Y produces a higher pitch. Making the string longer increases pitch. High and low describe volume.",
+          "String X produces a lower pitch because tight strings cannot vibrate.",
+          "High and low describe how loud or quiet a sound is."
+        ],
+        correctIndex: 0,
+        explanationId: "Senar yang dikencangkan (<strong>String X</strong>) bergetar lebih cepat sehingga menghasilkan nada lebih tinggi (<strong>higher pitch</strong>). Cara lain menaikkan pitch adalah memperpendek senar (<em>shorter</em>) atau memakai senar lebih tipis (<em>thinner</em>). Ingat: <em>loud & quiet</em> = <strong>volume</strong>, sedangkan <em>high & low</em> = <strong>pitch</strong>."
+      },
+
+      // Q17 - Format C: Short Fill-in-the-Blank
+      {
+        num: 17,
+        topic: "Topic 9: Loudness & Bar Charts",
+        format: "short",
+        title: "17. Lily's Surface Loudness Test & Bar Chart Axes",
+        prompt: "Lily drops a pen onto 5 surfaces (1 = quietest, 10 = loudest): A = 8, B = 3, C = 9, D = 3, E = 1. Answer below:",
+        fields: [
+          { id: "q17_1", label: "Surface that made the LOUDEST sound (A, B, C, D, or E):", answers: ["c", "surface c"], placeholder: "Letter" },
+          { id: "q17_2", label: "Surface that made the QUIETEST sound (A, B, C, D, or E):", answers: ["e", "surface e"], placeholder: "Letter" },
+          { id: "q17_3", label: "Which axis on a bar chart shows Loudness of sound (x-axis or y-axis)?", answers: ["y-axis", "y", "vertical", "vertical y-axis"], placeholder: "x-axis or y-axis" }
+        ],
+        explanationId: "Skor tertinggi (paling keras/loudest) adalah <strong>Surface C</strong> (nilai 9), dan skor terendah (paling pelan/quietest) adalah <strong>Surface E</strong> (nilai 1). Pada grafik batang (bar chart), variabel terikat (<em>Loudness of sound</em>) diletakkan pada sumbu tegak (<strong>y-axis</strong>)."
+      },
+
+      // Q18 - Format D: Multiple Choice Concept Card
+      {
+        num: 18,
+        topic: "Topic 10: Laboratory Safety",
+        format: "mcq",
+        title: "18. Laboratory Safety Equipment and Chemical Precautions",
+        prompt: "During a science experiment, Nindy heats a sugar solution over a burner and handles unknown liquids. Which safety equipment protects her eyes, and which rules minimise chemical risks?",
+        options: [
+          "Wear safety goggles to protect eyes from splashes; never taste, eat, drink, or directly sniff unknown chemicals, and report spills immediately.",
+          "Wear sunglasses and taste a tiny drop of each liquid to check what it is.",
+          "Sniff directly over the beaker while heating and leave spills on the floor.",
+          "No safety equipment is needed when heating liquids."
+        ],
+        correctIndex: 0,
+        explanationId: "Gunakan <strong>safety goggles</strong> untuk melindungi mata dari percikan cairan panas atau bahan kimia. Di laboratorium, dilarang keras mencicipi, makan, minum, atau menghirup langsung uap bahan kimia, serta segera laporkan tumpahan kepada guru."
+      }
+    ];
+
+    // =========================================================================
+    // 4. STATE MANAGEMENT & LOCALSTORAGE
+    // =========================================================================
+    const STORAGE_KEY = "nindy_science_learning_v1";
+
+    let state = {
+      view: "home",
+      chapterIdx: 0,
+      quizIdx: 0,
+      readChapters: [],
+      openTranslations: {}, // "chId-secIdx" -> boolean
+      activeBankWord: null,
+      activeLeftMatch: null,
+      answers: {},          // qNum -> { value: any, checked: boolean, isCorrect: boolean }
+      quizCompleted: false,
+      latestScore: null
+    };
+
+    function loadProgress() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return;
+        const data = JSON.parse(raw);
+        if (Array.isArray(data.readChapters)) state.readChapters = data.readChapters;
+        if (data.answers && typeof data.answers === "object") state.answers = data.answers;
+        if (typeof data.quizCompleted === "boolean") state.quizCompleted = data.quizCompleted;
+        if (data.latestScore) state.latestScore = data.latestScore;
+      } catch (e) {
+        console.warn("Could not load saved progress:", e);
+      }
+    }
+
+    function saveProgress() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify({
+          readChapters: state.readChapters,
+          answers: state.answers,
+          quizCompleted: state.quizCompleted,
+          latestScore: state.latestScore
+        }));
+      } catch (e) {
+        console.warn("Could not save progress:", e);
+      }
+    }
+
+    let toastTimeout = null;
+    function showToast(msg, icon = "✨") {
+      const box = document.getElementById("toast-box");
+      document.getElementById("toast-msg").textContent = msg;
+      document.getElementById("toast-icon").textContent = icon;
+      box.classList.remove("hidden");
+      clearTimeout(toastTimeout);
+      toastTimeout = setTimeout(() => box.classList.add("hidden"), 2800);
+    }
+
+    function getStats() {
+      const totalQ = QUIZ_ITEMS.length;
+      let checkedQ = 0;
+      let correctQ = 0;
+      let wrongQ = 0;
+      QUIZ_ITEMS.forEach(item => {
+        const a = state.answers[item.num];
+        if (a && a.checked) {
+          checkedQ++;
+          if (a.isCorrect) correctQ++;
+          else wrongQ++;
+        }
+      });
+      const notesPct = (state.readChapters.length / STUDY_CHAPTERS.length) * 50;
+      const quizPct = (checkedQ / totalQ) * 50;
+      return {
+        totalQ,
+        checkedQ,
+        correctQ,
+        wrongQ,
+        overallPct: Math.round(notesPct + quizPct)
+      };
+    }
+
+    // =========================================================================
+    // 5. NAVIGATION & QUIZ INTERACTION LOGIC
+    // =========================================================================
+    function setView(viewName, chIdx = null) {
+      state.view = viewName;
+      if (typeof chIdx === "number" && chIdx >= 0 && chIdx < STUDY_CHAPTERS.length) {
+        state.chapterIdx = chIdx;
+      }
+      render();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function toggleChapterRead(chId) {
+      const idx = state.readChapters.indexOf(chId);
+      if (idx === -1) {
+        state.readChapters.push(chId);
+        showToast("Chapter marked as completed!", "✅");
+      } else {
+        state.readChapters.splice(idx, 1);
+        showToast("Chapter unmarked.", "ℹ️");
+      }
+      saveProgress();
+      render();
+    }
+
+    function toggleTranslation(key) {
+      state.openTranslations[key] = !state.openTranslations[key];
+      render();
+    }
+
+    // --- Format A: Word Bank Handlers ---
+    function selectBankWord(word) {
+      state.activeBankWord = state.activeBankWord === word ? null : word;
+      render();
+    }
+
+    function fillSlot(qNum, slotId) {
+      const item = QUIZ_ITEMS.find(q => q.num === qNum);
+      if (!item) return;
+      const existing = state.answers[qNum];
+      if (existing && existing.checked) return;
+
+      const slotValues = existing && existing.value ? { ...existing.value } : {};
+      if (state.activeBankWord) {
+        slotValues[slotId] = state.activeBankWord;
+        state.activeBankWord = null;
+      } else if (slotValues[slotId]) {
+        delete slotValues[slotId];
+      }
+      state.answers[qNum] = { value: slotValues, checked: false, isCorrect: false };
+      render();
+    }
+
+    // --- Format B: Matching Cards Handlers ---
+    function clickLeftMatch(qNum, leftText) {
+      const existing = state.answers[qNum];
+      if (existing && existing.checked) return;
+      state.activeLeftMatch = state.activeLeftMatch === leftText ? null : leftText;
+      render();
+    }
+
+    function clickRightMatch(qNum, rightText) {
+      const existing = state.answers[qNum];
+      if (existing && existing.checked) return;
+      if (!state.activeLeftMatch) {
+        showToast("Tap an item on the left column first!", "👈");
+        return;
+      }
+      const map = existing && existing.value ? { ...existing.value } : {};
+      map[state.activeLeftMatch] = rightText;
+      state.activeLeftMatch = null;
+      state.answers[qNum] = { value: map, checked: false, isCorrect: false };
+      render();
+    }
+
+    // --- Format C: Short Fill-in-the-Blank Handler ---
+    function updateShortInput(qNum, fieldId, val) {
+      const existing = state.answers[qNum];
+      if (existing && existing.checked) return;
+      const map = existing && existing.value ? { ...existing.value } : {};
+      map[fieldId] = val;
+      state.answers[qNum] = { value: map, checked: false, isCorrect: false };
+    }
+
+    // --- Format D: MCQ Handler ---
+    function selectMcqOption(qNum, optIdx) {
+      const existing = state.answers[qNum];
+      if (existing && existing.checked) return;
+      state.answers[qNum] = { value: optIdx, checked: false, isCorrect: false };
+      render();
+    }
+
+    // --- Instant Answer Checking ---
+    function checkQuestion(qNum) {
+      const item = QUIZ_ITEMS.find(q => q.num === qNum);
+      if (!item) return;
+      const ans = state.answers[qNum];
+
+      let isCorrect = false;
+      if (item.format === "wordbank") {
+        const vals = (ans && ans.value) || {};
+        const allFilled = item.slots.every(s => vals[s.id]);
+        if (!allFilled) {
+          showToast("Please fill in all blank boxes before checking!", "👉");
+          return;
+        }
+        isCorrect = item.slots.every(s => vals[s.id] === s.answer);
+      } else if (item.format === "matching") {
+        const vals = (ans && ans.value) || {};
+        const allMatched = item.pairs.every(p => vals[p.left]);
+        if (!allMatched) {
+          showToast("Please match all 4 pairs before checking!", "🔗");
+          return;
+        }
+        isCorrect = item.pairs.every(p => vals[p.left] === p.right);
+      } else if (item.format === "short") {
+        const vals = (ans && ans.value) || {};
+        const allFilled = item.fields.every(f => (vals[f.id] || "").trim().length > 0);
+        if (!allFilled) {
+          showToast("Please type an answer in every box first!", "⌨️");
+          return;
+        }
+        isCorrect = item.fields.every(f => {
+          const clean = (vals[f.id] || "").trim().toLowerCase();
+          return f.answers.includes(clean);
+        });
+      } else if (item.format === "mcq") {
+        if (!ans || typeof ans.value !== "number") {
+          showToast("Please select one answer card first!", "👉");
+          return;
+        }
+        isCorrect = ans.value === item.correctIndex;
+      }
+
+      state.answers[qNum] = {
+        value: ans ? ans.value : null,
+        checked: true,
+        isCorrect
+      };
+
+      const st = getStats();
+      state.latestScore = {
+        correct: st.correctQ,
+        wrong: st.wrongQ,
+        total: st.totalQ,
+        percent: Math.round((st.correctQ / st.totalQ) * 100)
+      };
+      saveProgress();
+      render();
+    }
+
+    function retryQuestion(qNum) {
+      delete state.answers[qNum];
+      state.activeBankWord = null;
+      state.activeLeftMatch = null;
+      state.quizCompleted = false;
+      const st = getStats();
+      state.latestScore = st.checkedQ > 0 ? {
+        correct: st.correctQ,
+        wrong: st.wrongQ,
+        total: st.totalQ,
+        percent: Math.round((st.correctQ / st.totalQ) * 100)
+      } : null;
+      saveProgress();
+      render();
+      showToast("Question reset! Try again.", "🔄");
+    }
+
+    function finishQuiz() {
+      const st = getStats();
+      if (st.checkedQ === 0) {
+        showToast("Check at least one question with 'Cek Jawaban' first!", "📝");
+        return;
+      }
+      state.quizCompleted = true;
+      state.latestScore = {
+        correct: st.correctQ,
+        wrong: st.wrongQ,
+        total: st.totalQ,
+        percent: Math.round((st.correctQ / st.totalQ) * 100)
+      };
+      saveProgress();
+      render();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function restartWholeQuiz() {
+      state.answers = {};
+      state.quizCompleted = false;
+      state.quizIdx = 0;
+      state.activeBankWord = null;
+      state.activeLeftMatch = null;
+      saveProgress();
+      render();
+      showToast("Quiz restarted from Question 1!", "🔁");
+    }
+
+    // =========================================================================
+    // 6. PDF PRINT & DOCX DOWNLOAD GENERATORS
+    // =========================================================================
+    function buildPrintableWorksheetHTML(includeAnswers = false) {
+      let html = `
+        <div style="font-family: Arial, sans-serif; color: #111; line-height: 1.5;">
+          <h1 style="text-align:center; margin-bottom:4px;">GRADE 5 SCIENCE FINAL EXAM — PRACTICE WORKSHEET</h1>
+          <p style="text-align:center; margin-top:0; color:#444;">Student: Nindy | Exam Date: Wednesday, 2nd December 2026 (Paper 1 &amp; Paper 2)</p>
+          <hr style="margin: 16px 0;" />
+      `;
+
+      QUIZ_ITEMS.forEach(item => {
+        html += `<div style="margin-bottom: 18px;">`;
+        html += `<p style="font-weight:bold; margin-bottom:4px;">${item.title}</p>`;
+        html += `<p style="margin:0 0 6px 0;">${item.prompt}</p>`;
+
+        if (item.format === "wordbank") {
+          html += `<p style="font-style:italic; margin:4px 0;">Word Bank: [ ${item.bank.join(" | ")} ]</p><ul>`;
+          item.slots.forEach(s => {
+            const ansText = includeAnswers ? `<strong>${s.answer}</strong>` : "_______________________";
+            html += `<li>${s.prefix} ${ansText} ${s.suffix}</li>`;
+          });
+          html += `</ul>`;
+        } else if (item.format === "matching") {
+          html += `<ul>`;
+          item.pairs.forEach(p => {
+            const ansText = includeAnswers ? `<strong>${p.right}</strong>` : "_______________________";
+            html += `<li>${p.left} &rarr; ${ansText}</li>`;
+          });
+          html += `</ul>`;
+        } else if (item.format === "short") {
+          html += `<ul>`;
+          item.fields.forEach(f => {
+            const ansText = includeAnswers ? `<strong>${f.answers[0]}</strong>` : "_______________________";
+            html += `<li>${f.label} ${ansText}</li>`;
+          });
+          html += `</ul>`;
+        } else if (item.format === "mcq") {
+          html += `<ol type="A">`;
+          item.options.forEach((opt, idx) => {
+            const mark = includeAnswers && idx === item.correctIndex ? " <strong>[CORRECT ANSWER]</strong>" : "";
+            html += `<li>${opt}${mark}</li>`;
+          });
+          html += `</ol>`;
+        }
+
+        if (includeAnswers) {
+          html += `<p style="background:#f3f4f6; padding:6px 10px; border-left:3px solid #0d9488; font-size:12px;">Pembahasan: ${item.explanationId.replace(/<[^>]*>/g, "")}</p>`;
+        }
+        html += `</div>`;
+      });
+
+      html += `</div>`;
+      return html;
+    }
+
+    function printAsPDF() {
+      const sheet = document.getElementById("print-sheet");
+      sheet.innerHTML = buildPrintableWorksheetHTML(false) + `<div class="page-break"></div><h2 style="text-align:center;">ANSWER KEY &amp; EXPLANATIONS</h2>` + buildPrintableWorksheetHTML(true);
+      window.print();
+    }
+
+    function downloadDocxFile() {
+      const content = `
+        <html xmlns:o='urn:schemas-microsoft-com:office:office'
+              xmlns:w='urn:schemas-microsoft-com:office:word'
+              xmlns='http://www.w3.org/TR/REC-html40'>
+        <head><meta charset='utf-8'><title>NINDY Science Practice Worksheet</title></head>
+        <body>
+          ${buildPrintableWorksheetHTML(false)}
+          <br clear="all" style="page-break-before:always" />
+          <h2 style="text-align:center;">ANSWER KEY &amp; EXPLANATIONS</h2>
+          ${buildPrintableWorksheetHTML(true)}
+        </body>
+        </html>
+      `;
+      const blob = new Blob(['\ufeff', content], { type: 'application/msword' });
+      const url = URL.createObjectURL(blob);
+      const link = document.createElement('a');
+      link.href = url;
+      link.download = 'NINDY_Grade5_Science_Final_Exam_Worksheet.doc';
+      document.body.appendChild(link);
+      link.click();
+      document.body.removeChild(link);
+      URL.revokeObjectURL(url);
+      showToast("Word document (.doc/.docx) downloaded!", "📄");
+    }
+
+    // =========================================================================
+    // 7. VIEW RENDERERS
+    // =========================================================================
+    function updateNavStyles() {
+      document.querySelectorAll(".nav-btn").forEach(btn => {
+        const key = btn.getAttribute("data-nav");
+        if (key === state.view) {
+          btn.className = "nav-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-extrabold bg-teal-600 text-white shadow-xs whitespace-nowrap transition-all";
+        } else {
+          btn.className = "nav-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-extrabold text-slate-600 hover:bg-teal-50 hover:text-teal-800 whitespace-nowrap transition-all";
+        }
+      });
+    }
+
+    function renderDiagramBox(key) {
+      if (!key || !DIAGRAMS[key]) return "";
+      const d = DIAGRAMS[key];
+      return `
+        <figure class="bg-white border border-teal-200/80 rounded-3xl p-4 sm:p-6 shadow-xs space-y-3">
+          <div class="bg-pastel-sky/40 border border-sky-100 rounded-2xl p-3 sm:p-4">
+            ${d.svg}
+          </div>
+          <figcaption class="space-y-1.5">
+            <p class="font-display font-bold text-base sm:text-lg text-slate-900">${d.title}</p>
+            <p class="text-xs sm:text-sm text-slate-700 bg-pastel-mint/70 border border-emerald-200/80 rounded-2xl p-3.5 leading-relaxed">
+              <strong class="text-emerald-900">Penjelasan Diagram (Bahasa Indonesia):</strong> ${d.idSummary}
+            </p>
+          </figcaption>
+        </figure>
+      `;
+    }
+
+    // --- 1. HOME VIEW ---
+    function renderHomeView() {
+      const st = getStats();
+      const scoreText = state.latestScore ? `${state.latestScore.percent}% (${state.latestScore.correct}/${state.latestScore.total})` : "Not started";
+
+      const cards = STUDY_CHAPTERS.map((ch, i) => {
+        const done = state.readChapters.includes(ch.id);
+        return `
+          <article onclick="setView('notes', ${i})"
+                   class="cursor-pointer group bg-white border ${done ? 'border-emerald-300' : 'border-slate-200'} hover:border-teal-400 rounded-3xl p-5 shadow-xs hover:shadow-md transition-all flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between gap-2 mb-2.5">
+                <span class="px-3 py-1 rounded-full bg-pastel-lavender text-pastel-lavenderDark text-xs font-extrabold">${ch.paperRef}</span>
+                <span class="px-2.5 py-1 rounded-full text-xs font-extrabold ${done ? 'bg-pastel-mint text-pastel-mintDark' : 'bg-slate-100 text-slate-600'}">
+                  ${done ? '✓ Read' : 'Unread'}
+                </span>
+              </div>
+              <h3 class="font-display font-bold text-base sm:text-lg text-slate-900 group-hover:text-teal-700 transition-colors">${ch.title}</h3>
+            </div>
+            <div class="mt-4 pt-3 border-t border-slate-100 text-xs font-extrabold text-teal-700 flex items-center justify-between">
+              <span>Open Study Notes</span>
+              <span>→</span>
+            </div>
+          </article>
+        `;
+      }).join("");
+
+      return `
+        <div class="space-y-8 animate-fade-up">
+          <!-- Hero Welcome Banner -->
+          <section class="bg-gradient-to-br from-pastel-mint via-white to-pastel-lavender border border-teal-200/70 rounded-3xl p-6 sm:p-10 shadow-xs">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+              <div class="lg:col-span-7 space-y-4">
+                <span class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white border border-teal-200 text-teal-800 text-xs font-extrabold">
+                  <span>🌿</span>
+                  <span>Science Final Exam • Wednesday, 2nd December 2026</span>
+                </span>
+                <h1 class="font-display font-bold text-3xl sm:text-4xl lg:text-5xl text-slate-900 leading-tight">
+                  Welcome to <span class="text-teal-600">NINDY Science Learning</span>!
+                </h1>
+                <p class="text-slate-700 text-base sm:text-lg font-semibold leading-relaxed">
+                  You've got this, Nindy! Review all 9 Paper 1 &amp; Paper 2 syllabus chapters with clear diagrams, Indonesian term toggles, and 18 multi-format practice questions designed for tomorrow's exam.
+                </p>
+                <div class="pt-2 flex flex-wrap gap-3">
+                  <button type="button" onclick="setView('notes', 0)"
+                          class="px-7 py-4 rounded-2xl bg-teal-600 hover:bg-teal-700 text-white font-extrabold text-base shadow-md transition-all flex items-center gap-2">
+                    <span>📖</span>
+                    <span>Mulai Belajar</span>
+                  </button>
+                  <button type="button" onclick="setView('quiz')"
+                          class="px-6 py-4 rounded-2xl bg-white hover:bg-pastel-peach text-slate-900 border-2 border-amber-300 font-extrabold text-base transition-all flex items-center gap-2">
+                    <span>🎯</span>
+                    <span>Start 18-Question Quiz</span>
+                  </button>
+                </div>
+                <div class="pt-1 flex flex-wrap gap-2">
+                  <button type="button" onclick="printAsPDF()" class="px-3.5 py-2 rounded-xl bg-white hover:bg-rose-50 text-rose-800 border border-rose-200 font-extrabold text-xs">
+                    🖨️ Print / Save PDF Worksheet
+                  </button>
+                  <button type="button" onclick="downloadDocxFile()" class="px-3.5 py-2 rounded-xl bg-white hover:bg-sky-50 text-sky-800 border border-sky-200 font-extrabold text-xs">
+                    📄 Download Word (.docx)
+                  </button>
+                </div>
+              </div>
+
+              <!-- Quick Stats Card -->
+              <div class="lg:col-span-5">
+                <div class="bg-white/95 border border-slate-200 rounded-3xl p-5 sm:p-6 shadow-xs space-y-4">
+                  <div class="flex items-center justify-between">
+                    <h2 class="font-display font-bold text-lg text-slate-900">Your Readiness Progress</h2>
+                    <span class="font-display font-bold text-2xl text-teal-600">${st.overallPct}%</span>
+                  </div>
+                  <div class="w-full h-3 bg-slate-100 rounded-full overflow-hidden">
+                    <div class="h-full bg-gradient-to-r from-teal-500 to-sky-500 rounded-full transition-all duration-500" style="width: ${st.overallPct}%"></div>
+                  </div>
+                  <div class="grid grid-cols-3 gap-2.5 text-center pt-1">
+                    <div class="bg-pastel-mint/70 rounded-2xl p-3">
+                      <p class="text-[11px] font-extrabold text-emerald-800 uppercase">Topics Read</p>
+                      <p class="font-display font-bold text-lg text-slate-900 mt-0.5">${state.readChapters.length}/9</p>
+                    </div>
+                    <div class="bg-pastel-sky/70 rounded-2xl p-3">
+                      <p class="text-[11px] font-extrabold text-sky-800 uppercase">Quiz Done</p>
+                      <p class="font-display font-bold text-lg text-slate-900 mt-0.5">${st.checkedQ}/18</p>
+                    </div>
+                    <div class="bg-pastel-peach/70 rounded-2xl p-3">
+                      <p class="text-[11px] font-extrabold text-amber-800 uppercase">Latest Score</p>
+                      <p class="font-display font-bold text-sm text-slate-900 mt-1">${scoreText}</p>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <!-- 9 Syllabus Chapters Grid -->
+          <section class="space-y-4">
+            <div>
+              <h2 class="font-display font-bold text-2xl text-slate-900">All 9 Syllabus Chapters (Paper 1 &amp; Paper 2)</h2>
+              <p class="text-sm text-slate-600">Select any topic below to open the digital interactive study book.</p>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+              ${cards}
+            </div>
+          </section>
+        </div>
+      `;
+    }
+
+    // --- 2. STUDY NOTES VIEW ---
+    function renderNotesView() {
+      const idx = state.chapterIdx;
+      const ch = STUDY_CHAPTERS[idx];
+      const isRead = state.readChapters.includes(ch.id);
+
+      const pills = STUDY_CHAPTERS.map((item, i) => {
+        const active = i === idx;
+        const done = state.readChapters.includes(item.id);
+        return `
+          <button type="button" onclick="setView('notes', ${i})"
+                  class="px-3.5 py-2 rounded-xl text-xs font-extrabold whitespace-nowrap border transition-all flex items-center gap-1.5 ${
+                    active
+                      ? 'bg-teal-600 text-white border-teal-600'
+                      : done
+                        ? 'bg-emerald-50 text-emerald-800 border-emerald-200 hover:bg-emerald-100'
+                        : 'bg-white text-slate-700 border-slate-200 hover:bg-teal-50'
+                  }">
+            <span>Topic ${item.id}</span>
+            ${done ? '<span>✓</span>' : ''}
+          </button>
+        `;
+      }).join("");
+
+      const sectionsHtml = ch.sections.map((sec, sIdx) => {
+        const tKey = `${ch.id}-${sIdx}`;
+        const open = Boolean(state.openTranslations[tKey]);
+        return `
+          <div class="bg-white border border-slate-200 rounded-3xl p-5 sm:p-7 shadow-xs space-y-4">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <h3 class="font-display font-bold text-xl text-slate-900">${sec.heading}</h3>
+              <button type="button" onclick="toggleTranslation('${tKey}')"
+                      class="px-3.5 py-2 rounded-xl text-xs font-extrabold transition-colors ${
+                        open ? 'bg-amber-200 text-amber-950' : 'bg-pastel-sky hover:bg-sky-200 text-sky-900'
+                      }">
+                ${open ? 'Sembunyikan Terjemahan' : 'Tampilkan Terjemahan & Istilah'}
+              </button>
+            </div>
+            <ul class="space-y-2.5 list-disc pl-5 text-slate-700 text-sm sm:text-base leading-relaxed">
+              ${sec.enPoints.map(pt => `<li>${pt}</li>`).join("")}
+            </ul>
+            ${open ? `
+              <div class="p-4 rounded-2xl bg-pastel-peach/60 border border-amber-200 text-xs sm:text-sm text-slate-800 leading-relaxed animate-fade-up">
+                <strong class="text-amber-900">Ringkasan Bahasa Indonesia:</strong> ${sec.idTranslation}
+              </div>
+            ` : ''}
+          </div>
+        `;
+      }).join("");
+
+      return `
+        <div class="space-y-6 animate-fade-up">
+          <div class="flex items-center gap-2 overflow-x-auto hide-scrollbar pb-1">${pills}</div>
+
+          <div class="bg-gradient-to-r from-teal-600 to-sky-600 text-white rounded-3xl p-6 sm:p-8 shadow-sm">
+            <div class="flex flex-wrap items-center justify-between gap-3 mb-3">
+              <span class="px-3 py-1 rounded-full bg-white/20 text-xs font-extrabold">
+                Chapter ${ch.id} of 9 • ${ch.paperRef}
+              </span>
+              <button type="button" onclick="toggleChapterRead(${ch.id})"
+                      class="px-4 py-2 rounded-xl text-xs sm:text-sm font-extrabold transition-all ${
+                        isRead ? 'bg-emerald-300 text-slate-950' : 'bg-white text-teal-800 hover:bg-teal-50'
+                      }">
+                ${isRead ? '✓ Completed' : 'Mark as Read'}
+              </button>
+            </div>
+            <h1 class="font-display font-bold text-2xl sm:text-3xl leading-snug">${ch.title}</h1>
+          </div>
+
+          ${renderDiagramBox(ch.diagramKey)}
+
+          <div class="space-y-5">${sectionsHtml}</div>
+
+          <div class="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3 pt-1">
+            <button type="button" onclick="setView('notes', ${idx - 1})"
+                    ${idx === 0 ? 'disabled' : ''}
+                    class="px-6 py-4 rounded-2xl font-extrabold text-sm sm:text-base flex items-center justify-center gap-2 ${
+                      idx === 0 ? 'bg-slate-100 text-slate-400 cursor-not-allowed' : 'bg-white hover:bg-teal-50 text-slate-900 border-2 border-slate-200'
+                    }">
+              <span>←</span>
+              <span>Materi Sebelumnya</span>
+            </button>
+
+            ${idx < STUDY_CHAPTERS.length - 1 ? `
+              <button type="button" onclick="setView('notes', ${idx + 1})"
+                      class="px-6 py-4 rounded-2xl bg-teal-600 hover:bg-teal-700 text-white font-extrabold text-sm sm:text-base flex items-center justify-center gap-2 shadow-sm">
+                <span>Materi Selanjutnya</span>
+                <span>→</span>
+              </button>
+            ` : `
+              <button type="button" onclick="setView('quiz')"
+                      class="px-6 py-4 rounded-2xl bg-sky-600 hover:bg-sky-700 text-white font-extrabold text-sm sm:text-base flex items-center justify-center gap-2 shadow-sm">
+                <span>Start Interactive Quiz</span>
+                <span>→</span>
+              </button>
+            `}
+          </div>
+        </div>
+      `;
+    }
+
+    // --- 3. INTERACTIVE MULTI-FORMAT QUIZ VIEW ---
+    function renderQuizView() {
+      const st = getStats();
+
+      if (state.quizCompleted) {
+        const pct = Math.round((st.correctQ / st.totalQ) * 100);
+        let msg = "Don't give up! Let's review the notes and try again!";
+        let grad = "from-amber-500 to-orange-600";
+        if (pct >= 80) {
+          msg = "Excellent! You are super ready for tomorrow's exam!";
+          grad = "from-emerald-500 to-teal-700";
+        } else if (pct >= 60) {
+          msg = "Good Job! Keep practicing to get even higher!";
+          grad = "from-sky-500 to-indigo-700";
+        }
+
+        return `
+          <div class="space-y-6 animate-fade-up">
+            <div class="bg-gradient-to-br ${grad} text-white rounded-3xl p-7 sm:p-10 shadow-md text-center space-y-4">
+              <span class="inline-block px-4 py-1 rounded-full bg-white/20 text-xs font-extrabold uppercase tracking-wider">Final Quiz Summary</span>
+              <h1 class="font-display font-bold text-3xl sm:text-4xl">${msg}</h1>
+              <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 max-w-3xl mx-auto pt-2">
+                <div class="bg-white/15 rounded-2xl p-4">
+                  <p class="text-xs font-bold uppercase opacity-90">Total Questions</p>
+                  <p class="font-display font-bold text-2xl sm:text-3xl mt-1">${st.totalQ}</p>
+                </div>
+                <div class="bg-white/15 rounded-2xl p-4">
+                  <p class="text-xs font-bold uppercase opacity-90">Correct</p>
+                  <p class="font-display font-bold text-2xl sm:text-3xl mt-1">${st.correctQ}</p>
+                </div>
+                <div class="bg-white/15 rounded-2xl p-4">
+                  <p class="text-xs font-bold uppercase opacity-90">Incorrect</p>
+                  <p class="font-display font-bold text-2xl sm:text-3xl mt-1">${st.wrongQ}</p>
+                </div>
+                <div class="bg-white/15 rounded-2xl p-4">
+                  <p class="text-xs font-bold uppercase opacity-90">Final Score</p>
+                  <p class="font-display font-bold text-2xl sm:text-3xl mt-1">${pct}%</p>
+                </div>
+              </div>
+              <div class="pt-4 flex flex-wrap justify-center gap-3">
+                <button type="button" onclick="setView('review')" class="px-6 py-3.5 rounded-2xl bg-white text-slate-900 font-extrabold text-sm shadow-sm hover:bg-slate-50">
+                  Lihat Pembahasan
+                </button>
+                <button type="button" onclick="restartWholeQuiz()" class="px-6 py-3.5 rounded-2xl bg-slate-900/30 hover:bg-slate-900/40 text-white border border-white/40 font-extrabold text-sm">
+                  Ulangi Quiz
+                </button>
+                <button type="button" onclick="setView('notes', 0)" class="px-6 py-3.5 rounded-2xl bg-slate-900/30 hover:bg-slate-900/40 text-white border border-white/40 font-extrabold text-sm">
+                  Kembali ke Materi
+                </button>
+              </div>
+            </div>
+          </div>
+        `;
+      }
+
+      const qIdx = state.quizIdx;
+      const item = QUIZ_ITEMS[qIdx];
+      const ans = state.answers[item.num] || { value: null, checked: false, isCorrect: false };
+      const checked = ans.checked;
+
+      const qNavPills = QUIZ_ITEMS.map((q, i) => {
+        const a = state.answers[q.num];
+        const active = i === qIdx;
+        let cls = "bg-white text-slate-700 border-slate-200 hover:bg-teal-50";
+        if (active) cls = "bg-teal-600 text-white border-teal-600";
+        else if (a && a.checked && a.isCorrect) cls = "bg-emerald-50 text-emerald-800 border-emerald-300";
+        else if (a && a.checked && !a.isCorrect) cls = "bg-rose-50 text-rose-800 border-rose-300";
+        return `
+          <button type="button" onclick="state.quizIdx = ${i}; state.activeBankWord = null; state.activeLeftMatch = null; render();"
+                  class="px-3 py-1.5 rounded-xl text-xs font-extrabold whitespace-nowrap border transition-all ${cls}">
+            Q${q.num} ${a && a.checked ? (a.isCorrect ? '✓' : '✕') : ''}
+          </button>
+        `;
+      }).join("");
+
+      let interactiveBody = "";
+
+      // FORMAT A: Tap-to-Fill Word Bank
+      if (item.format === "wordbank") {
+        const vals = ans.value || {};
+        const usedWords = Object.values(vals);
+        const bankHtml = item.bank.map(word => {
+          const isUsed = usedWords.includes(word);
+          const isSelected = state.activeBankWord === word;
+          return `
+            <button type="button" onclick="selectBankWord('${word.replace(/'/g, "\\'")}')"
+                    ${checked || isUsed ? "disabled" : ""}
+                    class="px-3.5 py-2 rounded-xl text-xs sm:text-sm font-extrabold border-2 transition-all ${
+                      isUsed
+                        ? "bg-slate-100 border-slate-200 text-slate-400 cursor-default"
+                        : isSelected
+                          ? "bg-amber-200 border-amber-500 text-amber-950 scale-105 shadow-xs"
+                          : "bg-pastel-sky/70 hover:bg-sky-200 border-sky-300 text-sky-950"
+                    }">
+              ${word}
+            </button>
+          `;
+        }).join("");
+
+        const slotsHtml = item.slots.map(s => {
+          const chosen = vals[s.id] || "";
+          let boxCls = "bg-white border-dashed border-slate-400 text-slate-500";
+          if (chosen && !checked) {
+            boxCls = "bg-sky-100 border-solid border-sky-600 text-sky-950 font-extrabold";
+          } else if (checked) {
+            boxCls = chosen === s.answer
+              ? "bg-emerald-100 border-solid border-emerald-600 text-emerald-950 font-extrabold"
+              : "bg-rose-100 border-solid border-rose-600 text-rose-950 font-extrabold";
+          }
+          return `
+            <div class="p-3.5 rounded-2xl bg-slate-50 border border-slate-200 flex flex-wrap items-center gap-2 text-xs sm:text-sm md:text-base">
+              <span>${s.prefix}</span>
+              <button type="button" onclick="fillSlot(${item.num}, '${s.id}')"
+                      ${checked ? "disabled" : ""}
+                      class="px-3.5 py-1.5 min-w-[140px] rounded-xl border-2 text-center transition-all ${boxCls}">
+                ${chosen || "Tap to place word"}
+              </button>
+              <span>${s.suffix}</span>
+              ${checked && chosen !== s.answer ? `<span class="text-xs font-extrabold text-emerald-700 bg-emerald-50 px-2.5 py-1 rounded-lg border border-emerald-300">Answer: ${s.answer}</span>` : ""}
+            </div>
+          `;
+        }).join("");
+
+        interactiveBody = `
+          <div class="space-y-4">
+            <div class="p-4 rounded-2xl bg-white border border-slate-200">
+              <p class="text-xs font-extrabold uppercase tracking-wider text-slate-500 mb-2.5">Word Bank (Tap a word, then tap a blank box):</p>
+              <div class="flex flex-wrap gap-2">${bankHtml}</div>
+            </div>
+            <div class="space-y-2.5">${slotsHtml}</div>
+          </div>
+        `;
+      }
+
+      // FORMAT B: Matching Cards
+      else if (item.format === "matching") {
+        const vals = ans.value || {};
+        const rightItems = item.pairs.map(p => p.right);
+        // Deterministic shuffle display order
+        const displayRights = [...rightItems].reverse();
+
+        const leftHtml = item.pairs.map(p => {
+          const matchedRight = vals[p.left];
+          const isSelected = state.activeLeftMatch === p.left;
+          let cls = "bg-white border-slate-200 text-slate-900 hover:bg-sky-50";
+          if (isSelected) cls = "bg-amber-100 border-amber-500 text-amber-950 ring-2 ring-amber-200";
+          else if (matchedRight && !checked) cls = "bg-sky-100 border-sky-500 text-sky-950";
+          else if (checked) {
+            cls = matchedRight === p.right ? "bg-emerald-100 border-emerald-600 text-emerald-950" : "bg-rose-100 border-rose-600 text-rose-950";
+          }
+
+          return `
+            <button type="button" onclick="clickLeftMatch(${item.num}, '${p.left.replace(/'/g, "\\'")}')"
+                    ${checked ? "disabled" : ""}
+                    class="w-full text-left p-3.5 rounded-2xl border-2 transition-all space-y-1 ${cls}">
+              <p class="font-bold text-xs sm:text-sm">${p.left}</p>
+              ${matchedRight ? `<p class="text-xs font-extrabold text-teal-800">→ ${matchedRight}</p>` : `<p class="text-[11px] text-slate-400">Tap to select</p>`}
+              ${checked && matchedRight !== p.right ? `<p class="text-[11px] font-extrabold text-emerald-800">Correct: ${p.right}</p>` : ""}
+            </button>
+          `;
+        }).join("");
+
+        const rightHtml = displayRights.map(rText => {
+          const isUsed = Object.values(vals).includes(rText);
+          return `
+            <button type="button" onclick="clickRightMatch(${item.num}, '${rText.replace(/'/g, "\\'")}')"
+                    ${checked ? "disabled" : ""}
+                    class="w-full text-left p-3.5 rounded-2xl border-2 transition-all text-xs sm:text-sm font-extrabold ${
+                      isUsed
+                        ? "bg-pastel-lavender/70 border-purple-300 text-purple-950"
+                        : "bg-white hover:bg-pastel-mint/70 border-slate-200 text-slate-800"
+                    }">
+              ${rText}
+            </button>
+          `;
+        }).join("");
+
+        interactiveBody = `
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+            <div class="space-y-2.5">
+              <p class="text-xs font-extrabold uppercase text-slate-500">1. Tap Left Item</p>
+              ${leftHtml}
+            </div>
+            <div class="space-y-2.5">
+              <p class="text-xs font-extrabold uppercase text-slate-500">2. Tap Matching Answer</p>
+              ${rightHtml}
+            </div>
+          </div>
+        `;
+      }
+
+      // FORMAT C: Short Fill-in-the-Blank
+      else if (item.format === "short") {
+        const vals = ans.value || {};
+        interactiveBody = `
+          <div class="space-y-3">
+            ${item.fields.map(f => {
+              const userVal = vals[f.id] || "";
+              const clean = userVal.trim().toLowerCase();
+              const fieldOk = f.answers.includes(clean);
+              let inputCls = "bg-white border-slate-300 focus:border-teal-600";
+              if (checked) {
+                inputCls = fieldOk ? "bg-emerald-50 border-emerald-600 text-emerald-950 font-bold" : "bg-rose-50 border-rose-600 text-rose-950 font-bold";
+              }
+              return `
+                <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200 space-y-2">
+                  <label class="block font-bold text-xs sm:text-sm text-slate-900">${f.label}</label>
+                  <div class="flex flex-wrap items-center gap-2.5">
+                    <input type="text"
+                           value="${userVal.replace(/"/g, '&quot;')}"
+                           placeholder="${f.placeholder}"
+                           ${checked ? "disabled" : ""}
+                           oninput="updateShortInput(${item.num}, '${f.id}', this.value)"
+                           class="px-4 py-2.5 rounded-xl border-2 text-xs sm:text-sm w-full sm:w-64 focus:outline-none ${inputCls}" />
+                    ${checked && !fieldOk ? `<span class="text-xs font-extrabold text-emerald-800 bg-emerald-100 px-3 py-1.5 rounded-xl">Correct: ${f.answers[0]}</span>` : ""}
+                  </div>
+                </div>
+              `;
+            }).join("")}
+          </div>
+        `;
+      }
+
+      // FORMAT D: Multiple Choice Concept Cards
+      else if (item.format === "mcq") {
+        interactiveBody = `
+          <div class="space-y-2.5">
+            ${item.options.map((opt, idx) => {
+              let cls = "bg-white hover:bg-teal-50/70 border-slate-200 text-slate-900";
+              let badge = String.fromCharCode(65 + idx);
+              if (!checked) {
+                if (ans.value === idx) cls = "bg-sky-100 border-sky-600 text-sky-950 font-bold ring-2 ring-sky-200";
+              } else {
+                if (idx === item.correctIndex) {
+                  cls = "bg-emerald-100 border-emerald-600 text-emerald-950 font-extrabold";
+                  badge = "✓";
+                } else if (ans.value === idx && idx !== item.correctIndex) {
+                  cls = "bg-rose-100 border-rose-600 text-rose-950 font-bold";
+                  badge = "✕";
+                } else {
+                  cls = "bg-slate-50 border-slate-200 text-slate-400";
+                }
+              }
+              return `
+                <button type="button" onclick="selectMcqOption(${item.num}, ${idx})"
+                        ${checked ? "disabled" : ""}
+                        class="w-full text-left p-4 rounded-2xl border-2 transition-all flex items-start gap-3 ${cls}">
+                  <span class="w-7 h-7 rounded-lg bg-white border border-current/20 flex items-center justify-center text-xs font-extrabold shrink-0 mt-0.5">${badge}</span>
+                  <span class="text-xs sm:text-sm md:text-base leading-snug">${opt}</span>
+                </button>
+              `;
+            }).join("")}
+          </div>
+        `;
+      }
+
+      const formatBadgeMap = {
+        wordbank: "Format: Tap-to-Fill Word Bank",
+        matching: "Format: Matching Cards",
+        short: "Format: Short Fill-in-the-Blank",
+        mcq: "Format: Concept Choice Cards"
+      };
+
+      return `
+        <div class="space-y-6 animate-fade-up">
+          <div class="bg-white border border-slate-200 rounded-3xl p-5 sm:p-6 shadow-xs space-y-3">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div class="flex flex-wrap items-center gap-2">
+                <span class="px-3 py-1 rounded-full bg-pastel-peach text-pastel-peachDark text-xs font-extrabold">
+                  Question ${item.num} of 18
+                </span>
+                <span class="px-3 py-1 rounded-full bg-pastel-lavender text-pastel-lavenderDark text-xs font-extrabold">
+                  ${formatBadgeMap[item.format]}
+                </span>
+              </div>
+              <span class="text-xs sm:text-sm font-bold text-slate-600">
+                Checked: <strong class="text-teal-700">${st.checkedQ}/18</strong> • Correct: <strong class="text-emerald-700">${st.correctQ}</strong>
+              </span>
+            </div>
+            <div class="flex items-center gap-1.5 overflow-x-auto hide-scrollbar pb-1">${qNavPills}</div>
+          </div>
+
+          <div class="bg-white border border-slate-200 rounded-3xl p-5 sm:p-7 shadow-xs space-y-5">
+            <div>
+              <p class="text-xs font-extrabold uppercase tracking-wider text-teal-700">${item.topic}</p>
+              <h2 class="font-display font-bold text-xl sm:text-2xl text-slate-900 mt-1">${item.title}</h2>
+              <p class="text-sm sm:text-base text-slate-700 font-semibold mt-2">${item.prompt}</p>
+            </div>
+
+            ${interactiveBody}
+
+            <div class="flex flex-wrap items-center gap-3 pt-2">
+              <button type="button" onclick="checkQuestion(${item.num})"
+                      ${checked ? "disabled" : ""}
+                      class="px-6 py-3.5 rounded-2xl font-extrabold text-xs sm:text-sm transition-all ${
+                        checked ? "bg-slate-200 text-slate-700 cursor-default" : "bg-teal-600 hover:bg-teal-700 text-white shadow-sm"
+                      }">
+                ${checked ? "Sudah Diperiksa" : "Cek Jawaban"}
+              </button>
+              ${checked ? `
+                <button type="button" onclick="retryQuestion(${item.num})"
+                        class="px-4 py-3.5 rounded-2xl bg-white hover:bg-slate-100 text-slate-800 border border-slate-300 font-extrabold text-xs sm:text-sm">
+                  Coba Lagi
+                </button>
+              ` : ""}
+            </div>
+
+            ${checked ? `
+              <div class="p-4 sm:p-5 rounded-2xl border-2 animate-fade-up ${
+                ans.isCorrect ? "bg-emerald-50 border-emerald-500 text-emerald-950" : "bg-rose-50 border-rose-500 text-rose-950"
+              } space-y-2">
+                <p class="font-display font-bold text-base sm:text-lg">
+                  ${ans.isCorrect ? "Correct! Great job!" : "Not quite! Yuk pelajari lagi!"}
+                </p>
+                <div class="bg-white/95 rounded-xl p-3.5 border border-black/10 text-xs sm:text-sm text-slate-800 leading-relaxed">
+                  <strong>Pembahasan Konsep IPA:</strong> ${item.explanationId}
+                </div>
+              </div>
+            ` : ""}
+          </div>
+
+          <div class="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3">
+            <button type="button" onclick="state.quizIdx = ${qIdx - 1}; state.activeBankWord = null; state.activeLeftMatch = null; render(); window.scrollTo({top:0, behavior:'smooth'});"
+                    ${qIdx === 0 ? "disabled" : ""}
+                    class="px-6 py-4 rounded-2xl font-extrabold text-sm flex items-center justify-center gap-2 ${
+                      qIdx === 0 ? "bg-slate-100 text-slate-400 cursor-not-allowed" : "bg-white hover:bg-slate-50 text-slate-900 border-2 border-slate-200"
+                    }">
+              <span>←</span>
+              <span>Previous Question</span>
+            </button>
+
+            <div class="flex flex-col sm:flex-row gap-3">
+              ${qIdx < QUIZ_ITEMS.length - 1 ? `
+                <button type="button" onclick="state.quizIdx = ${qIdx + 1}; state.activeBankWord = null; state.activeLeftMatch = null; render(); window.scrollTo({top:0, behavior:'smooth'});"
+                        class="px-6 py-4 rounded-2xl bg-teal-600 hover:bg-teal-700 text-white font-extrabold text-sm flex items-center justify-center gap-2 shadow-xs">
+                  <span>Next Question</span>
+                  <span>→</span>
+                </button>
+              ` : ""}
+              <button type="button" onclick="finishQuiz()"
+                      class="px-6 py-4 rounded-2xl bg-sky-600 hover:bg-sky-700 text-white font-extrabold text-sm flex items-center justify-center gap-2 shadow-xs">
+                <span>View Final Score</span>
+              </button>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    // --- 4. FULL REVIEW & EXPLANATIONS VIEW ---
+    function renderReviewView() {
+      const cards = QUIZ_ITEMS.map(item => {
+        const a = state.answers[item.num];
+        const checked = a && a.checked;
+        let correctSummary = "";
+        if (item.format === "wordbank") {
+          correctSummary = item.slots.map(s => `${s.prefix} <strong>${s.answer}</strong> ${s.suffix}`).join(" • ");
+        } else if (item.format === "matching") {
+          correctSummary = item.pairs.map(p => `${p.left} → <strong>${p.right}</strong>`).join(" • ");
+        } else if (item.format === "short") {
+          correctSummary = item.fields.map(f => `${f.label} <strong>${f.answers[0]}</strong>`).join(" • ");
+        } else if (item.format === "mcq") {
+          correctSummary = `<strong>${item.options[item.correctIndex]}</strong>`;
+        }
+
+        return `
+          <div class="bg-white border border-slate-200 rounded-3xl p-5 sm:p-6 shadow-xs space-y-2.5 text-xs sm:text-sm">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <h3 class="font-display font-bold text-base sm:text-lg text-slate-900">${item.title}</h3>
+              <span class="px-3 py-1 rounded-full text-xs font-extrabold ${
+                !checked ? "bg-slate-100 text-slate-600" : a.isCorrect ? "bg-emerald-100 text-emerald-800" : "bg-rose-100 text-rose-800"
+              }">
+                ${!checked ? "Not Attempted" : a.isCorrect ? "✓ Correct" : "✕ Incorrect"}
+              </span>
+            </div>
+            <p class="text-slate-600">${item.prompt}</p>
+            <p class="p-3 rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-950">
+              <strong>Correct Answer:</strong> ${correctSummary}
+            </p>
+            <p class="p-3 rounded-xl bg-slate-50 border border-slate-200 text-slate-800 leading-relaxed">
+              <strong>Pembahasan:</strong> ${item.explanationId}
+            </p>
+          </div>
+        `;
+      }).join("");
+
+      return `
+        <div class="space-y-6 animate-fade-up">
+          <div class="bg-white border border-slate-200 rounded-3xl p-6 shadow-xs flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+            <div>
+              <h1 class="font-display font-bold text-2xl sm:text-3xl text-slate-900">Full Review &amp; Explanations (All 18 Questions)</h1>
+              <p class="text-xs sm:text-sm text-slate-600 mt-1">Complete answer key and Indonesian explanations ordered by syllabus topic.</p>
+            </div>
+            <div class="flex flex-wrap gap-2">
+              <button type="button" onclick="printAsPDF()" class="px-4 py-2.5 rounded-xl bg-rose-50 hover:bg-rose-100 text-rose-800 border border-rose-200 font-extrabold text-xs">
+                🖨️ Print / Save PDF
+              </button>
+              <button type="button" onclick="downloadDocxFile()" class="px-4 py-2.5 rounded-xl bg-sky-50 hover:bg-sky-100 text-sky-800 border border-sky-200 font-extrabold text-xs">
+                📄 Download .docx
+              </button>
+            </div>
+          </div>
+          <div class="space-y-4">${cards}</div>
+        </div>
+      `;
+    }
+
+    // --- 5. STUDY PROGRESS VIEW ---
+    function renderProgressView() {
+      const st = getStats();
+      const readList = STUDY_CHAPTERS.filter(c => state.readChapters.includes(c.id));
+      const unreadList = STUDY_CHAPTERS.filter(c => !state.readChapters.includes(c.id));
+      const scoreLabel = state.latestScore ? `${state.latestScore.percent}% (${state.latestScore.correct}/${state.latestScore.total} correct)` : "No quiz score yet";
+
+      return `
+        <div class="space-y-6 animate-fade-up">
+          <div class="bg-white border border-slate-200 rounded-3xl p-6 sm:p-8 shadow-xs space-y-5">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+              <div>
+                <h1 class="font-display font-bold text-2xl sm:text-3xl text-slate-900">Nindy's Study Progress</h1>
+                <p class="text-xs sm:text-sm text-slate-600 mt-1">Automatically saved in your browser (localStorage).</p>
+              </div>
+              <span class="font-display font-bold text-3xl sm:text-4xl text-teal-600">${st.overallPct}%</span>
+            </div>
+            <div class="w-full h-4 bg-slate-100 rounded-full overflow-hidden">
+              <div class="h-full bg-gradient-to-r from-teal-500 to-sky-500 rounded-full transition-all duration-500" style="width: ${st.overallPct}%"></div>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+              <div class="bg-pastel-mint/80 border border-emerald-200 rounded-2xl p-4">
+                <p class="text-xs font-extrabold text-emerald-800 uppercase">Chapters Completed</p>
+                <p class="font-display font-bold text-2xl text-slate-900 mt-1">${readList.length} / 9</p>
+              </div>
+              <div class="bg-pastel-sky/80 border border-sky-200 rounded-2xl p-4">
+                <p class="text-xs font-extrabold text-sky-800 uppercase">Quiz Questions Checked</p>
+                <p class="font-display font-bold text-2xl text-slate-900 mt-1">${st.checkedQ} / 18</p>
+              </div>
+              <div class="bg-pastel-peach/80 border border-amber-200 rounded-2xl p-4">
+                <p class="text-xs font-extrabold text-amber-800 uppercase">Latest Quiz Score</p>
+                <p class="font-display font-bold text-lg text-slate-900 mt-1">${scoreLabel}</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+            <div class="bg-white border border-slate-200 rounded-3xl p-6 shadow-xs space-y-3">
+              <h2 class="font-display font-bold text-lg text-emerald-800">Completed Chapters (${readList.length})</h2>
+              ${readList.length > 0 ? `
+                <ul class="space-y-2 text-xs sm:text-sm">
+                  ${readList.map(c => `<li class="p-3 rounded-xl bg-emerald-50 border border-emerald-200 font-bold text-emerald-950">✓ ${c.title}</li>`).join("")}
+                </ul>
+              ` : `<p class="text-xs sm:text-sm text-slate-500">No chapters marked as read yet.</p>`}
+            </div>
+
+            <div class="bg-white border border-slate-200 rounded-3xl p-6 shadow-xs space-y-3">
+              <h2 class="font-display font-bold text-lg text-slate-800">Remaining Chapters (${unreadList.length})</h2>
+              ${unreadList.length > 0 ? `
+                <ul class="space-y-2 text-xs sm:text-sm">
+                  ${unreadList.map(c => {
+                    const idx = STUDY_CHAPTERS.findIndex(item => item.id === c.id);
+                    return `
+                      <li class="p-3 rounded-xl bg-slate-50 border border-slate-200 flex items-center justify-between gap-2">
+                        <span class="font-bold text-slate-800">${c.title}</span>
+                        <button type="button" onclick="setView('notes', ${idx})" class="text-xs font-extrabold text-teal-700 hover:underline shrink-0">Read →</button>
+                      </li>
+                    `;
+                  }).join("")}
+                </ul>
+              ` : `<p class="text-xs sm:text-sm text-emerald-700 font-bold">All 9 chapters completed!</p>`}
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    // =========================================================================
+    // 8. MAIN RENDER LOOP
+    // =========================================================================
+    function render() {
+      updateNavStyles();
+      const container = document.getElementById("main-app");
+      switch (state.view) {
+        case "notes":
+          container.innerHTML = renderNotesView();
+          break;
+        case "quiz":
+          container.innerHTML = renderQuizView();
+          break;
+        case "review":
+          container.innerHTML = renderReviewView();
+          break;
+        case "progress":
+          container.innerHTML = renderProgressView();
+          break;
+        case "home":
+        default:
+          container.innerHTML = renderHomeView();
+          break;
+      }
+    }
+
+    window.addEventListener("DOMContentLoaded", () => {
+      loadProgress();
+      render();
+    });
+  </script>
+</body>
+</html>
