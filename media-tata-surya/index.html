@@ -1,0 +1,372 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Misi Mini Astronaut – IPAS Kelas 6</title>
+<meta name="description" content="Media pembelajaran interaktif IPAS kelas 6: sistem tata surya dan manfaat satelit buatan.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@500;700;800&family=Amiri:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="topbar">
+  <div class="brand"><span class="brand-dot"></span>Misi Mini Astronaut</div>
+  <ol class="stages" id="stages"></ol>
+  <div class="tools">
+    <button class="tool" id="btn-pick" title="Pilih Mini Astronaut secara acak (P)">🎯 <span>Pilih</span></button>
+    <button class="tool" id="btn-usaha" title="Beri Bintang Usaha (B)">⭐ <span>Bintang Usaha</span></button>
+    <button class="tool" id="btn-mute" title="Suara nyala/mati (M)">🔊</button>
+    <button class="tool" id="btn-full" title="Layar penuh (F)">⛶</button>
+    <button class="tool" id="btn-guru" title="Mode Guru (G)">G</button>
+  </div>
+</header>
+
+<main id="deck">
+
+<!-- ===================== TAHAP PEMBUKA ===================== -->
+
+  <!-- 1 -->
+  <section class="screen center" data-stage="0" data-id="welcome">
+    <div class="welcome-art" data-svg="rocket"></div>
+    <h1 class="mega">Welcome, Mini Astronaut!</h1>
+    <p class="sub">Selamat datang, Astronaut Cilik!</p>
+    <p class="meta"><span id="today"></span> · <span class="editable" id="kelas" contenteditable="true" spellcheck="false">Kelas 6</span> · IPAS</p>
+  </section>
+
+  <!-- 2 -->
+  <section class="screen" data-stage="0" data-id="kru">
+    <div class="head-row">
+      <div><h2>Kru Mini Astronaut</h2><p class="lead">Klik namamu saat dipanggil!</p></div>
+      <div class="pill big" id="kru-count"></div>
+    </div>
+    <div class="kru-grid" id="kru-grid"></div>
+    <button class="ghost small self-start" id="edit-names">✏️ Edit nama</button>
+  </section>
+
+  <!-- 3 -->
+  <section class="screen" data-stage="0" data-id="cek">
+    <h2>Cek Perlengkapan</h2>
+    <p class="lead">Acungkan jempol 👍 kalau sudah siap!</p>
+    <div class="check-grid" id="check-grid"></div>
+    <div class="banner" id="ready" hidden>Kru siap meluncur! 🚀</div>
+  </section>
+
+  <!-- 4 -->
+  <section class="screen center calm" data-stage="0" data-id="doa">
+    <h2>Doa Sebelum Belajar</h2>
+    <p class="arab" dir="rtl" lang="ar">رَبِّ زِدْنِي عِلْمًا وَارْزُقْنِي فَهْمًا</p>
+    <p class="latin">Robbi zidnī 'ilman warzuqnī fahman</p>
+    <p class="arti">"Ya Tuhanku, tambahkanlah ilmu kepadaku dan berilah aku pemahaman."</p>
+  </section>
+
+  <!-- 5 -->
+  <section class="screen calm" data-stage="0" data-id="mpa">
+    <h2>Tema 2: Allah Maha Segalanya</h2>
+    <p class="lead">A. Mengenal Asmaul Husna</p>
+    <svg class="mpa-sky" id="mpa-sky" viewBox="0 0 600 130" aria-hidden="true">
+      <polyline points="90,80 300,35 510,85" />
+      <g class="mstar" data-i="0" transform="translate(90 80)"><path d="M0,-26 L7,-8 26,-8 11,4 17,23 0,12 -17,23 -11,4 -26,-8 -7,-8Z"/></g>
+      <g class="mstar" data-i="1" transform="translate(300 35)"><path d="M0,-26 L7,-8 26,-8 11,4 17,23 0,12 -17,23 -11,4 -26,-8 -7,-8Z"/></g>
+      <g class="mstar" data-i="2" transform="translate(510 85)"><path d="M0,-26 L7,-8 26,-8 11,4 17,23 0,12 -17,23 -11,4 -26,-8 -7,-8Z"/></g>
+    </svg>
+    <ol class="mpa-points">
+      <li>Allah yang <mark>Menciptakan</mark> semua yang ada di bumi dan langit, termasuk aku, keluargaku, dan mainan kesayanganku. Keberadaan makhluk itu menunjukkan keberadaan Pencipta.</li>
+      <li>Allah selalu Memberikan kita rezeki, kesehatan, dan kasih sayang tanpa diminta, itu artinya Allah <mark>sangat sayang</mark> pada kita.</li>
+      <li>Kita taat kepada Allah dengan menghafal dan <mark>meneladani</mark> sifat-sifat baik-Nya dalam kehidupan sehari-hari.</li>
+    </ol>
+    <button class="primary self-center" id="mpa-next">Nyalakan bintang ✨</button>
+  </section>
+
+  <!-- 6 -->
+  <section class="screen" data-stage="0" data-id="pemanasan">
+    <div class="head-row">
+      <div><h2>Kuis Pemanasan</h2><p class="lead">Jawab di chat, lalu tandai: kamu <b>yakin</b> atau <b>masih ragu</b>?</p></div>
+      <div class="pill big">🔒 Jawaban dibuka di akhir pelajaran</div>
+    </div>
+    <div class="warm" id="warm"></div>
+    <p class="note">Guru: klik + / − untuk mencatat jumlah siswa yang yakin dan yang ragu dari chat.</p>
+  </section>
+
+  <!-- 7 -->
+  <section class="screen" data-stage="0" data-id="misi">
+    <h2>Misi Hari Ini</h2>
+    <div class="mission-row">
+      <div class="mission"><span class="m-num">1</span><p>Membedakan <b>benda-benda langit</b> di tata surya berdasarkan ciri-cirinya</p></div>
+      <div class="mission"><span class="m-num">2</span><p>Menjelaskan <b>manfaat satelit buatan</b> bagi kehidupan manusia</p></div>
+    </div>
+    <h3>Aturan Kru di Kelas Online</h3>
+    <div class="rules">
+      <div class="rule"><span>🎤</span>Matikan mikrofon saat tidak bicara</div>
+      <div class="rule"><span>✋</span>Angkat tangan untuk menjawab</div>
+      <div class="rule"><span>💬</span>Boleh menjawab lewat chat</div>
+      <div class="rule"><span>🌟</span>Semua dugaan dihargai</div>
+    </div>
+    <div class="center-row"><button class="primary huge" data-go="next">Mulai Misi! 🚀</button></div>
+  </section>
+
+<!-- ===================== PEMAPARAN KONSEP ===================== -->
+
+  <!-- 8 -->
+  <section class="screen center launch" data-stage="1" data-id="babak1">
+    <div class="launch-rocket" data-svg="rocket"></div>
+    <p class="chapter">Babak 1</p>
+    <h1 class="mega">Menjelajah Tata Surya</h1>
+    <p class="sub">Mini Astronaut, kita berangkat!</p>
+  </section>
+
+  <!-- 9 -->
+  <section class="screen" data-stage="1" data-id="terbentuk">
+    <h2>Bagaimana Tata Surya Terbentuk?</h2>
+    <div class="qcard">
+      <p class="qcard-title">Menurutmu, mengapa planet-planet tidak terlempar jauh dari Matahari?</p>
+    </div>
+    <div class="form-steps" id="form-steps">
+      <div class="fstep" data-i="0"><div class="fart" data-svg="cloud"></div><p>Milyaran tahun lalu, <b>Matahari</b> terbentuk dari <b>awan gas yang besar</b>.</p></div>
+      <div class="farrow">→</div>
+      <div class="fstep" data-i="1"><div class="fart" data-svg="sunsmall"></div><p>Setelah Matahari terbentuk, masih banyak <b>materi yang tersisa</b>.</p></div>
+      <div class="farrow">→</div>
+      <div class="fstep" data-i="2"><div class="fart" data-svg="orbits"></div><p>Akibat <b>gaya gravitasi</b> yang sangat besar, materi itu berputar mengelilingi Matahari selama jutaan tahun hingga membentuk <b>delapan planet</b>.</p></div>
+    </div>
+    <div class="center-row"><button class="primary" id="form-next">Langkah berikutnya ▸</button></div>
+    <div id="fam-wrap" hidden>
+      <p class="lead fam-lead"><b>Tata surya</b>: Matahari sebagai pusat, beserta planet, satelit, dan benda langit lain yang beredar mengelilinginya. Ada <b>6 anggota</b> yang akan kita bongkar rahasianya!</p>
+      <div class="family" id="family"></div>
+    </div>
+  </section>
+
+  <!-- 10 -->
+  <section class="screen" data-stage="1" data-id="peta">
+    <div class="head-row">
+      <div><h2>Peta Tata Surya</h2><p class="lead">Klik satu benda. Tebak dulu, baru buka petunjuknya!</p></div>
+      <div class="pills"><div class="pill big" id="found">0 dari 6 anggota</div><div class="pill" id="pfound">0 dari 8 planet</div></div>
+    </div>
+    <div class="map-scroll"><div class="map" id="map"></div></div>
+    <p class="note">Ukuran dan jarak pada peta tidak sebenarnya. Klik label zona untuk menyimpulkan planet dalam dan planet luar.</p>
+    <div class="qcard" id="info"><p class="qcard-title">Mulai dari benda paling besar dan paling terang ☀️</p></div>
+  </section>
+
+  <!-- 11 -->
+  <section class="screen" data-stage="1" data-id="meteor">
+    <h2>Meteoroid, Meteor, Meteorit</h2>
+    <div class="meteor-wrap">
+      <div class="video-box">
+        <div class="video-frame"><iframe id="yt" title="Video bintang jatuh" allow="autoplay; encrypted-media; picture-in-picture" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></div>
+        <div class="video-btns">
+          <button class="ghost small" id="yt-replay">🔁 Putar ulang (0:15–0:20)</button>
+          <a class="ghost small linkbtn" href="https://www.youtube.com/watch?v=NuoD5nUW6_U&amp;t=15s" target="_blank" rel="noopener">Buka di YouTube ↗</a>
+        </div>
+        <div class="qcard" id="meteor-q">
+          <p class="qcard-title">Jadi, "bintang jatuh" itu bintang atau bukan?</p>
+          <button class="ghost" data-reveal>Buka jawaban 🔍</button>
+          <p class="answer" hidden><b>Bukan!</b> "Bintang jatuh" adalah <b>meteor</b>: meteoroid yang terbakar saat memasuki atmosfer Bumi.</p>
+        </div>
+      </div>
+      <div class="meteor-scene" id="meteor-scene">
+        <div class="zone z-space">Luar angkasa</div>
+        <div class="zone z-air">Atmosfer Bumi</div>
+        <div class="zone z-ground">Permukaan Bumi</div>
+        <div class="rock" id="rock"><div class="flame"></div><div class="rock-body"></div></div>
+        <div class="mlabel"><div class="mname" id="mname">Meteoroid</div><p class="mdesc" id="mdesc"></p></div>
+      </div>
+      <div class="slider-row"><span>🌌</span><input type="range" id="meteor-range" min="0" max="100" value="0" aria-label="Geser batu menuju Bumi"><span>🌍</span></div>
+    </div>
+  </section>
+
+  <!-- 12 -->
+  <section class="screen" data-stage="1" data-id="satelit">
+    <h2>Satelit Buatan &amp; Jenisnya</h2>
+    <div class="sat-top">
+      <div class="qcard sputnik">
+        <div class="sp-art" data-svg="sputnik"></div>
+        <div>
+          <p class="qcard-title">Bulan adalah satelit alami. Kapan manusia pertama kali membuat satelit?</p>
+          <button class="ghost" data-reveal>Buka 🔍</button>
+          <p class="answer" hidden>Tahun <b>1957</b>, Uni Soviet (sekarang Rusia) meluncurkan <b>Sputnik 1</b>, satelit buatan pertama. Ukurannya mirip bola voli pantai dan membawa alat transmisi radio. <br><b>Satelit buatan</b> adalah benda buatan manusia yang diluncurkan dengan roket untuk mengorbit Bumi.</p>
+        </div>
+      </div>
+    </div>
+    <div class="types" id="types"></div>
+  </section>
+
+  <!-- 13 -->
+  <section class="screen" data-stage="1" data-id="lkpd">
+    <div class="head-row">
+      <div><h2>LKPD Temuanku</h2><p class="lead">Seret kartu ke baris yang tepat. Kalau tidak cocok, kartunya ditolak!</p></div>
+      <div class="pill big" id="lkpd-count">0 dari 10</div>
+    </div>
+    <div class="lkpd" id="lkpd"></div>
+    <div class="pool-head"><span>Kartu ciri</span><button class="ghost small" id="lkpd-hint">💡 Petunjuk</button><span class="hint-inline" id="lkpd-hint-text"></span></div>
+    <div class="pool" id="pool"></div>
+  </section>
+
+<!-- ===================== JEDA ===================== -->
+
+  <!-- 14 -->
+  <section class="screen" data-stage="2" data-id="senam">
+    <div class="head-row">
+      <div><h2>Senam Tata Surya</h2><p class="lead">Ayo bergerak dan istirahatkan mata sejenak!</p></div>
+      <div class="timer"><div class="time" id="senam-time">05:00</div><div class="timer-btns"><button class="ghost small" id="senam-start">▶ Mulai</button><button class="ghost small" id="senam-reset">↺</button></div></div>
+    </div>
+    <div class="moves" id="moves"></div>
+  </section>
+
+<!-- ===================== CONTOH SOAL ===================== -->
+
+  <!-- 15 -->
+  <section class="screen" data-stage="3" data-id="contoh1">
+    <div class="head-row"><div><h2>Contoh Soal 1: Benda Misterius</h2><p class="lead">Perhatikan data pengamatan berikut. Tentukan benda X, Y, dan Z!</p></div><div class="pill">TP 1</div></div>
+    <div class="ex-layout">
+      <div class="datatable" id="ex1-data"></div>
+      <div class="bedah" id="ex1-steps"></div>
+    </div>
+  </section>
+
+  <!-- 16 -->
+  <section class="screen" data-stage="3" data-id="contoh2">
+    <div class="head-row"><div><h2>Contoh Soal 2: Pulau Tanpa Satelit</h2><p class="lead">Satelit apa yang dibutuhkan, dan apa manfaatnya?</p></div><div class="pill">TP 2</div></div>
+    <div class="ex-layout">
+      <div>
+        <div class="island">
+          <div class="orbit small-orbit" id="orbit-ex"></div>
+          <button class="danger" id="off-btn">Matikan Satelit!</button>
+        </div>
+        <div class="datatable" id="ex2-data"></div>
+      </div>
+      <div class="bedah" id="ex2-steps"></div>
+    </div>
+  </section>
+
+<!-- ===================== LATIHAN ===================== -->
+
+  <!-- 17 -->
+  <section class="screen" data-stage="4" data-id="latihan">
+    <div class="head-row">
+      <div><h2>Lembar Kerja 3 Level</h2><p class="lead">Kerjakan mandiri. Pilih level yang menantang untukmu!</p></div>
+      <div class="timer"><div class="time" id="lat-time">10:00</div><div class="timer-btns"><button class="ghost small" id="lat-start">▶ Mulai</button><button class="ghost small" id="lat-reset">↺</button></div></div>
+    </div>
+    <div class="tabs" id="lv-tabs"></div>
+    <div id="lv-body"></div>
+  </section>
+
+  <!-- 18 -->
+  <section class="screen" data-stage="4" data-id="breakout">
+    <div class="head-row">
+      <div><h2>Ruang Diskusi Berpasangan</h2><p class="lead">Diskusikan soal Level 3 bersama pasanganmu di ruang breakout Teams.</p></div>
+      <div class="timer"><div class="time" id="bo-time">07:00</div><div class="timer-btns"><button class="ghost small" id="bo-start">▶ Mulai</button><button class="ghost small" id="bo-reset">↺</button></div></div>
+    </div>
+    <div class="tps">
+      <div class="tp"><span>🤔</span><b>Think</b><p>Pikirkan jawabanmu sendiri dulu (1 menit).</p></div>
+      <div class="tp"><span>👥</span><b>Pair</b><p>Diskusikan dengan pasanganmu. Bandingkan alasan kalian.</p></div>
+      <div class="tp"><span>📣</span><b>Share</b><p>Satu pasangan menyampaikan hasilnya di ruang utama.</p></div>
+    </div>
+    <div class="pairs" id="pairs"></div>
+    <div class="bo-q" id="bo-q"></div>
+    <button class="ghost small self-start" id="pairs-shuffle">🔀 Acak ulang pasangan</button>
+  </section>
+
+<!-- ===================== POST TEST ===================== -->
+
+  <!-- 19 -->
+  <section class="screen" data-stage="5" data-id="posttest">
+    <div class="head-row">
+      <div><h2>Post Test</h2><p class="lead">Kerjakan di ZEP QUIZ secara mandiri. Jujur, teliti, dan tenang!</p></div>
+      <div class="pill big" id="pt-count">ZEP QUIZ</div>
+    </div>
+    <div class="zep">
+      <div class="zep-main">
+        <p class="qcard-title">📝 5 soal pilihan ganda · TP 1 dan TP 2</p>
+        <a class="primary huge zep-go" id="zep-go" href="#" target="_blank" rel="noopener">Buka ZEP QUIZ ↗</a>
+        <p class="note" id="zep-note">Bagikan tautan ini juga di kolom chat Teams.</p>
+      </div>
+      <div class="zep-set">
+        <label for="zep-link">Tautan ZEP QUIZ (guru):</label>
+        <input id="zep-link" type="url" placeholder="Tempel tautan ZEP QUIZ di sini, misalnya https://quiz.zep.us/…">
+        <button class="ghost small" id="zep-copy">📋 Salin tautan</button>
+      </div>
+    </div>
+    <h3>Pembahasan</h3>
+    <div class="tabs" id="pt-tabs"></div>
+    <div class="pt" id="pt"></div>
+  </section>
+
+<!-- ===================== PENUTUP ===================== -->
+
+  <!-- 19 -->
+  <section class="screen" data-stage="6" data-id="rangkuman">
+    <h2>Rangkuman Materi</h2>
+    <div class="rk-bar"><div class="rk-q" id="rk-q"></div><button class="primary" id="rk-next">Tampilkan ▸</button><button class="ghost small" id="rk-reset" title="Ulangi">↺</button></div>
+    <div id="rk"></div>
+    <h3 class="myth-h">Benar atau Mitos?</h3>
+    <div class="myths" id="myths"></div>
+  </section>
+
+  <!-- 20 -->
+  <section class="screen" data-stage="6" data-id="exit">
+    <h2>Tiket Keluar &amp; Target Kecil</h2>
+    <p class="lead">Tulis di chat, lengkapi kalimat berikut:</p>
+    <div class="tickets">
+      <div class="ticket"><span>💡</span><p>"Satu hal baru yang kupahami hari ini adalah …"</p></div>
+      <div class="ticket"><span>🤔</span><p>"Aku masih bingung tentang …"</p></div>
+      <div class="ticket goal"><span>🎯</span><p>"Target kecilku malam ini: …"</p><small>Contoh: mengamati langit malam dan mencari satu benda langit, atau menceritakan satu jenis satelit buatan kepada keluarga.</small></div>
+    </div>
+  </section>
+
+  <!-- 21 -->
+  <section class="screen center" data-stage="6" data-id="lencana">
+    <div class="confetti" id="confetti"></div>
+    <div class="badge-art" data-svg="badge"></div>
+    <p class="chapter">Selamat! Kalian resmi menjadi</p>
+    <h1 class="mega">Mini Astronaut Tata Surya</h1>
+    <div class="crew-badges" id="crew-badges"></div>
+  </section>
+
+  <!-- 22 -->
+  <section class="screen center calm" data-stage="6" data-id="doa-tutup">
+    <h2>Doa Penutup Majelis</h2>
+    <p class="arab long" dir="rtl" lang="ar">سُبْحَانَكَ اللّٰهُمَّ وَبِحَمْدِكَ، أَشْهَدُ أَنْ لَا إِلٰهَ إِلَّا أَنْتَ، أَسْتَغْفِرُكَ وَأَتُوْبُ إِلَيْكَ</p>
+    <p class="latin">Subhānakallāhumma wa biḥamdika, asyhadu an lā ilāha illā anta, astagfiruka wa atūbu ilaik.</p>
+    <p class="arti">"Maha Suci Engkau ya Allah, dan dengan memuji-Mu, aku bersaksi bahwa tiada Tuhan selain Engkau. Aku memohon ampun dan bertaubat kepada-Mu."</p>
+    <p class="sub thanks">Terima kasih, Mini Astronaut! Sampai jumpa di misi berikutnya.</p>
+  </section>
+
+</main>
+
+<footer class="navbar">
+  <div class="robi" id="robi">
+    <div class="robi-body" data-svg="robi" title="Robi"></div>
+    <div class="bubble" id="robi-bubble"></div>
+  </div>
+  <div class="progress"><div class="bar" id="bar"></div><span id="counter"></span></div>
+  <button class="nav" id="prev" aria-label="Layar sebelumnya">← Kembali</button>
+  <button class="nav primary" id="next" aria-label="Layar berikutnya">Lanjut →</button>
+</footer>
+
+<aside class="guru" id="guru" hidden>
+  <div class="guru-head">Mode Guru <button class="x" id="guru-x" aria-label="Tutup">×</button></div>
+  <div id="guru-body"></div>
+  <p class="guru-keys">← → pindah layar · G guru · P pilih · B bintang usaha · M suara · F layar penuh</p>
+</aside>
+
+<div class="modal" id="pick-modal" hidden>
+  <div class="modal-card">
+    <p class="chapter">Mini Astronaut terpilih</p>
+    <div class="pick-name" id="pick-name">…</div>
+    <div class="modal-btns"><button class="primary" id="pick-again">🎯 Pilih lagi</button><button class="ghost" data-close>Tutup</button></div>
+  </div>
+</div>
+
+<aside class="drawer" id="usaha" hidden>
+  <div class="guru-head">Bintang Usaha <button class="x" data-close aria-label="Tutup">×</button></div>
+  <p class="drawer-lead">Hargai prosesnya, bukan hanya hasilnya.</p>
+  <div id="usaha-list"></div>
+  <button class="ghost small" id="usaha-reset">↺ Kosongkan semua</button>
+</aside>
+
+<div class="toast" id="toast" hidden></div>
+
+<script src="script.js"></script>
+</body>
+</html>
