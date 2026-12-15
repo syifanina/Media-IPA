@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Latihan Mandiri</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#12172a);--ink:light-dark(#1e2a47,#eef1f8);--mute:light-dark(#4a5573,#b7bfd6);--line:light-dark(#e3e6ee,#2c3552);--card:light-dark(#fff,#1a2138);--coral:#ff6b4a;--teal:#12a4a0;--sun:#ffc83d;--coral-t:light-dark(#fff3ef,#3a2420);--teal-t:light-dark(#e5f6f5,#16302f);--sun-t:light-dark(#fff4d1,#38301a);--field:light-dark(#fff,#0f1426)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Lexend,system-ui,sans-serif;overflow-x:clip}
+main{max-width:860px;margin:0 auto;padding:0 18px 48px}
+h1,h2,h3{line-height:1.15;margin:0}
+input,select,textarea{font:inherit;font-size:16px;color:var(--ink);background:var(--field);border:2px solid var(--line);border-radius:14px;padding:12px 14px;width:100%}
+input:focus-visible,select:focus-visible,textarea:focus-visible,button:focus-visible,a:focus-visible{outline:3px solid var(--teal);outline-offset:2px}
+label{display:block;font-weight:600;margin-bottom:6px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+.strip{height:12px;background:repeating-linear-gradient(90deg,var(--coral) 0 20px,var(--teal) 20px 40px,var(--sun) 40px 60px);clip-path:polygon(0 0,100% 0,100% 100%,0 100%)}
+header.top{padding:28px 0 18px;display:grid;gap:10px}
+.pill{justify-self:start;background:var(--ink);color:var(--bg);font-size:13px;font-weight:700;padding:6px 12px;border-radius:999px}
+header.top h1{font-size:clamp(30px,6vw,44px);font-weight:800}
+.hl{box-shadow:inset 0 -14px 0 #ffe08a}
+:root[data-theme=dark] .hl,:root:not([data-theme=light]) .hl{box-shadow:inset 0 -14px 0 light-dark(#ffe08a,#6b5410)}
+header.top p{margin:0;color:var(--mute)}
+.who{background:var(--sun-t);border-radius:20px;padding:16px 18px;margin:8px 0 6px}
+.prog{display:flex;align-items:center;gap:12px;margin:14px 0 4px;font-size:14px;color:var(--mute)}
+.bar{flex:1;height:10px;border-radius:99px;background:var(--line);overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:var(--teal);border-radius:99px;transition:width .3s}
+</style>
+<style>
+.strip{height:12px;background:repeating-linear-gradient(90deg,var(--coral) 0 20px,var(--teal) 20px 40px,var(--sun) 40px 60px);clip-path:polygon(0 0,100% 0,100% 100%,0 100%)}
+header.top{padding:28px 0 18px;display:grid;gap:10px}
+.pill{justify-self:start;background:var(--ink);color:var(--bg);font-size:13px;font-weight:700;padding:6px 12px;border-radius:999px}
+header.top h1{font-size:clamp(30px,6vw,44px);font-weight:800}
+.hl{box-shadow:inset 0 -14px 0 #ffe08a}
+:root[data-theme=dark] .hl,:root:not([data-theme=light]) .hl{box-shadow:inset 0 -14px 0 light-dark(#ffe08a,#6b5410)}
+header.top p{margin:0;color:var(--mute)}
+.who{background:var(--sun-t);border-radius:20px;padding:16px 18px;margin:8px 0 6px}
+.prog{display:flex;align-items:center;gap:12px;margin:14px 0 4px;font-size:14px;color:var(--mute)}
+.bar{flex:1;height:10px;border-radius:99px;background:var(--line);overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:var(--teal);border-radius:99px;transition:width .3s}
+</style>
+<style>
+.case{border:2px solid var(--line);border-radius:26px;padding:20px;margin-top:22px;background:var(--card);display:grid;gap:16px}
+.case>h2{font-size:24px;font-weight:800;display:flex;gap:12px;align-items:center}
+.num{flex:none;width:40px;height:40px;border-radius:50%;display:grid;place-items:center;font-size:18px;color:#1e2a47}
+.tag{font-size:12px;font-weight:700;padding:3px 9px;border-radius:99px;background:var(--line);color:var(--ink);margin-left:auto}
+.stim{border-radius:18px;padding:14px 16px;font-size:17px}
+.stim b{display:block;font-size:13px;letter-spacing:.06em;margin-bottom:4px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips span{background:var(--card);border-radius:99px;padding:6px 12px;font-weight:600;font-size:15px}
+.guru{border-left:0;border-radius:18px;padding:14px 16px;background:var(--teal-t);display:flex;gap:12px}
+.guru svg{flex:none}
+.guru p{margin:0}
+.guru strong{display:block;font-size:13px;letter-spacing:.06em;color:light-dark(#0b6e6a,#7fd8d4)}
+.step{display:grid;gap:12px}
+.step>h3{font-size:16px;font-weight:700;display:flex;gap:8px;align-items:center}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:10px}
+.q{background:var(--coral-t);border-radius:18px;padding:14px 16px}
+.q .lbl{font-weight:700;margin-bottom:8px}
+textarea{min-height:96px;resize:vertical}
+</style>
+<style>
+.send{margin-top:26px;border-radius:26px;padding:22px;background:var(--teal-t);display:grid;gap:14px}
+.send h2{font-size:26px;font-weight:800}
+.send p{margin:0}
+.miss{font-size:15px;color:var(--mute)}
+.btns{display:flex;flex-wrap:wrap;gap:10px}
+.btn{min-height:52px;padding:0 22px;border-radius:16px;font:700 17px Lexend,system-ui,sans-serif;display:inline-flex;align-items:center;gap:10px;text-decoration:none;cursor:pointer;border:0}
+.wa{background:#1fa855;color:#fff}
+.wa[aria-disabled=true]{background:var(--line);color:var(--mute);pointer-events:none}
+.copy{background:var(--card);color:var(--ink);border:2px solid var(--line)}
+.note{font-size:14px;color:var(--mute)}
+#msg{font-weight:600;min-height:1.5em}
+</style>
+<style>
+.lv{display:inline-flex;align-items:center;gap:6px;font-size:13px;font-weight:700;padding:4px 10px;border-radius:99px;background:var(--line)}
+.hint{display:grid;gap:8px}
+.hint button{justify-self:start;min-height:44px;padding:0 16px;border-radius:14px;border:2px dashed var(--teal);background:transparent;color:var(--ink);font:700 15px Lexend,system-ui,sans-serif;cursor:pointer}
+.hint p{margin:0;background:var(--teal-t);border-radius:14px;padding:10px 14px;font-size:15px}
+.match{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:10px}
+.match label{font-weight:700}
+.read{background:var(--sun-t);border-radius:18px;padding:16px 18px;font-size:16px}
+.read h3{font-size:18px;margin-bottom:8px}
+.read p{margin:0 0 8px}
+.read ol{margin:0;padding-left:20px}
+</style>
+<style>
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.q.multi .part+.part{margin-top:10px}
+.part label{font-weight:600}
+.pg{border:0;margin:0;padding:0;display:grid;gap:8px;min-width:0}
+.pg label.opt{position:relative;display:flex;gap:12px;align-items:center;background:var(--card);border:2px solid var(--line);border-radius:14px;padding:12px 14px;cursor:pointer;font-weight:500;margin:0}
+.pg input{position:absolute;opacity:0;pointer-events:none}
+.pg .let{flex:none;width:30px;height:30px;border-radius:50%;background:var(--line);display:grid;place-items:center;font-weight:700}
+.pg label.opt:has(input:checked){border-color:var(--teal);background:var(--teal-t)}
+.pg label.opt:has(input:checked) .let{background:var(--teal);color:#fff}
+.pg label.opt:has(input:focus-visible){outline:3px solid var(--teal);outline-offset:2px}
+.pg:disabled label.opt{cursor:default}
+select:disabled,input:disabled{opacity:.8}
+.btn:disabled{opacity:.5;cursor:not-allowed}
+.result{background:var(--card);border-radius:20px;padding:18px 20px;display:grid;gap:8px;text-align:center}
+.result .label{font-size:13px;font-weight:700;letter-spacing:.1em;color:var(--mute);margin:0}
+.result .stars{font-size:44px;line-height:1;letter-spacing:4px}
+.result .stars b{color:#FFC83D;font-weight:400}
+.result .stars i{color:var(--line);font-style:normal}
+.result .big{font-size:22px;font-weight:800;margin:0}
+.result p{margin:0}
+.reslist{list-style:none;margin:6px 0 0;padding:0;display:grid;gap:6px;text-align:left}
+.reslist li{display:flex;gap:10px;align-items:flex-start;border-radius:12px;padding:10px 12px;font-size:15px}
+.reslist li.ok{background:var(--teal-t)}
+.reslist li.no{background:var(--coral-t)}
+.reslist li span:first-child{font-weight:800}
+</style>
+
+<div class="strip" aria-hidden="true"></div>
+<main>
+<header class="top">
+  <span class="pill">IPAS Kelas 6 · Jejak Budaya Nusantara</span>
+  <h1>Latihan <span class="hl">Mandiri</span></h1>
+  <p>Kerjakan ketiga level secara berurutan. Jika bingung, tekan tombol petunjuk. Setelah selesai, kirim jawabanmu di bagian paling bawah untuk melihat nilaimu.</p>
+  <div class="who">
+    <label for="nama">Nama lengkapmu</label>
+    <input id="nama" autocomplete="name" placeholder="Tulis namamu di sini">
+  </div>
+  <div class="prog"><span id="progTxt">0 dari 5 soal terjawab</span><div class="bar" aria-hidden="true"><i id="progBar"></i></div></div>
+</header>
+
+<section class="case" aria-labelledby="l1">
+  <h2 id="l1"><span class="num" style="background:var(--coral)">1</span>Kenali jenisnya<span class="tag">Level 1</span></h2>
+  <p style="margin:0">Pilih jenis yang tepat untuk setiap warisan budaya.</p>
+  <div class="match"><div class="q" data-pg="1"></div><div class="q" data-pg="2"></div><div class="q" data-pg="3"></div></div>
+  <div class="hint"><button type="button" data-h="h1">Lihat petunjuk</button><p id="h1" hidden>Tanyakan pada dirimu: benda ini dipakai, dimakan, dimainkan, atau dilakukan bersama-sama dalam sebuah acara?</p></div>
+</section>
+
+<section class="case" aria-labelledby="l2">
+  <h2 id="l2"><span class="num" style="background:var(--teal)">2</span>Ayo, membaca<span class="tag">Level 2</span></h2>
+  <div class="read">
+    <h3>Budaya dan Tradisi, Warisan Leluhur yang Terus Hidup</h3>
+    <p>Budaya adalah cara hidup sekelompok orang yang diwariskan kepada generasi berikutnya. Cara hidup ini meliputi nilai, pengetahuan, norma, kepercayaan, hukum, adat istiadat, dan bahasa. Tradisi adalah kebiasaan turun-temurun dari nenek moyang yang masih dijalankan masyarakat, biasanya disampaikan lewat cerita, praktik, dan contoh dari generasi tua ke generasi muda.</p>
+    <p>Budaya dan tradisi masih dilestarikan karena beberapa hal:</p>
+    <ol><li>memiliki nilai yang mendalam,</li><li>sudah menjadi identitas daerah,</li><li>bentuk penghormatan terhadap leluhur,</li><li>diajarkan secara turun-temurun,</li><li>digunakan di masyarakat, dan</li><li>mampu beradaptasi dengan perkembangan teknologi.</li></ol>
+  </div>
+  <div class="q" data-pg="4"></div>
+  <div class="hint"><button type="button" data-h="h2">Lihat petunjuk</button><p id="h2" hidden>Budaya itu luas: seluruh cara hidup sekelompok orang. Tradisi lebih khusus: kebiasaan turun-temurun yang masih dilakukan.</p></div>
+</section>
+
+<section class="case" aria-labelledby="l3">
+  <h2 id="l3"><span class="num" style="background:var(--sun)">3</span>Bijak menyikapi tradisi<span class="tag">Level 3 · Tantangan</span></h2>
+  <div class="read"><p>Saat berlibur di Bali, Rina melihat arak-arakan upacara Ngaben.</p></div>
+  <div class="q" data-pg="5"></div>
+  <div class="hint"><button type="button" data-h="h3">Lihat petunjuk</button><p id="h3" hidden>Ingat slide Bijak Menyikapi Tradisi: hormati budaya dan keyakinan orang lain, ambil nilai baiknya, lalu saring dengan syariat.</p></div>
+</section>
+
+<section class="send" aria-labelledby="kirim">
+  <h2 id="kirim">Kirim jawabanmu</h2>
+  <p class="miss" id="miss">Isi namamu dan semua jawaban dulu, ya.</p>
+  <div class="btns">
+    <a class="btn wa" id="wa" href="#kirim" aria-disabled="true" target="_blank" rel="noopener">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 21l1.6-4.6A8.5 8.5 0 1 1 8 20z"/><path d="M9 9.5c.3 2 2.5 4.3 4.5 4.6l1.2-1.1 1.8.9-.4 1.6c-3.5.6-8-3.9-7.4-7.4l1.6-.4.9 1.8z"/></svg>
+      <span id="waLabel">Kirim lewat WhatsApp</span></a>
+    <button class="btn copy" id="copy" type="button">Salin jawaban</button>
+  </div>
+  <p id="msg" role="status"></p>
+  <div class="result" id="result" hidden></div>
+  <p class="note">Setelah kamu menekan tombol kirim, jawabanmu terkunci dan nilaimu langsung muncul. Jangan lupa tekan <b>Kirim</b> di WhatsApp.</p>
+</section>
+</main>
+
+<script>
+{
+  const CFG = {"title": "Latihan Mandiri", "key": "latihanMandiri-v3", "wa": "6289630639863", "questions": [{"no": 1, "label": "Ulos", "short": "Ulos", "parts": [{"id": "q1", "type": "select", "label": "Jenis", "options": ["Pakaian adat", "Upacara adat", "Makanan khas", "Permainan tradisional", "Tradisi kebersamaan", "Gotong royong"], "ans": ["Pakaian adat"]}]}, {"no": 2, "label": "Rambu Solo", "short": "Rambu Solo", "parts": [{"id": "q2", "type": "select", "label": "Jenis", "options": ["Pakaian adat", "Upacara adat", "Makanan khas", "Permainan tradisional", "Tradisi kebersamaan", "Gotong royong"], "ans": ["Upacara adat"]}]}, {"no": 3, "label": "Bakar Batu", "short": "Bakar Batu", "parts": [{"id": "q3", "type": "select", "label": "Jenis", "options": ["Pakaian adat", "Upacara adat", "Makanan khas", "Permainan tradisional", "Tradisi kebersamaan", "Gotong royong"], "ans": ["Gotong royong", "Tradisi kebersamaan"]}]}, {"no": 4, "label": "Pernyataan yang paling tepat tentang perbedaan budaya dan tradisi adalah …", "short": "Beda budaya dan tradisi", "parts": [{"id": "q4", "type": "radio", "label": "", "options": ["Budaya adalah cara hidup sekelompok orang secara luas, sedangkan tradisi adalah kebiasaan turun-temurun yang masih dijalankan", "Budaya hanya berupa makanan, sedangkan tradisi hanya berupa pakaian", "Tradisi lebih luas daripada budaya", "Budaya dan tradisi sama-sama berasal dari teknologi modern"], "ans": ["Budaya adalah cara hidup sekelompok orang secara luas, sedangkan tradisi adalah kebiasaan turun-temurun yang masih dijalankan"]}]}, {"no": 5, "label": "Sikap Rina yang paling tepat sebagai seorang muslim adalah …", "short": "Sikap Rina", "parts": [{"id": "q5", "type": "radio", "label": "", "options": ["Mengejek upacara tersebut karena berbeda dengan agamanya", "Ikut serta dalam ibadah upacara tersebut", "Menghormati dengan sopan, tetapi tidak ikut dalam ibadahnya", "Melarang orang lain melaksanakan upacara tersebut"], "ans": ["Menghormati dengan sopan, tetapi tidak ikut dalam ibadahnya"]}]}]};
+  const LET = 'ABCD';
+  const esc = (t) => String(t).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  const $ = (s, r = document) => r.querySelector(s);
+  const $$ = (s, r = document) => [...r.querySelectorAll(s)];
+
+  // tampilkan semua soal
+  CFG.questions.forEach(q => {
+    const box = $(`[data-pg="${q.no}"]`);
+    box.innerHTML = `<div class="lbl">${q.no}. ${esc(q.label)}</div>` + q.parts.map(p => {
+      if (p.type === 'select') {
+        return `<div class="part"><label for="${p.id}">${esc(p.label)}</label><select id="${p.id}"><option value="">Pilih jawaban…</option>${p.options.map(o => `<option>${esc(o)}</option>`).join('')}</select></div>`;
+      }
+      return `<fieldset class="pg" id="${p.id}"><legend class="sr">${esc(q.label)}</legend>${p.options.map((o, i) =>
+        `<label class="opt"><input type="radio" name="${p.id}" value="${esc(o)}"><span class="let">${LET[i]}</span><span>${esc(o)}</span></label>`).join('')}</fieldset>`;
+    }).join(q.parts.length > 1 ? '' : '');
+    if (q.parts.length > 1) box.classList.add('multi');
+  });
+
+  const parts = CFG.questions.flatMap(q => q.parts);
+  const val = (p) => p.type === 'select' ? $('#' + p.id).value : (($(`input[name="${p.id}"]:checked`) || {}).value || '');
+  const setVal = (p, v) => {
+    if (p.type === 'select') $('#' + p.id).value = v || '';
+    else $$(`input[name="${p.id}"]`).forEach(r => { r.checked = r.value === v; });
+  };
+  const nama = $('#nama'), wa = $('#wa'), msg = $('#msg'), result = $('#result');
+  let sent = false;
+
+  const load = () => {
+    try {
+      const d = JSON.parse(localStorage.getItem(CFG.key) || '{}');
+      if (d.nama) nama.value = d.nama;
+      parts.forEach(p => setVal(p, (d.a || {})[p.id]));
+      sent = !!d.sent;
+    } catch (e) {}
+  };
+  const save = () => {
+    try {
+      const a = {};
+      parts.forEach(p => a[p.id] = val(p));
+      localStorage.setItem(CFG.key, JSON.stringify({ nama: nama.value, a, sent }));
+    } catch (e) {}
+  };
+
+  const isRight = (q) => q.parts.every(p => p.ans.includes(val(p)));
+  const score = () => CFG.questions.filter(isRight).length;
+  const starsTxt = (n, t) => '⭐'.repeat(n) + '☆'.repeat(t - n);
+
+  const text = () => {
+    const n = score(), t = CFG.questions.length;
+    const lines = ['*' + CFG.title + ' – Jejak Budaya Nusantara*', 'Nama: ' + (nama.value.trim() || '-'), 'Nilai: ' + starsTxt(n, t) + ' (' + n + ' dari ' + t + ' benar)', ''];
+    CFG.questions.forEach(q => {
+      lines.push(q.no + '. ' + q.short + ': ' + q.parts.map(val).join(', ') + (isRight(q) ? ' ✔' : ' ✘'));
+    });
+    return lines.join('\n');
+  };
+
+  const done = () => CFG.questions.filter(q => q.parts.every(p => val(p))).length;
+
+  const update = () => {
+    const d = done(), t = CFG.questions.length;
+    $('#progTxt').textContent = d + ' dari ' + t + ' soal terjawab';
+    $('#progBar').style.width = (d / t * 100) + '%';
+    const hasName = !!nama.value.trim();
+    const ready = hasName && d === t;
+    if (!sent) {
+      $('#miss').textContent = ready
+        ? 'Hebat, semua sudah dijawab! Kirim jawabanmu untuk melihat nilaimu.'
+        : (!hasName ? 'Isi namamu dulu di bagian atas. ' : '') + (t - d ? 'Masih ada ' + (t - d) + ' soal yang belum dijawab.' : '');
+    }
+    wa.setAttribute('aria-disabled', ready ? 'false' : 'true');
+    wa.href = ready ? 'https://wa.me/' + CFG.wa + '?text=' + encodeURIComponent(text()) : '#kirim';
+    $('#copy').disabled = !ready;
+  };
+
+  const showResult = () => {
+    const n = score(), t = CFG.questions.length;
+    const pesan = n === t ? 'Luar biasa, semua jawabanmu benar!' : n >= Math.ceil(t / 2) ? 'Bagus! Perhatikan soal yang masih salah, ya.' : 'Tetap semangat! Kita bahas bersama di kelas, ya.';
+    result.innerHTML = `<p class="label">NILAIMU</p>
+      <div class="stars" aria-label="${n} dari ${t} bintang">${'<b>★</b>'.repeat(n)}${'<i>★</i>'.repeat(t - n)}</div>
+      <p class="big">${n} dari ${t} soal benar</p>
+      <p>${pesan}</p>
+      <ul class="reslist">${CFG.questions.map(q => isRight(q)
+        ? `<li class="ok"><span>✔</span><span>Soal ${q.no}: benar</span></li>`
+        : `<li class="no"><span>✘</span><span>Soal ${q.no}: jawaban yang benar adalah <b>${esc(q.parts.map(p => p.ans[0]).join(', '))}</b></span></li>`).join('')}</ul>`;
+    result.hidden = false;
+    $('#miss').textContent = 'Jawabanmu sudah terkunci. Jika WhatsApp belum terkirim, tekan tombol hijau sekali lagi.';
+    $('#waLabel').textContent = 'Kirim ulang ke WhatsApp';
+  };
+
+  const lock = () => {
+    sent = true;
+    save();
+    nama.disabled = true;
+    parts.forEach(p => {
+      if (p.type === 'select') $('#' + p.id).disabled = true;
+      else $('#' + p.id).disabled = true;
+    });
+    showResult();
+  };
+
+  load();
+  update();
+  if (sent) lock();
+
+  [nama, ...$$('select, input[type=radio]')].forEach(el => {
+    el.addEventListener('input', () => { save(); update(); msg.textContent = ''; });
+    el.addEventListener('change', () => { save(); update(); });
+  });
+
+  wa.addEventListener('click', () => {
+    if (wa.getAttribute('aria-disabled') === 'true') return;
+    msg.textContent = 'WhatsApp sedang dibuka. Tekan Kirim di WhatsApp, ya!';
+    if (!sent) lock();
+  });
+
+  $('#copy').addEventListener('click', async () => {
+    try {
+      await navigator.clipboard.writeText(text());
+      msg.textContent = 'Jawaban sudah disalin. Tempelkan dan kirim ke guru.';
+      if (!sent) lock();
+    } catch (e) {
+      msg.textContent = 'Maaf, jawaban tidak bisa disalin di perangkat ini. Coba tombol WhatsApp.';
+    }
+  });
+
+  document.querySelectorAll('[data-h]').forEach(b => b.addEventListener('click', () => {
+    const p = document.getElementById(b.dataset.h);
+    p.hidden = !p.hidden;
+    b.textContent = p.hidden ? 'Lihat petunjuk' : 'Sembunyikan petunjuk';
+  }));
+}
+</script>
+
+</body>
+</html>

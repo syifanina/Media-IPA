@@ -1,0 +1,360 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Jejak Budaya Nusantara · IPAS Kelas 6</title>
+<meta name="description" content="Media pembelajaran interaktif IPAS Kelas 6, Bab 4 Sub Bab A: Jejak Budaya yang Sarat akan Nilai Luhur.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;500;600;700;800&family=Amiri:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="topbar">
+  <button class="iconbtn" id="menuBtn" aria-label="Daftar halaman" aria-expanded="false">
+    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+  </button>
+  <div class="crumb"><b id="stageName">Tahap Pembuka</b><span id="slideName">Layar Sambutan</span></div>
+  <div class="progress" aria-hidden="true"><i id="progBar"></i></div>
+  <div class="tools" id="tools">
+    <button class="tool" id="toolPemantik" hidden>
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h16v11H9l-5 4z"/><path d="M8 9h8M8 12h5"/></svg>Pemantik</button>
+    <button class="tool" id="toolAcak">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="16" rx="3"/><circle cx="9" cy="9" r="0.8"/><circle cx="15" cy="15" r="0.8"/><circle cx="15" cy="9" r="0.8"/><circle cx="9" cy="15" r="0.8"/></svg>Acak Nama</button>
+    <button class="tool star" id="toolBintang">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="#FFC83D" stroke="#C98A00" stroke-width="2" stroke-linejoin="round"><path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1L3.2 9.5l6.1-.9z"/></svg>Bintang <span class="count" id="starTotal">0</span></button>
+    <button class="iconbtn" id="soundBtn" aria-label="Matikan suara" aria-pressed="true">
+      <svg class="on" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9v6h4l5 4V5L8 9z"/><path d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12"/></svg>
+      <svg class="off" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9v6h4l5 4V5L8 9z"/><path d="M17 9l5 6M22 9l-5 6"/></svg>
+    </button>
+    <button class="iconbtn" id="fsBtn" aria-label="Layar penuh">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg>
+    </button>
+  </div>
+</header>
+
+<nav class="drawer" id="drawer" aria-label="Daftar halaman" hidden>
+  <ol id="slideList"></ol>
+</nav>
+
+<main class="viewport" id="viewport">
+<div class="stage" id="stage">
+
+<!-- ===================== TAHAP PEMBUKA ===================== -->
+
+<section class="slide" data-stage="Tahap Pembuka" data-title="Layar Sambutan" id="sambutan">
+  <div class="split">
+    <div class="col center-y gap22">
+      <div class="row gap10"><span class="pill dark">IPAS · KELAS 6</span><span class="pill sun">SUB BAB A</span></div>
+      <div class="col gap10">
+        <p class="kicker teal">Bab 4 · Kearifan Lokal, Warisan Leluhur untuk Persatuan Bangsa</p>
+        <h1 class="title xl">Jejak Budaya yang Sarat akan <span class="hl">Nilai Luhur</span></h1>
+      </div>
+      <div class="box coral-t">
+        <p class="label coral">MATERI</p>
+        <p class="numline"><span class="dot coral">1</span>Warisan budaya yang masih dipraktikkan</p>
+        <p class="numline"><span class="dot coral">2</span>Makna dan nilai dari warisan budaya</p>
+      </div>
+      <div class="box teal-t">
+        <p class="label teal">INDIKATOR</p>
+        <p class="body">Mengidentifikasi keberagaman budaya dan tradisi yang masih dipertahankan di daerah setempat.</p>
+      </div>
+    </div>
+    <div class="collage" id="collage"></div>
+  </div>
+</section>
+
+<section class="slide" data-stage="Tahap Pembuka" data-title="Presensi" id="presensi">
+  <div class="head">
+    <div class="col gap8"><span class="pill dark">PRESENSI</span><h1 class="title">Presensi kehadiran siswa</h1></div>
+    <div class="row gap16">
+      <div class="counter teal-t"><span class="label teal">HADIR</span><b><span id="hadirCount">0</span><small> / <span id="hadirTotal">0</span></small></b></div>
+      <button class="btn ghost" id="hadirReset">Ulangi</button>
+    </div>
+  </div>
+  <div class="grid5" id="presensiGrid"></div>
+</section>
+
+<section class="slide" data-stage="Tahap Pembuka" data-title="Cek Kesiapan Belajar" id="kesiapan">
+  <div class="col gap10">
+    <span class="pill dark">SIAP BELAJAR</span>
+    <h1 class="title">Cek <span class="hl">Kesiapan</span> Belajar</h1>
+    <p class="muted">Centang semuanya, lalu tekan tombol <b>Aku Siap!</b></p>
+  </div>
+  <div class="row gap24 stretch" id="readyCards">
+    <button class="ready coral-t" aria-pressed="false">
+      <span class="ready-top"><svg width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 3v9h10"/><path d="M7 12v9"/><path d="M17 12v9"/><path d="M7 16h10"/></svg><i class="tick"></i></span>
+      <span class="ready-label">Duduk dengan rapi</span></button>
+    <button class="ready teal-t" aria-pressed="false">
+      <span class="ready-top"><svg width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20l4-1L19 8l-3-3L5 16l-1 4z"/><path d="M14 7l3 3"/></svg><i class="tick"></i></span>
+      <span class="ready-label">Alat tulis sudah siap</span></button>
+    <button class="ready sun-t" aria-pressed="false">
+      <span class="ready-top"><svg width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M10 2h4"/><path d="M10 2v3L8 8v12a2 2 0 0 0 2 2h4a2 2 0 0 0 2-2V8l-2-3V2"/><path d="M8 12h8"/></svg><i class="tick"></i></span>
+      <span class="ready-label">Air minum ada di dekatku</span></button>
+  </div>
+  <div class="row gap24 wrap">
+    <button class="btn big coral" id="readyBtn" disabled>Aku Siap!</button>
+    <span class="muted" id="readyInfo">0 dari 3 sudah dicentang</span>
+    <div class="note sun-t" id="readyMsg" hidden>Hebat! Semua sudah siap. Ayo kita mulai belajar!</div>
+  </div>
+</section>
+
+<section class="slide center" data-stage="Tahap Pembuka" data-title="Doa Belajar" id="doa">
+  <span class="pill dark">DOA BELAJAR</span>
+  <h1 class="title">Yuk, <span class="hl">berdoa</span> dulu sebelum belajar</h1>
+  <div class="prayer teal-t">
+    <p class="arab" lang="ar" dir="rtl">رَبِّ زِدْنِي عِلْمًا وَارْزُقْنِي فَهْمًا</p>
+    <p class="latin">Robbi zidnii 'ilman warzuqnii fahman</p>
+    <i class="rule"></i>
+    <p class="body"><b>Artinya:</b> "Ya Tuhanku, tambahkanlah ilmu kepadaku dan berilah aku karunia pemahaman."</p>
+  </div>
+</section>
+
+<section class="slide" data-stage="Tahap Pembuka" data-title="Pembinaan Akhlak (MPA)" id="mpa">
+  <div class="head">
+    <div class="col gap8"><span class="pill dark">PEMBINAAN AKHLAK · TEMA 10</span><h1 class="title">Menolong <span class="hl">Tanpa Diminta</span></h1></div>
+    <div class="steps" id="mpaSteps">
+      <button data-go="0">1. Hadis</button><button data-go="1">2. Pesan</button><button data-go="2">3. Kuis</button><button data-go="3">4. Budaya</button>
+    </div>
+  </div>
+  <div class="panes" id="mpaPanes">
+    <div class="pane prayer teal-t">
+      <p class="label teal">HADIS HARI INI</p>
+      <p class="arab sm" lang="ar" dir="rtl">وَاللَّهُ فِي عَوْنِ الْعَبْدِ مَا كَانَ الْعَبْدُ فِي عَوْنِ أَخِيهِ</p>
+      <i class="rule"></i>
+      <p class="body lg">"Allah akan selalu menolong hamba-Nya selama hamba tersebut mau menolong saudaranya."</p>
+      <p class="label teal">(HR. Muslim)</p>
+    </div>
+    <div class="pane split gap32">
+      <img class="pic" src="assets/menolong-teman.jpg" alt="Ilustrasi dua siswa laki-laki memungut buku teman yang jatuh di lorong sekolah">
+      <div class="col center-y gap12">
+        <h2 class="sub">Anak saleh tidak menunggu diminta!</h2>
+        <p class="body">Jika melihat teman kesulitan, seperti barangnya jatuh atau kesulitan membawa buku, ia langsung berinisiatif membantu.</p>
+        <p class="label coral">MENOLONG TANPA DIMINTA ITU…</p>
+        <button class="flip line" data-flip><span class="front"><b class="dot">1</b>Ketuk untuk membuka</span><span class="back coral-t"><b class="dot">1</b>Tanda ketulusan hati</span></button>
+        <button class="flip line" data-flip><span class="front"><b class="dot">2</b>Ketuk untuk membuka</span><span class="back teal-t"><b class="dot">2</b>Meringankan beban orang lain</span></button>
+        <button class="flip line" data-flip><span class="front"><b class="dot">3</b>Ketuk untuk membuka</span><span class="back sun-t"><b class="dot">3</b>Mempererat tali persaudaraan</span></button>
+      </div>
+    </div>
+    <div class="pane col center-y gap20">
+      <div class="box coral-t">
+        <p class="label coral">APA YANG KAMU LAKUKAN?</p>
+        <p class="sub">Di lorong sekolah, temanmu kesulitan membawa banyak buku. Beberapa bukunya hampir jatuh.</p>
+      </div>
+      <div class="row gap16 stretch" id="mpaQuiz">
+        <button class="opt" data-fb="Hmm, coba pikirkan lagi. Temanmu sedang kesulitan, lho. Allah menolong kita jika kita mau menolong saudara kita.">Diam saja, itu bukan urusanku</button>
+        <button class="opt" data-fb="Hampir! Tapi anak saleh tidak perlu menunggu diminta. Yuk, coba pilih lagi!">Menunggu dia minta tolong dulu</button>
+        <button class="opt" data-ok data-fb="MasyaAllah, hebat! Itulah menolong tanpa diminta. Bebannya jadi ringan dan persahabatan makin erat.">Langsung membantu membawakan bukunya</button>
+      </div>
+      <div class="note" id="mpaFb" hidden></div>
+    </div>
+    <div class="pane split gap32">
+      <img class="pic" src="assets/bakar-batu.jpg" alt="Ilustrasi tradisi Bakar Batu di Papua">
+      <div class="col center-y gap16">
+        <p class="label teal">DARI AKHLAK KE BUDAYA</p>
+        <h2 class="sub lg">Masyarakat kita juga terbiasa menolong tanpa diminta!</h2>
+        <p class="body">Dalam tradisi Bakar Batu di Papua, warga bergotong royong menyiapkan batu panas dan makanan, lalu menikmatinya bersama.</p>
+        <div class="box sun-t"><p class="sub">Tradisi apa di daerahmu yang juga mengajarkan tolong-menolong?</p></div>
+      </div>
+    </div>
+  </div>
+  <div class="foot">
+    <button class="btn ghost" data-sub="prev">Kembali</button>
+    <button class="btn coral" data-sub="next">Lanjut</button>
+  </div>
+</section>
+
+<section class="slide" data-stage="Tahap Pembuka" data-title="Tujuan Pembelajaran" id="tujuan">
+  <div class="col gap10"><span class="pill dark">TUJUAN PEMBELAJARAN</span><h1 class="title">Hari ini, <span class="hl">aku dapat</span>…</h1></div>
+  <div class="row gap28 stretch">
+    <div class="goal coral-t">
+      <div class="row between"><span class="dot big coral">1</span><span class="iconbox"><svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg></span></div>
+      <p class="label">MENGENAL</p>
+      <p class="body lg">Mengidentifikasi berbagai warisan budaya dan tradisi yang masih dipraktikkan di daerah setempat melalui kegiatan mengamati dan wawancara.</p>
+    </div>
+    <div class="goal teal-t">
+      <div class="row between"><span class="dot big teal">2</span><span class="iconbox"><svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M6 3h12l4 6-10 12L2 9z"/><path d="M2 9h20"/><path d="M12 21L8 9l4-6 4 6z"/></svg></span></div>
+      <p class="label">MEMAHAMI</p>
+      <p class="body lg">Menjelaskan makna, nilai luhur, dan faktor yang menyebabkan suatu budaya dan tradisi tetap dilestarikan hingga saat ini.</p>
+    </div>
+  </div>
+</section>
+
+<section class="slide" data-stage="Tahap Pembuka" data-title="Kuis Pemanasan" id="kuis">
+  <div class="head">
+    <div class="col gap8"><span class="pill dark">APERSEPSI</span><h1 class="title">Kuis <span class="hl">Pemanasan</span></h1></div>
+    <div class="steps" id="kuisSteps"><button data-go="0">1. Soal 1</button><button data-go="1">2. Soal 2</button><button data-go="2">3. Hasil</button></div>
+  </div>
+  <div class="panes" id="kuisPanes">
+    <div class="pane col center-y gap18 quiz" data-q="0"></div>
+    <div class="pane col center-y gap18 quiz" data-q="1"></div>
+    <div class="pane col center-y gap18">
+      <div class="row gap20 stretch">
+        <div class="score"><span class="label sunc">SKOR</span><b><span id="kuisScore">0</span><small> / 2</small></b></div>
+        <div class="box coral-t grow"><p class="label coral">SOAL 1</p><p class="sub" id="res0">Belum dijawab</p><p class="muted" id="conf0">Keyakinan: belum dipilih</p></div>
+        <div class="box teal-t grow"><p class="label teal">SOAL 2</p><p class="sub" id="res1">Belum dijawab</p><p class="muted" id="conf1">Keyakinan: belum dipilih</p></div>
+      </div>
+      <div class="box sun-t"><p class="sub lg">Menandai soal yang ragu bukan tanda gagal, justru langkah cerdas! Kita akan pelajari bersama hari ini.</p></div>
+    </div>
+  </div>
+  <div class="foot">
+    <button class="btn ghost" data-sub="prev">Kembali</button>
+    <button class="btn coral" data-sub="next">Lanjut</button>
+  </div>
+</section>
+
+<!-- ===================== TAHAP INTI ===================== -->
+
+<section class="slide" data-stage="Tahap Inti" data-title="Ayo, Mengamati" id="mengamati" data-pemantik="mengamati">
+  <div class="head">
+    <div class="col gap8"><span class="pill dark">AYO, MENGAMATI</span><h1 class="title">Jejak <span class="hl">Budaya</span> Nusantara</h1></div>
+    <p class="muted txt-right">Klik kartu untuk membaca penjelasan dan menonton videonya.</p>
+  </div>
+  <div class="grid4" id="budayaGrid"></div>
+</section>
+
+<section class="slide" data-stage="Tahap Inti" data-title="Kenali Istilahnya" id="konsep">
+  <div class="col gap8"><span class="pill dark">AYO, MEMAHAMI</span><h1 class="title">Kenali <span class="hl">Istilahnya</span></h1></div>
+  <div class="row gap16 stretch" id="konsepCards"></div>
+  <div class="col gap10">
+    <p class="label coral">BENTUK WARISAN BUDAYA</p>
+    <div class="grid7" id="bentukGrid"></div>
+  </div>
+</section>
+
+<section class="slide" data-stage="Tahap Inti" data-title="Jeda Aktif" id="jeda">
+  <div class="col gap8"><span class="pill dark">JEDA AKTIF · 5 MENIT</span><h1 class="title">Ayo <span class="hl">bergerak</span> sebentar!</h1></div>
+  <div class="timer">
+    <span class="clock" id="clock" role="timer">05:00</span>
+    <div class="col gap6 grow"><b id="clockStatus">Tekan Mulai untuk memulai jeda</b><span>Ikuti gerakan di bawah bersama guru.</span></div>
+    <button class="btn sun" id="clockToggle">Mulai</button>
+    <button class="btn outline-light" id="clockReset">Ulangi</button>
+  </div>
+  <div class="grid4" id="moveGrid"></div>
+</section>
+
+<section class="slide" data-stage="Tahap Inti" data-title="Contoh Soal Terbimbing" id="contoh">
+  <div class="col gap8"><span class="pill dark">CONTOH SOAL TERBIMBING · 15 MENIT</span><h1 class="title">Kita kerjakan <span class="hl">bersama</span></h1></div>
+  <div class="split gap28">
+    <div class="col gap14">
+      <div class="case coral-t"><b class="dot coral">1</b><div><p class="sub">Mengelompokkan warisan budaya</p><p class="muted">Ulos · Ngaben · Malam Bainai · Bakar Batu · Rambu Solo · Noken</p></div></div>
+      <div class="case teal-t"><b class="dot teal">2</b><div><p class="sub">Menganalisis tradisi Sekaten</p><p class="muted">Selalu ramai dikunjungi warga dari berbagai daerah dan dikenal sebagai ciri khas Yogyakarta.</p></div></div>
+      <div class="case sun-t"><b class="dot sun">3</b><div><p class="sub">Membandingkan noken dan ulos</p><p class="muted">Dulu dipakai sehari-hari dan dalam upacara adat, kini dijual daring dan masuk dunia mode.</p></div></div>
+      <button class="flip line" data-flip><span class="front">Tampilkan kunci jawaban untuk guru</span><span class="back teal-t small">1. Upacara adat, Bali · 2. Sudah menjadi identitas daerah yang dikenal daerah lain · 3. Sama-sama mampu beradaptasi dengan perkembangan teknologi dan media informasi</span></button>
+    </div>
+    <div class="qrcard">
+      <p class="label teal">BUKA DI HP-MU</p>
+      <div class="qr" data-qr="siswa/contoh-soal.html"></div>
+      <a class="btn teal" href="siswa/contoh-soal.html" target="_blank" rel="noopener">Buka Contoh Soal</a>
+      <p class="muted small">Isi nama, pilih jawaban, lalu tekan <b>Kirim lewat WhatsApp</b>. Nilai bintang langsung muncul.</p>
+    </div>
+  </div>
+</section>
+
+<section class="slide" data-stage="Tahap Inti" data-title="Latihan Mandiri" id="latihan">
+  <div class="col gap8"><span class="pill dark">LATIHAN MANDIRI · 20 MENIT</span><h1 class="title">Ayo <span class="hl">berlatih</span>!</h1></div>
+  <div class="split gap28">
+    <div class="row gap16 stretch" id="levelCards"></div>
+    <div class="qrcard">
+      <p class="label teal">BUKA DI HP-MU</p>
+      <div class="qr" data-qr="siswa/latihan.html"></div>
+      <a class="btn teal" href="siswa/latihan.html" target="_blank" rel="noopener">Buka Latihan</a>
+      <p class="muted small">Soal sulit? Diskusikan berpasangan, lalu tulis jawabanmu sendiri.</p>
+    </div>
+  </div>
+</section>
+
+<section class="slide center" data-stage="Tahap Inti" data-title="Post Test" id="posttest">
+  <span class="pill dark">POST TEST</span>
+  <div class="logo-slot" id="wgLogo"><img src="assets/wayground-logo.png" alt="Logo Wayground"><span>Logo Wayground</span></div>
+  <h1 class="title huge">Move to <span class="hl">Wayground</span></h1>
+  <div class="row gap14 wrap centerx"><span class="chip coral-t">5 soal</span><span class="chip teal-t">± 10 menit</span><span class="chip sun-t">Kerjakan sendiri dan jujur</span></div>
+  <div class="row gap20 centerx" id="wgJoin"></div>
+  <p class="body lg narrow">Lihat, kamu sudah berkembang sejak kuis pemanasan tadi. Tetap tenang, teliti, dan percaya diri!</p>
+</section>
+
+<!-- ===================== TAHAP PENUTUP ===================== -->
+
+<section class="slide" data-stage="Tahap Penutup" data-title="Rangkuman Materi" id="rangkuman">
+  <div class="col gap8"><span class="pill dark">RANGKUMAN</span><h1 class="title">Apa yang kita <span class="hl">pelajari</span> hari ini?</h1></div>
+  <div class="row gap16 stretch">
+    <button class="flip card" data-flip><span class="front coral-t"><small>RANGKUMAN 1</small><b>Warisan budaya apa saja yang masih dipraktikkan?</b><em>Ketuk untuk membuka</em></span><span class="back coral-t edge-coral"><small>RANGKUMAN 1</small><b>Warisan budaya apa saja yang masih dipraktikkan?</b>Upacara adat (Rambu Solo, Ngaben), pakaian adat (ulos), makanan khas, permainan tradisional, tradisi kebersamaan (halal bihalal), dan gotong royong (Bakar Batu).</span></button>
+    <button class="flip card" data-flip><span class="front teal-t"><small>RANGKUMAN 2</small><b>Mengapa budaya dan tradisi tetap lestari?</b><em>Ketuk untuk membuka</em></span><span class="back teal-t edge-teal"><small>RANGKUMAN 2</small><b>Mengapa budaya dan tradisi tetap lestari?</b>Karena memiliki nilai yang mendalam, menjadi identitas daerah, menghormati leluhur, diajarkan turun-temurun, digunakan di masyarakat, dan mampu beradaptasi dengan teknologi.</span></button>
+  </div>
+  <div class="row gap16 stretch">
+    <button class="flip card" data-flip><span class="front sun-t"><small>MITOS ATAU FAKTA?</small><b>"Tradisi itu kuno dan sudah tidak penting lagi."</b><em>Ketuk untuk membuka</em></span><span class="back sun-t edge-sun"><small>MITOS ATAU FAKTA?</small><b>Mitos.</b>Tradisi menyimpan nilai kebaikan seperti gotong royong dan rasa syukur yang tetap berguna sampai sekarang.</span></button>
+    <button class="flip card" data-flip><span class="front sun-t"><small>MITOS ATAU FAKTA?</small><b>"Teknologi bisa membantu budaya tetap lestari."</b><em>Ketuk untuk membuka</em></span><span class="back sun-t edge-sun"><small>MITOS ATAU FAKTA?</small><b>Fakta.</b>Noken dijual secara daring dan ulos dipakai dalam dunia mode, sehingga makin dikenal luas.</span></button>
+  </div>
+</section>
+
+<section class="slide" data-stage="Tahap Penutup" data-title="Bijak Menyikapi Tradisi" id="bijak">
+  <div class="col gap8"><span class="pill dark">BIJAK MENYIKAPI TRADISI</span><h1 class="title">Belajar tradisi, tetap <span class="hl">selektif</span></h1></div>
+  <div class="ayat">
+    <span class="arab xs" lang="ar" dir="rtl">لَكُمْ دِينُكُمْ وَلِيَ دِينِ</span>
+    <span>"Untukmu agamamu, dan untukku agamaku." <em>(QS. Al-Kafirun: 6)</em></span>
+  </div>
+  <div class="row gap14 stretch">
+    <div class="tip coral-t"><b><span class="dot">1</span>Hormati</b>Hargai budaya dan keyakinan orang lain. Jangan mengejek atau merendahkan.</div>
+    <div class="tip teal-t"><b><span class="dot">2</span>Ambil nilai baiknya</b>Teladani gotong royong, rasa syukur, kasih sayang, dan saling menghormati.</div>
+    <div class="tip sun-t"><b><span class="dot">3</span>Saring dengan syariat</b>Ikuti yang sesuai ajaran Islam. Hal yang bertentangan, seperti meminta kepada selain Allah, tidak kita ikuti.</div>
+  </div>
+  <div class="row gap14 stretch">
+    <button class="flip card sm" data-flip><span class="front gray"><small>CONTOH</small><b>Bakar Batu (Papua)</b><em>Ketuk untuk membuka</em></span><span class="back gray edge-teal"><small>CONTOH</small><b>Bakar Batu (Papua)</b>Kita teladani gotong royong dan rasa syukurnya. Jika ikut makan bersama, pastikan makanannya halal.</span></button>
+    <button class="flip card sm" data-flip><span class="front gray"><small>CONTOH</small><b>Ngaben dan Rambu Solo</b><em>Ketuk untuk membuka</em></span><span class="back gray edge-teal"><small>CONTOH</small><b>Ngaben dan Rambu Solo</b>Ini upacara keyakinan saudara kita yang berbeda. Kita hormati dan tidak mengejek, tetapi tidak ikut dalam ibadahnya.</span></button>
+    <button class="flip card sm" data-flip><span class="front gray"><small>CONTOH</small><b>Malam Bainai (Minangkabau)</b><em>Ketuk untuk membuka</em></span><span class="back gray edge-teal"><small>CONTOH</small><b>Malam Bainai (Minangkabau)</b>Memakai inai bagi perempuan diperbolehkan. Kita teladani doa restu dan kasih sayang keluarganya.</span></button>
+  </div>
+</section>
+
+<section class="slide" data-stage="Tahap Penutup" data-title="Refleksi" id="refleksi">
+  <div class="col gap8"><span class="pill dark">REFLEKSI</span><h1 class="title">Yuk, <span class="hl">refleksi</span> bersama</h1></div>
+  <div class="col gap10">
+    <ol class="qlist" id="refleksiList"></ol>
+    <button class="btn teal small-btn" id="refleksiNext">Pertanyaan berikutnya</button>
+  </div>
+  <div class="col gap10 push">
+    <div class="row between"><b class="sub">Bagaimana perasaanmu belajar hari ini? Senang?</b><button class="btn ghost small-btn" id="moodReset">Ulangi hitungan</button></div>
+    <div class="row gap14 stretch" id="moodRow"></div>
+  </div>
+</section>
+
+<section class="slide center" data-stage="Tahap Penutup" data-title="Doa Penutup Majelis" id="doapenutup">
+  <span class="pill dark">PENUTUP</span>
+  <p class="sub lg narrow">Ayo bangga dan ikut melestarikan budaya daerah kita, mulai dari keluarga sendiri!</p>
+  <div class="prayer teal-t">
+    <p class="label teal">DOA PENUTUP MAJELIS</p>
+    <p class="arab md" lang="ar" dir="rtl">سُبْحَانَكَ اللَّهُمَّ وَبِحَمْدِكَ، أَشْهَدُ أَنْ لَا إِلَهَ إِلَّا أَنْتَ، أَسْتَغْفِرُكَ وَأَتُوبُ إِلَيْكَ</p>
+    <p class="latin">Subhaanakallaahumma wa bihamdika, asyhadu allaa ilaaha illaa anta, astaghfiruka wa atuubu ilaik</p>
+    <i class="rule"></i>
+    <p class="body"><b>Artinya:</b> "Maha Suci Engkau ya Allah, dan dengan memuji-Mu. Aku bersaksi bahwa tiada Tuhan selain Engkau. Aku memohon ampun dan bertaubat kepada-Mu."</p>
+  </div>
+  <p class="sub lg">Wassalamu'alaikum warahmatullahi wabarakatuh</p>
+</section>
+
+</div>
+</main>
+
+<footer class="navbar">
+  <button class="btn ghost" id="prevBtn">‹ Kembali</button>
+  <span class="pageno" id="pageNo">1 / 17</span>
+  <button class="btn coral" id="nextBtn">Lanjut ›</button>
+</footer>
+
+<!-- ===================== DIALOG ===================== -->
+<div class="overlay" id="overlay" hidden>
+  <div class="dialog" id="dialog" role="dialog" aria-modal="true" aria-labelledby="dlgTitle">
+    <div class="dlg-head">
+      <div class="col gap6"><span class="label" id="dlgTag"></span><h2 class="sub lg" id="dlgTitle"></h2></div>
+      <button class="iconbtn round" id="dlgClose" aria-label="Tutup"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+    </div>
+    <div id="dlgBody"></div>
+  </div>
+</div>
+
+<div class="toast" id="toast" role="status" hidden></div>
+
+<script src="vendor/qrcode.js"></script>
+<script src="script.js"></script>
+</body>
+</html>
