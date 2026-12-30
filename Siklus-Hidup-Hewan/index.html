@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Siklus Hidup Hewan</title>
+<meta name="claude:search" content="Media belajar IPA SD tentang siklus hidup hewan, berbahasa Indonesia. Ada lima materi berisi video animasi, pembahasan, diagram siklus, dan kuis tujuh soal, bergaya kartun ceria.">
+<style>
+@font-face{font-family:Fredoka;font-weight:500;src:url(font/fredoka-latin-500-normal.woff2)}
+@font-face{font-family:Fredoka;font-weight:600;src:url(font/fredoka-latin-600-normal.woff2)}
+@font-face{font-family:Fredoka;font-weight:700;src:url(font/fredoka-latin-700-normal.woff2)}
+*{box-sizing:border-box}
+body{margin:0;font-family:Fredoka,system-ui,sans-serif;font-weight:500;color:#33415c;line-height:1.55;background:linear-gradient(#8fd3fb,#e4f7ff 420px,#f2fbe9);min-height:100vh;font-size:18px}
+.bungkus{max-width:920px;margin:0 auto;padding:16px}
+a{color:#2f6fb0}
+header{text-align:center;padding:18px 0 6px}
+h1{margin:0;font-size:clamp(30px,6vw,50px);color:#35508a;text-shadow:0 3px 0 #fff;line-height:1.15}
+h2{color:#e0712a;margin:0 0 8px;font-size:26px}
+h3{color:#35508a;margin:18px 0 4px;font-size:21px}
+nav{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:12px 0}
+nav a,.tombol{background:#fff;border:3px solid #8fc3f2;border-radius:40px;padding:7px 16px;text-decoration:none;color:#35508a;font-weight:600}
+nav a[aria-current]{background:#ff8a3d;border-color:#ff8a3d;color:#fff}
+.kartu{background:#fffaf0;border:4px solid #fff;border-radius:28px;padding:20px 22px;margin:16px 0;box-shadow:0 6px 0 rgba(53,80,138,.14)}
+video,iframe,.kartu img{width:100%;border-radius:20px;display:block}
+video,iframe{aspect-ratio:16/9;background:#000;border:6px solid #fff;box-shadow:0 8px 0 rgba(53,80,138,.18)}
+.kartu img{margin:10px 0;border:3px solid #d9ecfb}
+.ingat{background:#fff3a8;border-color:#ffc93c}
+.catatan{background:#eaf5ff;border-left:6px solid #6bb6f0;border-radius:10px;padding:8px 14px;font-size:16px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:16px}
+.grid a{text-decoration:none;color:inherit}
+.grid .kartu{margin:0;padding:12px;height:100%}
+.pindah{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;margin:18px 0 30px}
+table{width:100%;border-collapse:collapse;font-size:17px}
+td,th{border:2px solid #cfe3f5;padding:8px;text-align:left;vertical-align:top}
+th{background:#e3f2ff}
+details{background:#fff;border:3px solid #b7e2a8;border-radius:16px;padding:8px 14px;margin:8px 0}
+summary{cursor:pointer;font-weight:600}
+.nomor{font-weight:700;color:#e0712a}
+.bar{height:14px;background:#e3eef8;border-radius:9px;overflow:hidden;margin:6px 0 12px}
+.bar i{display:block;height:100%;background:#ffa31a}
+.tanya{font-size:22px;font-weight:600}
+.opsi{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px}
+.opsi button{display:flex;align-items:center;gap:12px;text-align:left;font:inherit;color:inherit;background:#fff;border:4px solid #8fc3f2;border-radius:20px;padding:12px;cursor:pointer}
+.opsi b{flex:none;width:40px;height:40px;border-radius:50%;background:#6bb6f0;color:#fff;display:flex;align-items:center;justify-content:center}
+.opsi button:not(:disabled):hover{transform:translateY(-2px)}
+.opsi button:disabled{cursor:default}
+.opsi .benar{background:#c6f2c4;border-color:#2fae5a}
+.opsi .benar b{background:#2fae5a}
+.opsi .salah{background:#ffe0e0;border-color:#ef5f6b}
+.opsi .salah b{background:#ef5f6b}
+.opsi .redup{opacity:.5}
+.umpan{border-radius:16px;padding:12px 16px;margin:14px 0}
+.umpan.ya{background:#dff6dd}
+.umpan.tidak{background:#ffe9e9}
+button.tombol{font:inherit;font-weight:600;cursor:pointer;margin-top:6px}
+.skor{text-align:center;font-size:24px}
+.skor strong{font-size:64px;color:#e0712a;display:block;line-height:1.2}
+
+/* ===== gaya buku catatan ===== */
+@font-face{font-family:'Patrick Hand';src:url(font/patrick-hand-latin-400-normal.woff2)}
+body{font-family:'Patrick Hand',Fredoka,cursive;font-weight:400;font-size:22px;line-height:32px;color:#2b3550;background:#c9a57a}
+.bungkus{max-width:880px}
+header{background:#35508a;border-radius:18px;padding:18px 12px;box-shadow:0 5px 0 rgba(0,0,0,.18)}
+h1{color:#fff;text-shadow:none;font-family:Fredoka,sans-serif;font-size:clamp(28px,5vw,42px)}
+header div{color:#ffe58a}
+nav{justify-content:flex-start;gap:4px;margin:14px 0 0;padding:0 14px}
+nav a{font-size:19px;line-height:28px;border:0;border-radius:12px 12px 0 0;background:#ffd3de;color:#2b3550;padding:6px 14px;font-weight:400}
+nav a:nth-child(2){background:#ffe58a} nav a:nth-child(3){background:#c8efc0} nav a:nth-child(4){background:#c4e4ff} nav a:nth-child(5){background:#e4d4ff} nav a:nth-child(6){background:#ffd9b5}
+nav a[aria-current]{background:#fffdf5;color:#c4461f}
+main{position:relative;background:#fffdf5;border-radius:6px 18px 18px 6px;padding:22px 22px 8px 62px;margin-bottom:30px;box-shadow:0 8px 24px rgba(0,0,0,.25);
+  background-image:linear-gradient(90deg,transparent 46px,#f3a0a0 46px,#f3a0a0 48px,transparent 48px),repeating-linear-gradient(transparent 0 31px,#cfe0f1 31px 32px)}
+main::before{content:'';position:absolute;left:12px;top:16px;bottom:16px;width:20px;background:radial-gradient(circle at 10px 10px,#c9a57a 8px,transparent 9px) 0 0/20px 64px}
+.kartu{background:none;border:0;box-shadow:none;border-radius:0;padding:0;margin:0 0 32px}
+h2,h3{font-weight:400;line-height:32px}
+h2{font-size:30px;color:#c4461f;margin:0 0 32px;display:inline-block;background:linear-gradient(transparent 55%,#ffe566 55%)}
+h3{font-size:25px;color:#35508a;margin:32px 0 0;text-decoration:underline wavy #6bb6f0 2px;text-underline-offset:6px}
+.kartu p,.kartu ul{margin:0 0 32px} .kartu h3+p{margin-top:0}
+.kartu p>b:not([class]){font-weight:400;background:linear-gradient(transparent 50%,#fff08a 50%);padding:0 3px}
+video,iframe{border:10px solid #fff;border-radius:4px;box-shadow:0 4px 14px rgba(0,0,0,.25)}
+.video{position:relative;margin:10px 0 36px}
+.video::before,.video::after{content:'';position:absolute;z-index:1;top:-10px;width:96px;height:26px;background:rgba(255,213,110,.75)}
+.video::before{left:-18px;transform:rotate(-35deg)} .video::after{right:-18px;transform:rotate(35deg)}
+.kartu img{border:8px solid #fff;border-radius:4px;box-shadow:0 3px 10px rgba(0,0,0,.2);margin:16px 0}
+.ingat{background:#fff3a0;padding:18px 22px;transform:rotate(-1deg);box-shadow:0 6px 12px rgba(0,0,0,.18)}
+.ingat h2{margin:0;background:none;display:block}
+.catatan{background:#ffe1ea;border:2px dashed #e5678a;border-radius:8px;font-size:19px}
+.grid{margin-bottom:32px}
+.grid .kartu{background:#fff;padding:10px 10px 4px;box-shadow:0 3px 10px rgba(0,0,0,.2);transform:rotate(-1.2deg)}
+.grid a:nth-child(even) .kartu{transform:rotate(1.2deg)}
+.grid img{border:0;margin:0;box-shadow:none} .grid h3{margin:6px 0;text-decoration:none;text-align:center}
+.tombol{line-height:28px}
+button.tombol{font-weight:400}
+details{line-height:30px}
+@media(max-width:600px){
+  main{padding:16px 12px 4px 34px;background-image:linear-gradient(90deg,transparent 24px,#f3a0a0 24px,#f3a0a0 26px,transparent 26px),repeating-linear-gradient(transparent 0 31px,#cfe0f1 31px 32px)}
+  main::before{left:3px;width:16px;background-size:16px 64px;background-image:radial-gradient(circle at 8px 8px,#c9a57a 6px,transparent 7px)}
+  nav{padding:0 4px} nav a{font-size:17px;padding:4px 9px}
+}
+</style>
+</head>
+<body>
+<div class="bungkus">
+<header><h1>🐣 Siklus Hidup Hewan 🦋</h1><div>Media belajar IPA untuk Sekolah Dasar</div></header>
+<nav id="menu"></nav>
+<main id="isi"></main>
+</div>
+<script>
+// Ingin memakai YouTube? Isi youtube:'' dengan ID video (huruf/angka setelah "v=").
+// Kalau kosong, website memakai file di folder video/.
+const MATERI = [
+{menu:'1. Pengenalan', judul:'Pengenalan & Peta Konsep', youtube:'', html:`
+<p>Semua hewan tumbuh dan berkembang. Urutan pertumbuhan dari awal hidup sampai dewasa lalu berkembang biak disebut <b>siklus hidup</b>.</p>
+<h3>Dua jenis siklus hidup</h3>
+<p><b>Tanpa metamorfosis:</b> bentuk tubuh anak mirip induknya, hanya ukurannya bertambah. Contoh: ayam.</p>
+<p><b>Dengan metamorfosis:</b> bentuk tubuh berubah cukup jelas saat tumbuh dewasa. Contoh: kupu-kupu. Metamorfosis ada dua: <b>sempurna</b> dan <b>tidak sempurna</b>.</p>`,
+ingat:'Tanpa metamorfosis = bentuk tetap mirip. Dengan metamorfosis = bentuk berubah.'},
+{menu:'2. Tanpa Metamorfosis', judul:'Hewan Tanpa Metamorfosis', youtube:'', html:`
+<p>Bentuk tubuh hewan ini tetap sama dari lahir atau menetas sampai dewasa. Yang berubah hanya ukurannya.</p>
+<h3>Ayam</h3><img src="img/ayam.jpg" alt="Siklus ayam: telur, anak ayam, ayam dewasa">
+<p>Induk ayam bertelur, lalu mengerami telurnya selama <b>21 hari</b>. Telur menetas menjadi anak ayam berbulu lembut, kemudian tumbuh menjadi ayam dewasa.</p>
+<h3>Kucing</h3><img src="img/kucing.jpg" alt="Siklus kucing: induk kucing, anak kucing, kucing dewasa">
+<p>Induk kucing mengandung sekitar <b>9 minggu (±2 bulan)</b>, lalu melahirkan. Anak kucing tumbuh menjadi kucing dewasa tanpa berubah bentuk.</p>
+<p class="catatan">Catatan: di video disebut 12 minggu. Angka yang tepat sekitar 9 minggu.</p>
+<h3>Contoh lain</h3><p>Sapi, kelinci, burung, dan ikan.</p>`,
+ingat:'Tanpa metamorfosis: hanya bertambah besar, bentuknya tetap mirip induk.'},
+{menu:'3. Sempurna', judul:'Metamorfosis Sempurna', youtube:'', html:`
+<p>Hewan melewati <b>empat tahap</b> dengan bentuk yang sangat berbeda: <b>telur → larva → pupa → imago</b>.</p>
+<h3>Kupu-kupu</h3><img src="img/kupu.jpg" alt="Siklus kupu-kupu: telur, ulat, kepompong, kupu-kupu">
+<p>Telur menempel di daun dan menetas menjadi ulat (larva). Ulat berubah menjadi kepompong (pupa). Di dalam kepompong ia tidak makan dan tidak minum. Akhirnya keluarlah kupu-kupu dewasa (imago).</p>
+<h3>Nyamuk</h3><img src="img/nyamuk.jpg" alt="Siklus nyamuk: telur, jentik, pupa, nyamuk">
+<p>Nyamuk bertelur di air. Telur menetas menjadi jentik (larva) yang hidup di dalam air, lalu menjadi pupa, dan akhirnya nyamuk dewasa yang terbang meninggalkan air.</p>
+<h3>Contoh lain</h3><p>Lebah, semut, lalat, dan katak.</p>
+<p class="catatan">Catatan: katak juga berubah bentuk, tetapi tidak punya tahap pupa. Tahapnya: telur → berudu → katak muda → katak dewasa.</p>`,
+ingat:'Sempurna = 4 tahap, ada larva dan pupa (kepompong).'},
+{menu:'4. Tidak Sempurna', judul:'Metamorfosis Tidak Sempurna', youtube:'', html:`
+<p>Hewan hanya melewati <b>tiga tahap</b>: <b>telur → nimfa → dewasa</b>. Tidak ada larva maupun kepompong. Nimfa mirip induknya, tetapi lebih kecil dan belum bersayap.</p>
+<h3>Belalang</h3><img src="img/belalang.jpg" alt="Siklus belalang">
+<p>Belalang betina menghasilkan 10–300 butir telur. Nimfanya berwarna putih dan berganti kulit beberapa kali (di video: 4 kali) sampai dewasa.</p>
+<h3>Capung</h3><img src="img/capung.jpg" alt="Siklus capung">
+<p>Telur diletakkan di dekat atau di permukaan air. Nimfanya hidup di air, lalu merayap keluar dan menjadi capung dewasa.</p>
+<h3>Jangkrik</h3><img src="img/jangkrik.jpg" alt="Siklus jangkrik">
+<p>Telur diletakkan di tanah atau semak. Nimfa berganti kulit beberapa kali sampai menjadi jangkrik bersayap.</p>
+<h3>Kecoa</h3><img src="img/kecoa.jpg" alt="Siklus kecoa">
+<p>Telur disimpan di dalam kapsul kecil. Nimfa berganti kulit beberapa kali sampai menjadi kecoa dewasa.</p>`,
+ingat:'BE-CA-JA-KO: Belalang, Capung, Jangkrik, Kecoa. Tahapnya telur → nimfa → dewasa.'},
+{menu:'5. Kuis', judul:'Kuis Siklus Hidup Hewan', youtube:'', html:'', ingat:'Kalau ada jawaban yang salah, baca lagi materinya lalu ulangi kuisnya.'}
+];
+
+const SOAL = [
+{t:'Hewan yang mengalami siklus hidup tanpa metamorfosis memiliki ciri utama, yaitu...', o:['Mengalami tahap kepompong sebelum menjadi dewasa','Bentuk tubuhnya dari lahir atau menetas hingga dewasa hampir sama dan hanya bertambah besar','Bentuk tubuh anaknya sangat berbeda dengan induknya','Melewati tahap larva dan nimfa sebelum bersayap'], b:1, p:'Tidak ada perubahan bentuk tubuh yang mencolok.'},
+{t:'Di bawah ini, kelompok hewan yang semuanya tidak mengalami metamorfosis adalah...', o:['Kucing, ayam, dan ikan','Kupu-kupu, kucing, dan ayam','Belalang, ikan, dan kambing','Katak, sapi, dan bebek'], b:0, p:'Kucing, ayam, dan ikan tidak melalui larva, pupa, atau nimfa.'},
+{t:'Urutan tahapan metamorfosis sempurna yang benar adalah...', o:['Telur, nimfa, dewasa','Telur, larva, pupa, imago','Telur, pupa, larva, imago','Telur, larva, nimfa, dewasa'], b:1, p:'Ada 4 tahap: telur → larva → pupa → imago.'},
+{t:'Pada siklus hidup kupu-kupu, tahap saat hewan tidak makan dan tidak minum selama beberapa hari hingga minggu disebut...', o:['Telur','Larva atau ulat','Pupa atau kepompong','Imago atau kupu-kupu dewasa'], b:2, p:'Di dalam kepompong (pupa), ulat beristirahat tanpa makan dan minum.'},
+{t:'Pada metamorfosis tidak sempurna, tidak terdapat tahap...', o:['Telur dan dewasa','Nimfa dan telur','Larva dan pupa atau kepompong','Imago dan dewasa'], b:2, p:'Tidak ada fase larva maupun pupa (kepompong).'},
+{t:'Urutan tahapan metamorfosis tidak sempurna yang benar adalah...', o:['Telur, larva, pupa, imago','Telur, nimfa, dewasa','Telur, pupa, nimfa, dewasa','Telur, ulat, dewasa'], b:1, p:'Ada 3 tahap: telur → nimfa (hewan muda) → dewasa.'},
+{t:'Kelompok hewan BE-CA-JA-KO yang mengalami metamorfosis tidak sempurna adalah...', o:['Belalang, capung, jangkrik, kecoa','Kupu-kupu, capung, jangkrik, katak','Belalang, lebah, jangkrik, kecoa','Semut, capung, nyamuk, lalat'], b:0, p:'BE-CA-JA-KO: Belalang, Capung, Jangkrik, Kecoa.'}
+];
+MATERI[4].html = '<p>Tonton video kuisnya dulu, lalu kerjakan sendiri di bawah ini.</p>';
+
+// jawaban siswa: satu angka per soal yang sudah dijawab; 'no' = soal yang tampil
+let kuis = {jawab:[], no:0};
+window.claude?.hot?.snapshot?.(()=>kuis);
+function gambarKuis(){
+  const k = document.getElementById('kuis'); if(!k) return;
+  const {jawab, no} = kuis;
+  if(no >= SOAL.length){
+    const benar = jawab.filter((j,i)=>j===SOAL[i].b).length;
+    k.innerHTML = `<div class="skor"><div>${benar===7?'🏆 Sempurna!':benar>=5?'🎉 Hebat!':'💪 Ayo coba lagi!'}</div><strong>${benar} / 7</strong><div>jawaban benar</div></div>` +
+      SOAL.map((q,i)=>`<details><summary>${jawab[i]===q.b?'✅':'❌'} Soal ${i+1}</summary><p>${q.t}</p><p>Jawaban benar: <b>${'ABCD'[q.b]}. ${q.o[q.b]}</b></p><p>${q.p}</p></details>`).join('') +
+      '<button type="button" class="tombol" data-ulang>🔁 Ulangi kuis</button>';
+    return;
+  }
+  const q = SOAL[no], j = jawab[no], sudah = j !== undefined;
+  k.innerHTML = `<div class="nomor">Soal ${no+1} / 7</div><div class="bar"><i style="width:${jawab.length/7*100}%"></i></div><p class="tanya">${q.t}</p><div class="opsi">` +
+    q.o.map((o,i)=>`<button type="button" data-pilih="${i}" ${sudah?'disabled':''} class="${sudah?(i===q.b?'benar':i===j?'salah':'redup'):''}"><b>${'ABCD'[i]}</b><span>${o}</span></button>`).join('') + '</div>' +
+    `<div aria-live="polite">${sudah?`<div class="umpan ${j===q.b?'ya':'tidak'}"><b>${j===q.b?'✅ Benar!':'❌ Belum tepat. Jawabannya '+'ABCD'[q.b]+'.'}</b><br>${q.p}</div><button type="button" class="tombol" data-lanjut>${no<6?'Soal berikutnya →':'Lihat skorku 🎯'}</button>`:''}</div>`;
+}
+document.addEventListener('click', e=>{
+  const b = e.target.closest('#kuis button'); if(!b) return;
+  if(b.dataset.pilih !== undefined) kuis.jawab[kuis.no] = +b.dataset.pilih;
+  else if('lanjut' in b.dataset) kuis.no++;
+  else if('ulang' in b.dataset) kuis = {jawab:[], no:0};
+  gambarKuis();
+});
+
+const PETA = `<div class="kartu"><h2>Tujuan belajar</h2>
+<ul><li>Menjelaskan arti siklus hidup hewan.</li><li>Membedakan hewan tanpa dan dengan metamorfosis.</li><li>Mengurutkan tahap metamorfosis sempurna dan tidak sempurna.</li></ul></div>`;
+
+const menu = document.getElementById('menu'), isi = document.getElementById('isi');
+function tampil(){
+  const m = location.hash.match(/^#materi-([1-5])$/), n = m ? +m[1] : 0;
+  menu.innerHTML = [['#beranda','Beranda'], ...MATERI.map((x,i)=>['#materi-'+(i+1), x.menu])]
+    .map(([h,t],i)=>`<a href="${h}" ${i===n?'aria-current="page"':''}>${t}</a>`).join('');
+  if(!n){
+    isi.innerHTML = '<div class="grid">' + MATERI.map((x,i)=>`<a href="#materi-${i+1}"><div class="kartu"><img src="img/sampul${i+1}.jpg" alt=""><h3>${i+1}. ${x.judul}</h3></div></a>`).join('') + '</div>' + PETA;
+  } else {
+    const x = MATERI[n-1];
+    const video = x.youtube
+      ? `<iframe src="https://www.youtube-nocookie.com/embed/${x.youtube}" title="${x.judul}" allowfullscreen></iframe>`
+      : `<video controls playsinline preload="metadata" poster="img/sampul${n}.jpg" src="video/video${n}.mp4"></video>`;
+    isi.innerHTML = `<div class="video">${video}</div>` +
+      `<div class="kartu"><h2>📝 ${n===5?x.judul:'Catatan: '+x.judul}</h2>${x.html}${n===5?'<div id="kuis"></div>':''}</div>` +
+      `<div class="kartu ingat"><h2>💡 Ingat ya!</h2>${x.ingat}</div>` +
+      `<div class="pindah">${n>1?`<a class="tombol" href="#materi-${n-1}">← Sebelumnya</a>`:'<a class="tombol" href="#beranda">← Beranda</a>'}${n<5?`<a class="tombol" href="#materi-${n+1}">Berikutnya →</a>`:'<a class="tombol" href="#beranda">Selesai 🎉</a>'}</div>`;
+  }
+  gambarKuis();
+  scrollTo(0,0);
+}
+addEventListener('hashchange', tampil);
+function mulai(d){ if(d?.jawab) kuis = d; tampil(); }
+window.claude?.hot?.ready ? window.claude.hot.ready(mulai) : mulai(window.claude?.hot?.data);
+</script>
+</body>
+</html>
